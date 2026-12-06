@@ -2,13 +2,14 @@
 // Theme
 import { THEME_KEY } from '../config.js';
 import { state } from '../state.js';
+import { writeValue } from '../storage.js';
 import { renderHome } from './home.js';
 import { stopTimer } from './quiz.js';
 
 export function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   document.getElementById('themeBtn').textContent = t === 'dark' ? 'Modo claro' : 'Modo oscuro';
-  localStorage.setItem(THEME_KEY, t);
+  writeValue(THEME_KEY, t);
 }
 export function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme');

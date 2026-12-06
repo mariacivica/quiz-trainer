@@ -9,13 +9,15 @@ import { validateBank } from './core/bank.js';
 import { mergeProgress } from './core/progress.js';
 import { saveProgress } from './progress-store.js';
 import { state } from './state.js';
+import { confirmDialog, toast } from './feedback.js';
+import { isQuotaError, readJSON, removeValue } from './storage.js';
 import { renderHome } from './views/home.js';
 import { goHome } from './views/nav.js';
 
 export function loadBank() {
   try {
-    const saved = localStorage.getItem(BANK_KEY);
-    if (saved) return { bank: validateBank(JSON.parse(saved)), custom: true };
+    const saved = readJSON(BANK_KEY, null);
+    if (saved) return { bank: validateBank(saved), custom: true };
   } catch (e) {
     console.warn('Banco guardado no válido, se usa el de ejemplo:', e);
   }
@@ -29,25 +31,44 @@ export function importBankFile(event) {
   if (!file) return;
   file.text().then(text => {
     const bank = validateBank(JSON.parse(text));
-    localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+    // Escritura directa (sin writeValue) para explicar el motivo concreto en el aviso de importación
+    try {
+      localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+    } catch (error) {
+      throw new Error(isQuotaError(error)
+        ? 'el banco es demasiado grande para guardarlo en este navegador.'
+        : 'este navegador no permite guardar datos.');
+    }
     location.reload();
   }).catch(err => {
-    alert('No se pudo importar el banco: ' + err.message);
+    const reason = err instanceof SyntaxError ? 'el archivo no es un JSON válido.' : err.message;
+    toast('No se pudo importar el banco: ' + reason, { type: 'error' });
   }).finally(() => { event.target.value = ''; });
 }
 
-export function resetToDemoBank() {
-  if (!confirm('¿Volver al banco de ejemplo? Tu banco importado se quitará de este navegador (tu progreso se conserva).')) return;
-  localStorage.removeItem(BANK_KEY);
+export async function resetToDemoBank() {
+  const ok = await confirmDialog({
+    title: '¿Volver al banco de ejemplo?',
+    message: 'Tu banco importado se quitará de este navegador. Tu progreso se conserva.',
+    okText: 'Volver al ejemplo'
+  });
+  if (!ok) return;
+  removeValue(BANK_KEY);
   location.reload();
 }
 
-export function confirmResetAll() {
-  if (confirm('¿Seguro que deseas borrar todo el historial de aciertos, fallos y preguntas marcadas?')) {
-    state.progress = {};
-    saveProgress();
-    goHome();
-  }
+export async function confirmResetAll() {
+  const ok = await confirmDialog({
+    title: '¿Borrar todo tu progreso?',
+    message: 'Se perderán los aciertos, fallos, dudas marcadas y avisos de todas las asignaturas. No se puede deshacer: si quieres, descarga antes una copia con "Guardar progreso".',
+    okText: 'Borrar progreso',
+    danger: true
+  });
+  if (!ok) return;
+  state.progress = {};
+  saveProgress();
+  goHome();
+  toast('Progreso borrado.', { type: 'success' });
 }
 
 export function exportProgressBackup() {
@@ -82,9 +103,11 @@ export function importProgressBackup(event) {
       state.progress = mergeProgress(state.progress, incoming);
       saveProgress();
       renderHome();
-      alert('✓ Progreso importado y fusionado correctamente.');
+      const n = Object.keys(incoming).length;
+      toast(`Progreso importado: ${n} ${n === 1 ? 'pregunta fusionada' : 'preguntas fusionadas'} con el actual.`, { type: 'success' });
     } catch (err) {
-      alert('✗ No se pudo leer el archivo de progreso: ' + err.message);
+      const reason = err instanceof SyntaxError ? 'no es un JSON válido.' : err.message;
+      toast('No se pudo leer el archivo de progreso: ' + reason, { type: 'error' });
     } finally {
       event.target.value = '';
     }

@@ -5,6 +5,7 @@ import { LETTERS } from '../config.js';
 import { reviewPriority } from '../core/scheduler.js';
 import { fmtTime, shuffle } from '../core/utils.js';
 import { $, announce, h, render } from '../dom.js';
+import { confirmDialog, promptDialog, showTextDialog, toast } from '../feedback.js';
 import { getQStat, recordAnswer, saveProgress, toggleFlagById } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, goHome, showView } from './nav.js';
@@ -195,23 +196,34 @@ export function toggleFlagCurrent() {
 
 // Avisos de preguntas con posibles errores: se guardan con el progreso
 // y se pueden copiar para enviárselos a quien mantenga el banco.
-export function reportQuestion(qid) {
+export async function reportQuestion(qid) {
   const st = getQStat(qid);
   if (st.reported) {
-    if (!confirm('Esta pregunta ya tiene un aviso:\n\n"' + st.reported + '"\n\n¿Quieres quitar el aviso?')) return false;
+    const remove = await confirmDialog({
+      title: '¿Quitar el aviso?',
+      message: `Esta pregunta ya tiene un aviso:\n«${st.reported}»`,
+      okText: 'Quitar aviso'
+    });
+    if (!remove) return false;
     delete st.reported;
   } else {
-    const note = prompt('¿Qué crees que está mal en esta pregunta? (opción correcta dudosa, texto cortado, errata…)', '');
+    const note = await promptDialog({
+      title: 'Avisar de un error',
+      label: '¿Qué crees que está mal en esta pregunta?',
+      placeholder: 'Opción correcta dudosa, texto cortado, errata…',
+      okText: 'Guardar aviso'
+    });
     if (note === null) return false;
     st.reported = note.trim() || 'Posible error';
   }
   state.progress[qid] = st;
   saveProgress();
+  toast(st.reported ? 'Aviso guardado. Puedes copiarlos todos desde el banco.' : 'Aviso quitado.', { type: 'success' });
   return true;
 }
-export function reportCurrent() {
+export async function reportCurrent() {
   if (!state.session) return;
-  if (reportQuestion(state.session.items[state.session.idx].q.id)) renderQuizQuestion({ focus: 'none' });
+  if (await reportQuestion(state.session.items[state.session.idx].q.id)) renderQuizQuestion({ focus: 'none' });
 }
 export function copyReports() {
   const lines = [];
@@ -219,14 +231,13 @@ export function copyReports() {
     const st = getQStat(q.id);
     if (st.reported) lines.push(`[${q.id}] ${s.name} · ${q.unit} · ${q.category}\n${q.stem}\nAviso: ${st.reported}`);
   }));
-  if (!lines.length) { alert('No hay avisos de error guardados.'); return; }
+  if (!lines.length) { toast('No hay avisos de error guardados.'); return; }
   const text = 'Avisos de preguntas del simulador\n\n' + lines.join('\n\n');
-  const done = () => alert(`✓ Copiados ${lines.length} aviso(s). Pégalos en un mensaje para enviarlos.`);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => prompt('Copia este texto:', text));
-  } else {
-    prompt('Copia este texto:', text);
-  }
+  const manualCopy = () => showTextDialog({ title: 'Copia los avisos', message: 'No se ha podido copiar automáticamente. Selecciona el texto y cópialo.', text });
+  if (!navigator.clipboard?.writeText) { manualCopy(); return; }
+  navigator.clipboard.writeText(text)
+    .then(() => toast(lines.length === 1 ? 'Aviso copiado. Pégalo en un mensaje para enviarlo.' : `${lines.length} avisos copiados. Pégalos en un mensaje para enviarlos.`, { type: 'success' }))
+    .catch(manualCopy);
 }
 
 export function prevQuestion() {
@@ -270,8 +281,12 @@ export function renderQuizMap() {
   document.getElementById('mapAnsweredInfo').textContent = `${answered}/${state.session.items.length}`;
 }
 
-export function confirmExitQuiz() {
-  if (confirm('¿Seguro que quieres salir del test actual?')) {
-    goHome();
-  }
+export async function confirmExitQuiz() {
+  const ok = await confirmDialog({
+    title: '¿Salir del test?',
+    message: state.session?.mode === 'study' ? 'Las respuestas que ya has dado se han guardado.' : 'Se perderán las respuestas de este test: solo se guardan al entregarlo.',
+    okText: 'Salir',
+    cancelText: 'Seguir con el test'
+  });
+  if (ok) goHome();
 }

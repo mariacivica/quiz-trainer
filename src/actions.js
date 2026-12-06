@@ -56,7 +56,7 @@ const clickActions = {
   // Banco de preguntas
   'toggle-bank-answers': () => toggleBankAnswers(),
   'toggle-card-answers': el => el.closest('.bank-card').classList.toggle('hide-answers'),
-  'report-question': el => { if (reportQuestion(el.dataset.qid)) renderBank(); },
+  'report-question': async el => { if (await reportQuestion(el.dataset.qid)) renderBank(); },
   'copy-reports': () => copyReports()
 };
 

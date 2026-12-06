@@ -4,17 +4,16 @@ import { STORAGE_KEY } from './config.js';
 import { applyAnswer, normalizeStat } from './core/progress.js';
 import { isDue } from './core/scheduler.js';
 import { state } from './state.js';
+import { readJSON, writeValue } from './storage.js';
 
 export function loadProgress() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  } catch (e) {
-    return {};
-  }
+  const saved = readJSON(STORAGE_KEY, {});
+  return saved && typeof saved === 'object' ? saved : {};
 }
 
+/** Guarda el progreso. Si falla, storage.js avisa al usuario (ver main.js). */
 export function saveProgress() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch(e) {}
+  return writeValue(STORAGE_KEY, state.progress);
 }
 
 export function getQStat(qid) {

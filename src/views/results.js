@@ -5,21 +5,27 @@ import { LETTERS } from '../config.js';
 import { computeScore } from '../core/scoring.js';
 import { fmtTime } from '../core/utils.js';
 import { announce, h, render, setPressed } from '../dom.js';
+import { closeDialog, confirmDialog, toast } from '../feedback.js';
 import { recordAnswer } from '../progress-store.js';
 import { state } from '../state.js';
 import { showView } from './nav.js';
 import { startQuiz, stopTimer } from './quiz.js';
 
-export function finishQuiz(timeUp = false) {
+export async function finishQuiz(timeUp = false) {
   if (!state.session) return;
   const unanswered = state.session.items.filter(it => it.selectedIdx === null).length;
   if (!timeUp && state.session.mode !== 'study' && unanswered > 0) {
-    if (!confirm(`Tienes ${unanswered} pregunta(s) sin contestar. ¿Quieres entregar y corregir el examen ahora?`)) {
-      return;
-    }
+    const ok = await confirmDialog({
+      title: '¿Entregar el test?',
+      message: unanswered === 1 ? 'Te queda 1 pregunta sin contestar.' : `Te quedan ${unanswered} preguntas sin contestar.`,
+      okText: 'Entregar y corregir',
+      cancelText: 'Seguir respondiendo'
+    });
+    if (!ok || !state.session) return;
   }
   stopTimer();
-  if (timeUp) alert('Se ha acabado el tiempo. El examen se ha entregado automáticamente.');
+  if (timeUp) closeDialog();
+  if (timeUp) toast('Se ha acabado el tiempo: el examen se ha entregado automáticamente.', { type: 'info', duration: 8000 });
 
   // Save exam answers to state.progress if exam mode
   let ok = 0, err = 0, skip = 0;
