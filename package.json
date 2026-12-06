@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "Simulador de tests de estudio con repaso espaciado",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage"
@@ -13,6 +16,8 @@
   "license": "MIT",
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
   }
 }
