@@ -1,0 +1,5 @@
+# Bancos de preguntas personales y copias de progreso: no se suben
+*.json
+!examples/*.json
+.DS_Store
+Thumbs.db
