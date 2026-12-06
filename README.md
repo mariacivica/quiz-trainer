@@ -1,148 +1,151 @@
-# Repasa · simulador de tests con repaso espaciado
+# Repasa · quiz trainer with spaced repetition
 
-![CI](https://github.com/mariacivica/simulador-tests/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml)
 
-**[Probar la demo →](https://mariacivica.github.io/simulador-tests/)**
+**[Try the live demo →](https://mariacivica.github.io/quiz-trainer/)** · [Leer en español](README.es.md)
 
-Aplicación web para preparar exámenes tipo test. Funciona en el navegador, sin dependencias, sin servidor y sin cuenta.
+A web app to prepare multiple-choice exams. It runs in the browser with no backend, no account and no runtime dependencies.
 
-Nació para preparar los exámenes parciales de mi máster: necesitaba algo más útil que un PDF de preguntas, con simulacros cronometrados y un sistema que me devolviera lo que más fallaba. Este repositorio incluye solo un **banco de ejemplo con contenido propio**. Cada persona importa su banco en JSON y este se queda en su navegador.
+I built it to prepare the mid-term exams of my master's degree: I needed something better than a PDF of questions, with timed mock exams and a system that kept bringing back the questions I got wrong. This repository only ships a **sample bank with original content**; anyone can import their own bank as JSON and it stays in their browser.
 
-![Captura de la portada](docs/captura-portada.png)
+![Home screen](docs/screenshot-en.png)
 
-## Funcionalidades
+## Features
 
-- **Tres modos de práctica**:
-  - **Estudio**: corrección inmediata con explicación.
-  - **Examen**: penalización por fallo y tiempo configurables.
-  - **Simulacro**: 40 preguntas en 90 minutos, mezcladas.
-- **Repaso espaciado**: cada pregunta vuelve a los 0, 1, 3, 7 o 14 días según la racha de aciertos. Las falladas tienen prioridad.
-- **Filtros**: por unidad, tipo de pregunta y estado (nuevas, falladas, no dominadas, marcadas como duda).
-- **Estadísticas** por asignatura, unidad y tipo, con lista de las preguntas más débiles.
-- **Banco consultable**: buscador, respuestas ocultables y avisos de errores en preguntas, que se pueden copiar para compartirlos.
-- **Bancos importables**: se valida el formato y se muestran mensajes de error claros.
-- **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos. Si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
-- **Sin `alert`/`confirm`/`prompt`**: avisos propios (toasts) y diálogos con `<dialog>` nativo, accesibles y con el estilo de la app.
-- **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
-- **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
+- **Three practice modes**:
+  - **Study**: instant feedback with the explanation.
+  - **Exam**: configurable penalty per wrong answer and time limit.
+  - **Mock exam**: 40 mixed questions in 90 minutes.
+- **Spaced repetition**: each question comes back after 0, 1, 3, 7 or 14 days depending on your streak of correct answers. Failed questions come first.
+- **Filters** by unit, question type and status (new, failed, not mastered, flagged as doubt).
+- **Statistics** by subject, unit and type, with a list of your weakest questions.
+- **Browsable bank**: search, hideable answers and error reports on questions that can be copied and shared.
+- **Importable banks**: the format is validated and errors are explained clearly.
+- **Spanish and English**: Spanish by default, with an ES / EN switch in the header. The choice is remembered, and the sample bank is available in both languages with shared progress.
+- **Saved progress** in `localStorage`, with JSON export and import. Imported progress is merged without losing data. If the browser cannot save (full storage or private browsing), the app says so instead of silently losing progress.
+- **No `alert`/`confirm`/`prompt`**: custom toasts and native `<dialog>` modals, accessible and styled like the app.
+- **Accessible**: fully usable with keyboard and screen reader (`aria-pressed` toggles, `aria-live` announcements, focus management, skip link), WCAG AA (Web Content Accessibility Guidelines) contrast in light and dark themes, and `prefers-reduced-motion` support. Audited with axe-core: 0 issues on every view.
+- **Comfortable**: keyboard shortcuts, dark mode and mobile layout.
 
-## Uso
+## Getting started
 
 ```bash
 npm install
-npm run dev      # servidor de desarrollo con recarga en caliente
-npm run build    # genera dist/index.html
+npm run dev      # dev server with hot reload
+npm run build    # outputs dist/index.html
 ```
 
-`npm run build` genera **un único `dist/index.html`** con todo dentro (gracias a `vite-plugin-singlefile`), que funciona abriéndolo con doble clic, sin servidor ni conexión. Es el mismo archivo que la CI publica en GitHub Pages.
+`npm run build` produces **a single `dist/index.html`** with everything inlined (thanks to `vite-plugin-singlefile`). It works by double-clicking it, with no server and no connection, and it is the same file the CI deploys to GitHub Pages.
 
-Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
+Try the sample bank or click **Import bank** to load your own.
 
 ## Tests
 
-La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 62 tests: 100 % de líneas cubiertas en `src/core/`, más tests del helper de DOM, del almacenamiento (simulando que está lleno) y de los diálogos. Se ejecutan en cada push con GitHub Actions.
+The logic without UI (bank validation, spaced repetition, progress merging and scoring) lives in `src/core/` and is unit tested with [Vitest](https://vitest.dev/). There are also tests for the DOM helper, storage (simulating full or blocked storage), dialogs and translations (both languages must have the same keys and placeholders). They run on every push with GitHub Actions.
 
 ```bash
-npm install
-npm test            # ejecuta los tests
-npm run coverage    # tests con informe de cobertura
+npm test            # run the tests
+npm run coverage    # tests with a coverage report
 ```
 
-## Calidad de código
+## Code quality
 
-- **ESLint**: errores y malas prácticas en JavaScript. Además prohíbe `innerHTML` (salvo en `src/dom.js`), `alert`/`confirm`/`prompt` y el uso directo de `localStorage` fuera de `src/storage.js`.
-- **Stylelint**: errores de CSS, selectores y propiedades duplicados, notación moderna.
-- **Prettier**: formato uniforme de JS, CSS, HTML, Markdown y JSON.
-- **Husky + lint-staged**: antes de cada commit se revisan y formatean los archivos modificados.
-- **CI/CD** (integración y despliegue continuos): en cada push se ejecutan lint, tests con cobertura y build; si todo pasa en `main`, la demo se publica automáticamente en GitHub Pages.
+- **ESLint** catches bugs and bad practices. Custom rules forbid `innerHTML` (except in `src/dom.js`), `alert`/`confirm`/`prompt` and direct `localStorage` access outside `src/storage.js`.
+- **Stylelint** catches CSS errors, duplicated selectors and properties, and enforces modern notation.
+- **Prettier** keeps JS, CSS, HTML, Markdown and JSON consistently formatted.
+- **Husky + lint-staged** check and format staged files before every commit.
+- **CI/CD**: every push runs lint, tests with coverage and the build; if everything passes on `main`, the demo is deployed to GitHub Pages automatically.
 
 ```bash
-npm run lint        # ESLint + Stylelint + comprobación de formato
-npm run format      # formatea todo con Prettier
+npm run lint        # ESLint + Stylelint + format check
+npm run format      # format everything with Prettier
 ```
 
-## Formato del banco de preguntas
+## Question bank format
 
-Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.json).
+There is a template in [`examples/bank-template.json`](examples/bank-template.json).
 
 ```json
 [
   {
-    "id": "mi_asignatura",
-    "name": "Mi asignatura",
+    "id": "my_subject",
+    "name": "My subject",
     "questions": [
       {
-        "id": "mi_1",
-        "unit": "Unidad 1",
-        "category": "Teoría",
-        "stem": "Enunciado de la pregunta",
-        "options": ["Opción A", "Opción B", "Opción C", "Opción D"],
+        "id": "my_1",
+        "unit": "Unit 1",
+        "category": "Theory",
+        "stem": "Question text",
+        "options": ["Option A", "Option B", "Option C", "Option D"],
         "correct": 1,
-        "explanation": "Por qué la B es la correcta."
+        "explanation": "Why B is correct."
       }
     ]
   }
 ]
 ```
 
-| Campo                        | Obligatorio | Notas                                                                                              |
-| ---------------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
-| `name`, `questions`          | Sí          | Una entrada por asignatura                                                                         |
-| `stem`, `options`, `correct` | Sí          | De 2 a 6 opciones. `correct` es la posición de la correcta, empezando en 0                         |
-| `id`                         | No          | Si falta, se genera. Solo letras, números, `_`, `.` y `-`. Mantenerlo estable conserva el progreso |
-| `unit`, `category`           | No          | Valor por defecto: `General`. Las unidades se detectan automáticamente                             |
-| `explanation`, `reference`   | No          | Se muestran al corregir                                                                            |
+| Field                        | Required | Notes                                                                                          |
+| ---------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `name`, `questions`          | Yes      | One entry per subject                                                                          |
+| `stem`, `options`, `correct` | Yes      | 2 to 6 options. `correct` is the position of the right answer, starting at 0                   |
+| `id`                         | No       | Generated if missing. Letters, numbers, `_`, `.` and `-` only. Keep it stable to keep progress |
+| `unit`, `category`           | No       | Defaults to `General`. Units are detected automatically                                        |
+| `explanation`, `reference`   | No       | Shown when an answer is marked                                                                 |
 
-> El `.gitignore` excluye los `*.json` para que no se suba por error un banco personal o una copia de progreso.
+> `.gitignore` excludes `*.json` files so a personal bank or a progress backup is never committed by mistake.
 
-## Tecnología y decisiones
+## Tech and decisions
 
-- **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
-- **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`).
-- **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
-- **CSS por capas** (`src/styles/`): cada selector se define una sola vez, sin estilos en línea salvo los anchos que dependen de los datos (barras de progreso). La visibilidad se controla con el atributo `hidden`.
-- **Seguridad**: el contenido de los bancos importados nunca se inserta como HTML. Las vistas construyen el DOM con un pequeño helper (`h()` en `src/dom.js`) que añade el texto como nodos de texto, y los ids se validan al importar.
-- **Eventos por delegación**: sin `onclick` en el HTML. Cada elemento declara su acción con `data-action` y un único listener la resuelve (`src/actions.js`).
+- **HTML, CSS and JavaScript without frameworks**, organised in ES modules and bundled with **Vite** into a single HTML file that works offline.
+- **State in `localStorage`** with versioned keys (`repasa_progress_v1`, `repasa_bank_v1`, `repasa_lang_v1`).
+- **Small i18n layer** (`src/i18n/`): static markup uses `data-i18n` attributes and dynamic views call `t()`. Switching language re-renders the current view in place, even in the middle of a test.
+- **Documented design system** in [`DESIGN.md`](DESIGN.md): colour tokens with their roles, typography, spacing and components for light and dark themes.
+- **Layered CSS** (`src/styles/`): each selector is defined once and there are no inline styles except data-driven widths (progress bars). Visibility is handled with the `hidden` attribute.
+- **Security**: imported content is never inserted as HTML. Views build the DOM with a small helper (`h()` in `src/dom.js`) that adds text as text nodes, and ids are validated on import.
+- **Event delegation**: no `onclick` in the HTML. Each element declares its action with `data-action` and a single listener handles it (`src/actions.js`).
 
 ```
-├── index.html               estructura y vistas
+├── index.html               markup and views
 ├── src/
-│   ├── main.js              punto de entrada: estado inicial y arranque
-│   ├── core/                lógica pura y testeable, sin DOM
-│   │   ├── bank.js          validación del banco y unidades
-│   │   ├── progress.js      estado por pregunta y fusión de progresos
-│   │   ├── scheduler.js     repaso espaciado
-│   │   ├── scoring.js       nota con penalización
-│   │   └── utils.js         barajar, formato de tiempo, escapado HTML
-│   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav)
-│   ├── state.js             estado compartido de la sesión
-│   ├── progress-store.js    progreso en localStorage
-│   ├── io.js                importar/exportar bancos y copias de progreso
-│   ├── actions.js           delegación de eventos (data-action)
-│   ├── dom.js               helper h() para crear DOM de forma segura
-│   ├── feedback.js          avisos (toasts) y diálogos de confirmación
-│   ├── storage.js           acceso a localStorage que nunca lanza errores
-│   ├── keyboard.js          atajos de teclado
-│   ├── config.js            constantes
-│   ├── data/demo-bank.js    banco de ejemplo
-│   └── styles/              CSS por capas: tokens, base, layout, components, views, utilities
-├── tests/                   tests unitarios (Vitest)
-├── examples/                plantilla de banco
-└── DESIGN.md                sistema de diseño
+│   ├── main.js              entry point: initial state, language and boot
+│   ├── core/                pure, testable logic (no DOM)
+│   │   ├── bank.js          bank validation and units
+│   │   ├── progress.js      per-question stats and progress merging
+│   │   ├── scheduler.js     spaced repetition
+│   │   ├── scoring.js       mark with penalty
+│   │   └── utils.js         shuffle, time format, HTML escaping
+│   ├── i18n/                translations (es.js, en.js) and t()
+│   ├── views/               one module per screen (home, setup, quiz, results, bank, stats, nav)
+│   ├── state.js             shared runtime state
+│   ├── progress-store.js    progress in localStorage
+│   ├── io.js                import/export of banks and progress backups
+│   ├── actions.js           event delegation (data-action)
+│   ├── dom.js               h() helper to build DOM safely
+│   ├── feedback.js          toasts and dialogs
+│   ├── storage.js           localStorage access that never throws
+│   ├── keyboard.js          keyboard shortcuts
+│   ├── config.js            constants
+│   ├── data/demo-bank.js    sample bank (Spanish and English)
+│   └── styles/              layered CSS: tokens, base, layout, components, views, utilities
+├── tests/                   unit tests (Vitest)
+├── examples/                bank template
+└── DESIGN.md                design system
 ```
 
-## Próximos pasos
+## Roadmap
 
-- [x] Tests unitarios de la lógica y CI (integración continua) con GitHub Actions.
-- [x] Separar la aplicación en módulos ES y compilar con Vite.
-- [x] Sustituir los `onclick` en línea por delegación de eventos y el `innerHTML` por nodos del DOM.
-- [x] Avisos y diálogos propios en lugar de `alert`/`confirm`, y errores de guardado visibles.
-- [x] CSS sin duplicados, organizado por capas y sin estilos en línea.
-- [x] ESLint, Stylelint, Prettier, hook de pre-commit y lint en la CI.
-- [x] Despliegue automático de la demo en GitHub Pages.
-- [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
-- [ ] Sincronización opcional entre dispositivos con un backend ligero.
+- [x] Unit tests for the core logic and CI with GitHub Actions.
+- [x] Split the app into ES modules bundled with Vite.
+- [x] Replace inline `onclick` handlers with event delegation and `innerHTML` with DOM nodes.
+- [x] Custom toasts and dialogs instead of `alert`/`confirm`, and visible storage errors.
+- [x] Deduplicated, layered CSS without inline styles.
+- [x] ESLint, Stylelint, Prettier, pre-commit hook and lint in CI.
+- [x] Automatic deployment of the demo to GitHub Pages.
+- [x] Spanish / English interface.
+- [ ] Installable PWA (Progressive Web App) that works offline.
+- [ ] Optional sync between devices with a lightweight backend.
 
-## Licencia
+## License
 
 MIT © María González Bejarano

@@ -1,23 +1,23 @@
 [
   {
-    "id": "mi_asignatura",
-    "name": "Mi asignatura",
+    "id": "my_subject",
+    "name": "My subject",
     "questions": [
       {
-        "id": "mi_1",
-        "unit": "Unidad 1",
-        "category": "Teoría",
-        "stem": "Escribe aquí el enunciado de la pregunta",
-        "options": ["Opción A", "Opción B (correcta)", "Opción C", "Opción D"],
+        "id": "my_1",
+        "unit": "Unit 1",
+        "category": "Theory",
+        "stem": "Write the question text here",
+        "options": ["Option A", "Option B (correct)", "Option C", "Option D"],
         "correct": 1,
-        "explanation": "Por qué la B es la correcta."
+        "explanation": "Why B is the correct answer."
       },
       {
-        "id": "mi_2",
-        "unit": "Unidad 2",
-        "category": "Casos prácticos",
-        "stem": "Otra pregunta, de otra unidad",
-        "options": ["Verdadero", "Falso"],
+        "id": "my_2",
+        "unit": "Unit 2",
+        "category": "Case studies",
+        "stem": "Another question, from another unit",
+        "options": ["True", "False"],
         "correct": 0,
         "explanation": ""
       }
