@@ -85,6 +85,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
 - **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`).
 - **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
+- **CSS por capas** (`src/styles/`): cada selector se define una sola vez, sin estilos en línea salvo los anchos que dependen de los datos (barras de progreso). La visibilidad se controla con el atributo `hidden`.
 - **Seguridad**: el contenido de los bancos importados nunca se inserta como HTML. Las vistas construyen el DOM con un pequeño helper (`h()` en `src/dom.js`) que añade el texto como nodos de texto, y los ids se validan al importar.
 - **Eventos por delegación**: sin `onclick` en el HTML. Cada elemento declara su acción con `data-action` y un único listener la resuelve (`src/actions.js`).
 
@@ -109,7 +110,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 │   ├── keyboard.js          atajos de teclado
 │   ├── config.js            constantes
 │   ├── data/demo-bank.js    banco de ejemplo
-│   └── styles.css           estilos (tokens en DESIGN.md)
+│   └── styles/              CSS por capas: tokens, base, layout, components, views, utilities
 ├── tests/                   tests unitarios (Vitest)
 ├── examples/                plantilla de banco
 └── DESIGN.md                sistema de diseño
@@ -121,6 +122,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - [x] Separar la aplicación en módulos ES y compilar con Vite.
 - [x] Sustituir los `onclick` en línea por delegación de eventos y el `innerHTML` por nodos del DOM.
 - [x] Avisos y diálogos propios en lugar de `alert`/`confirm`, y errores de guardado visibles.
+- [x] CSS sin duplicados, organizado por capas y sin estilos en línea.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 
