@@ -1,0 +1,17 @@
+// Constantes de la aplicación
+export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+export const STORAGE_KEY = 'repasa_progress_v1';
+export const THEME_KEY = 'repasa_theme_v1';
+export const BANK_KEY = 'repasa_bank_v1';
+
+export const SUBJECT_STYLES = [
+  { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>', accent: '#FF6B57', soft: 'rgba(255,107,87,0.16)' },
+  { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>', accent: '#2E9CEB', soft: 'rgba(46,156,235,0.16)' },
+  { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>', accent: '#F0A21A', soft: 'rgba(240,162,26,0.18)' },
+  { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.5 14.2c3.3-.4 6 1.6 6 4.8"/></svg>', accent: '#E2457A', soft: 'rgba(226,69,122,0.16)' },
+];
+
+// Formato del simulacro de examen: 40 preguntas en 90 minutos
+export const SIM_QUESTIONS = 40;
+export const SIM_SECONDS = 90 * 60;
+export const SECONDS_PER_Q = SIM_SECONDS / SIM_QUESTIONS; // 135 s = 2 min 15 s

@@ -1,5 +1,5 @@
 // Banco de ejemplo (contenido original). Sustitúyelo con "Importar banco" usando un .json con el mismo formato.
-window.DEMO_BANK = [
+export const DEMO_BANK = [
   {
     id: 'prog',
     name: 'Fundamentos de programación',

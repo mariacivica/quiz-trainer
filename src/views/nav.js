@@ -1,0 +1,35 @@
+// Tema, navegación entre vistas y utilidades comunes
+// Theme
+import { THEME_KEY } from '../config.js';
+import { state } from '../state.js';
+import { renderHome } from './home.js';
+import { stopTimer } from './quiz.js';
+
+export function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? 'Modo claro' : 'Modo oscuro';
+  localStorage.setItem(THEME_KEY, t);
+}
+export function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+
+// Views
+export function showView(id) {
+  if (id !== 'view-quiz') document.title = 'Repasa · Simulador de tests';
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('btnHomeNav').style.display = id === 'view-home' ? 'none' : 'inline-flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+export function goHome() {
+  stopTimer();
+  renderHome();
+  showView('view-home');
+}
+
+export function getSubject(id) {
+  return state.subjects.find(s => s.id === id);
+}

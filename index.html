@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -150,7 +149,7 @@
         <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem;" id="btnStartQuiz" onclick="startQuiz()">
           Comenzar Test
         </button>
-        <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="openBank(currentSubjectId)">
+        <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="openBank(state.currentSubjectId)">
           Consultar Banco de Preguntas
         </button>
       </div>
@@ -244,7 +243,7 @@
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn btn-primary" id="btnRetryWrong" onclick="retryWrongQuestions()" style="display:none;">Repasar solo los fallos</button>
-          <button class="btn btn-secondary" onclick="openConfig(currentSubjectId)">Nuevo test</button>
+          <button class="btn btn-secondary" onclick="openConfig(state.currentSubjectId)">Nuevo test</button>
           <button class="btn btn-secondary" onclick="goHome()">Inicio</button>
         </div>
       </div>
@@ -267,7 +266,7 @@
     <div class="breadcrumb" style="justify-content:space-between; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:10px;">
         <button class="btn btn-secondary btn-sm" onclick="goHome()">← Inicio</button>
-        <button class="btn btn-primary btn-sm" onclick="openConfig(currentSubjectId)">Hacer test de esta asignatura</button>
+        <button class="btn btn-primary btn-sm" onclick="openConfig(state.currentSubjectId)">Hacer test de esta asignatura</button>
       </div>
       <strong id="bankSubjTitle"></strong>
     </div>
@@ -314,8 +313,6 @@
 
 </main>
 
-<script src="data/demo-bank.js"></script>
-<script src="core.js"></script>
-<script src="app.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
