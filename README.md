@@ -24,12 +24,19 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 
 ## Uso
 
-1. Clona el repositorio y abre `index.html` en el navegador. También se puede publicar tal cual en GitHub Pages.
-2. Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
+```bash
+npm install
+npm run dev      # servidor de desarrollo con recarga en caliente
+npm run build    # genera dist/index.html
+```
+
+`npm run build` genera **un único `dist/index.html`** con todo dentro (gracias a `vite-plugin-singlefile`), que funciona abriéndolo con doble clic, sin servidor ni conexión. Ese mismo archivo se puede publicar en GitHub Pages.
+
+Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
 
 ## Tests
 
-La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `core.js` y tiene tests unitarios con [Vitest](https://vitest.dev/): 47 tests y 100 % de líneas cubiertas. Se ejecutan en cada push con GitHub Actions.
+La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 47 tests y 100 % de líneas cubiertas. Se ejecutan en cada push con GitHub Actions.
 
 ```bash
 npm install
@@ -73,26 +80,38 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 
 ## Tecnología y decisiones
 
-- **HTML, CSS y JavaScript sin frameworks ni compilación.** Es una herramienta pequeña que debía funcionar abriendo un archivo, incluso sin conexión.
+- **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
 - **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`).
 - **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
 - **Seguridad básica**: los textos de bancos importados se escapan antes de insertarse en el HTML y los ids se validan.
 
 ```
-├── index.html          estructura y vistas
-├── styles.css          estilos (tokens en DESIGN.md)
-├── core.js             lógica pura y testeable (banco, repaso espaciado, progreso, nota)
-├── app.js              estado, almacenamiento y vistas
-├── tests/              tests unitarios (Vitest)
-├── data/demo-bank.js   banco de ejemplo
-├── examples/           plantilla de banco
-└── DESIGN.md           sistema de diseño
+├── index.html               estructura y vistas
+├── src/
+│   ├── main.js              punto de entrada: estado inicial y arranque
+│   ├── core/                lógica pura y testeable, sin DOM
+│   │   ├── bank.js          validación del banco y unidades
+│   │   ├── progress.js      estado por pregunta y fusión de progresos
+│   │   ├── scheduler.js     repaso espaciado
+│   │   ├── scoring.js       nota con penalización
+│   │   └── utils.js         barajar, formato de tiempo, escapado HTML
+│   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav)
+│   ├── state.js             estado compartido de la sesión
+│   ├── progress-store.js    progreso en localStorage
+│   ├── io.js                importar/exportar bancos y copias de progreso
+│   ├── keyboard.js          atajos de teclado
+│   ├── config.js            constantes
+│   ├── data/demo-bank.js    banco de ejemplo
+│   └── styles.css           estilos (tokens en DESIGN.md)
+├── tests/                   tests unitarios (Vitest)
+├── examples/                plantilla de banco
+└── DESIGN.md                sistema de diseño
 ```
 
 ## Próximos pasos
 
 - [x] Tests unitarios de la lógica y CI (integración continua) con GitHub Actions.
-- [ ] Separar `app.js` en módulos ES (banco, progreso, vistas).
+- [x] Separar la aplicación en módulos ES y compilar con Vite.
 - [ ] Sustituir los `onclick` en línea por `addEventListener` y plantillas seguras.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
