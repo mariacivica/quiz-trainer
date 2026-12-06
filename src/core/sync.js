@@ -43,7 +43,10 @@ export function mergeSnapshots(local, remote) {
   const rem = normalizeSnapshot(remote);
   const resetAt = Math.max(loc.resetAt, rem.resetAt);
   const progress = mergeProgress(dropBeforeReset(loc.progress, resetAt), dropBeforeReset(rem.progress, resetAt));
-  const remoteBankIsNewer = rem.bank.updatedAt > loc.bank.updatedAt;
+  // Same timestamp but only the remote side has a bank (e.g. both without timestamp): a bank beats no bank
+  const remoteBankIsNewer =
+    rem.bank.updatedAt > loc.bank.updatedAt ||
+    (rem.bank.updatedAt === loc.bank.updatedAt && !loc.bank.subjects && !!rem.bank.subjects);
   return {
     snapshot: { version: SNAPSHOT_VERSION, resetAt, progress, bank: remoteBankIsNewer ? rem.bank : loc.bank },
     bankChanged: remoteBankIsNewer

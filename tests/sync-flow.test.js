@@ -82,6 +82,17 @@ describe('Drive sync flow', () => {
     expect(drive.updateJsonFile).not.toHaveBeenCalled(); // same data in another key order: nothing to upload
   });
 
+  it('uploads a bank imported before sync existed (no timestamp) so other devices get it', async () => {
+    token = 'tok';
+    localStorage.setItem(BANK_KEY, JSON.stringify(remoteBank));
+    drive.findFile.mockResolvedValue('f1');
+    drive.readJsonFile.mockResolvedValue({ resetAt: 0, progress: {}, bank: { updatedAt: 0, subjects: remoteBank } });
+    await syncNow();
+    const uploaded = drive.updateJsonFile.mock.calls[0][2];
+    expect(uploaded.bank.updatedAt).toBe(1);
+    expect(uploaded.bank.subjects[0].id).toBe('m1');
+  });
+
   it('an expired session leaves the changes pending and tells the user', async () => {
     token = 'tok';
     drive.findFile.mockRejectedValue(new drive.DriveError(401));

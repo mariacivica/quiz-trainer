@@ -67,11 +67,11 @@ export function renderSyncButton() {
 
 function localSnapshot() {
   const meta = readMeta();
-  return {
-    resetAt: meta.resetAt,
-    progress: state.progress,
-    bank: { updatedAt: meta.bankUpdatedAt, subjects: readJSON(BANK_KEY, null) }
-  };
+  const subjects = readJSON(BANK_KEY, null);
+  // A bank imported before sync existed has no timestamp: count it as 1 ms, so it still beats
+  // "no bank" on another device but loses to any bank imported later
+  const updatedAt = meta.bankUpdatedAt || (subjects ? 1 : 0);
+  return { resetAt: meta.resetAt, progress: state.progress, bank: { updatedAt, subjects } };
 }
 
 /** Applies the merged data to this device. Returns true if the question bank changed. */

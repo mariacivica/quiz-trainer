@@ -49,6 +49,15 @@ describe('mergeSnapshots', () => {
     expect(bankChanged).toBe(false);
   });
 
+  it('a bank without timestamp still reaches a device that has no bank', () => {
+    const { snapshot, bankChanged } = mergeSnapshots(
+      { bank: { updatedAt: 0, subjects: null } },
+      { bank: { updatedAt: 0, subjects: bankB } }
+    );
+    expect(snapshot.bank.subjects).toBe(bankB);
+    expect(bankChanged).toBe(true);
+  });
+
   it('ignores malformed remote data instead of failing', () => {
     const { snapshot } = mergeSnapshots({ progress: { q1: { ok: 1, ts: 1 } } }, { progress: 'oops', bank: 7 });
     expect(snapshot.progress.q1).toMatchObject({ ok: 1 });
