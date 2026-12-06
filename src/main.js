@@ -9,7 +9,8 @@ import { toast } from './feedback.js';
 import { DEFAULT_LANGUAGE, getLanguage, onLanguageChange, setLanguage, t } from './i18n/index.js';
 import { isQuotaError, isStorageAvailable, readString, setStorageErrorHandler, writeValue } from './storage.js';
 import { loadBank, loadDemoBank } from './io.js';
-import { applyTheme } from './views/nav.js';
+import { initSync, renderSyncButton } from './sync.js';
+import { applyTheme, goHome } from './views/nav.js';
 import { renderHome } from './views/home.js';
 import { openConfig, updateConfigSummary } from './views/setup.js';
 import { renderQuizQuestion } from './views/quiz.js';
@@ -67,6 +68,7 @@ onLanguageChange(lang => {
   }
   applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
   renderBankLabel();
+  renderSyncButton();
   rerenderCurrentView({ bankSwapped });
 });
 
@@ -87,3 +89,14 @@ if (!isStorageAvailable()) {
 applyTheme(readString(THEME_KEY, 'light'));
 renderBankLabel();
 renderHome();
+initSync({
+  // Data from another device: refresh what is on screen (but never interrupt a test in progress)
+  dataChanged: ({ bankChanged }) => {
+    renderBankLabel();
+    const active = document.querySelector('.view.active')?.id;
+    if (active === 'view-quiz' || active === 'view-results') return;
+    // A different bank may not contain the subject on screen, so go back to the subject list
+    if (bankChanged) goHome();
+    else rerenderCurrentView({ bankSwapped: false });
+  }
+});

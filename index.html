@@ -53,6 +53,20 @@
           Cargar progreso
         </button>
         <input type="file" id="importProgressFile" accept=".json,application/json" hidden />
+        <button class="btn btn-secondary btn-sm btn-sync" id="btnSync" data-action="sync-drive" hidden>
+          Conectar Drive
+        </button>
+        <button
+          class="btn btn-secondary btn-sm btn-icon"
+          id="btnSyncOff"
+          data-action="disconnect-drive"
+          hidden
+          aria-label="Desconectar Google Drive"
+          title="Desconectar Google Drive"
+          data-i18n-attr="aria-label:sync.disconnect;title:sync.disconnect"
+        >
+          ×
+        </button>
         <button
           class="btn btn-secondary btn-sm"
           data-action="pick-bank-file"

@@ -690,3 +690,13 @@ button.chip {
   outline: 3px solid var(--sun);
   outline-offset: 2px;
 }
+
+/* Drive sync: highlight when there are changes waiting to be uploaded */
+.btn-sync.is-pending {
+  border-color: var(--warning);
+}
+
+.btn-icon {
+  min-width: 2.25rem;
+  padding-inline: 0.5rem;
+}

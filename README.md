@@ -23,6 +23,7 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 - **Importable banks**: the format is validated and errors are explained clearly.
 - **Spanish and English**: Spanish by default, with an ES / EN switch in the header. The choice is remembered, and the sample bank is available in both languages with shared progress.
 - **Saved progress** in `localStorage`, with JSON export and import. Imported progress is merged without losing data. If the browser cannot save (full storage or private browsing), the app says so instead of silently losing progress.
+- **Sync across devices with Google Drive** (optional): sign in with Google and your progress and imported bank are kept in step between your computer and your phone. See [Sync with Google Drive](#sync-with-google-drive).
 - **No `alert`/`confirm`/`prompt`**: custom toasts and native `<dialog>` modals, accessible and styled like the app.
 - **Accessible**: fully usable with keyboard and screen reader (`aria-pressed` toggles, `aria-live` announcements, focus management, skip link), WCAG AA (Web Content Accessibility Guidelines) contrast in light and dark themes, and `prefers-reduced-motion` support. Audited with axe-core: 0 issues on every view.
 - **Comfortable**: keyboard shortcuts, dark mode and mobile layout.
@@ -75,6 +76,19 @@ QUESTIONS:
 ```
 
 Always review the result before studying with it: an AI can make mistakes, especially with the correct answers.
+
+## Sync with Google Drive
+
+Press **Connect Drive** in the header and sign in with Google. From then on:
+
+- Your progress and your imported bank are saved in a **hidden app folder in your own Google Drive** (`appDataFolder`). Only this app can see it; it does not appear among your files, and nothing goes to any other server.
+- On another device, open the demo, press **Sync Drive** and everything appears, including your own question bank.
+- Each answer syncs a few seconds later. Without a connection the app keeps working and syncs on the next click.
+- Merging is done per question: the highest correct/wrong counts and the most recent result win. A progress reset or a newly imported bank on one device reaches the others too.
+
+Limits: Google sign-in needs a real web address, so sync is not available when you open the HTML file with a double click. The Google session lasts about an hour; after that, one click on the button signs you in again.
+
+**In a fork**, the feature stays hidden until you set your own `GOOGLE_CLIENT_ID` in `src/config.js`: create a project in Google Cloud, enable the Google Drive API, configure the OAuth consent screen and create an OAuth client of type _Web application_ with your site as an authorised JavaScript origin. The app only asks for the `drive.appdata` scope, which Google classifies as non-sensitive, so no app review is needed.
 
 ## Development
 
@@ -148,6 +162,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 
 - **HTML, CSS and JavaScript without frameworks**, organised in ES modules and bundled with **Vite** into a single HTML file that works offline.
 - **State in `localStorage`** with versioned keys (`repasa_progress_v1`, `repasa_bank_v1`, `repasa_lang_v1`).
+- **Local-first sync**: Google Drive is an optional copy, never the source of truth. The merge is pure, tested logic (`src/core/sync.js`); the Drive client uses plain `fetch` (`src/drive.js`) and the access token lives only in memory.
 - **Small i18n layer** (`src/i18n/`): static markup uses `data-i18n` attributes and dynamic views call `t()`. Switching language re-renders the current view in place, even in the middle of a test.
 - **Documented design system** in [`DESIGN.md`](DESIGN.md): colour tokens with their roles, typography, spacing and components for light and dark themes.
 - **Layered CSS** (`src/styles/`): each selector is defined once and there are no inline styles except data-driven widths (progress bars). Visibility is handled with the `hidden` attribute.
@@ -163,12 +178,16 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 │   │   ├── progress.js      per-question stats and progress merging
 │   │   ├── scheduler.js     spaced repetition
 │   │   ├── scoring.js       mark with penalty
+│   │   ├── sync.js          merging the data of two devices
 │   │   └── utils.js         shuffle, time format, HTML escaping
 │   ├── i18n/                translations (es.js, en.js) and t()
 │   ├── views/               one module per screen (home, setup, quiz, results, bank, stats, nav)
 │   ├── state.js             shared runtime state
 │   ├── progress-store.js    progress in localStorage
 │   ├── io.js                import/export of banks and progress backups
+│   ├── sync.js              Google Drive sync (button, automatic sync)
+│   ├── drive.js             minimal Drive client for the hidden app folder
+│   ├── google-auth.js       Google sign-in (Google Identity Services)
 │   ├── actions.js           event delegation (data-action)
 │   ├── dom.js               h() helper to build DOM safely
 │   ├── feedback.js          toasts and dialogs
@@ -194,7 +213,8 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 - [x] Spanish / English interface.
 - [ ] Import questions from a spreadsheet (CSV, comma-separated values) and download the template from the app.
 - [ ] Installable PWA (Progressive Web App) that works offline.
-- [ ] Optional sync between devices with a lightweight backend.
+- [x] Optional sync between devices with Google Drive.
+- [ ] Own backend (Spring Boot) for sync with user accounts.
 
 ## License
 

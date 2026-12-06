@@ -3,7 +3,7 @@ import { DEMO_BANKS } from './data/demo-bank.js';
 import { BANK_KEY, STORAGE_KEY } from './config.js';
 import { BankValidationError, validateBank } from './core/bank.js';
 import { mergeProgress } from './core/progress.js';
-import { saveProgress } from './progress-store.js';
+import { saveProgress, writeMeta } from './progress-store.js';
 import { state } from './state.js';
 import { t } from './i18n/index.js';
 import { confirmDialog, toast } from './feedback.js';
@@ -48,6 +48,7 @@ export function importBankFile(event) {
       } catch (error) {
         throw new Error(t(isQuotaError(error) ? 'import.tooLarge' : 'import.storageBlocked'), { cause: error });
       }
+      writeMeta({ bankUpdatedAt: Date.now() }); // the newest bank wins when syncing devices
       location.reload();
     })
     .catch(err => {
@@ -66,6 +67,7 @@ export async function resetToDemoBank() {
   });
   if (!ok) return;
   removeValue(BANK_KEY);
+  writeMeta({ bankUpdatedAt: Date.now() });
   location.reload();
 }
 
@@ -78,6 +80,7 @@ export async function confirmResetAll() {
   });
   if (!ok) return;
   state.progress = {};
+  writeMeta({ resetAt: Date.now() }); // so synced devices discard their older answers too
   saveProgress();
   goHome();
   toast(t('resetAll.done'), { type: 'success' });

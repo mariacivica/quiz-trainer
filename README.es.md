@@ -23,6 +23,7 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Bancos importables**: se valida el formato y se muestran mensajes de error claros.
 - **Español e inglés**: español por defecto, con un selector ES / EN en la cabecera. La elección se recuerda y el banco de ejemplo existe en los dos idiomas, con el progreso compartido.
 - **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos. Si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
+- **Sincronización entre dispositivos con Google Drive** (opcional): inicias sesión con Google y tu progreso y tu banco importado se mantienen iguales en el ordenador y en el móvil. Ver [Sincronizar con Google Drive](#sincronizar-con-google-drive).
 - **Sin `alert`/`confirm`/`prompt`**: avisos propios (toasts) y diálogos con `<dialog>` nativo, accesibles y con el estilo de la app.
 - **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
 - **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
@@ -75,6 +76,19 @@ PREGUNTAS:
 ```
 
 Revisa siempre el resultado antes de estudiar con él: una IA puede equivocarse, sobre todo con las respuestas correctas.
+
+## Sincronizar con Google Drive
+
+Pulsa **Conectar Drive** en la cabecera e inicia sesión con Google. A partir de ahí:
+
+- Tu progreso y tu banco importado se guardan en una **carpeta oculta de la app dentro de tu propio Google Drive** (`appDataFolder`). Solo esta app puede verla: no aparece entre tus archivos y nada se envía a ningún otro servidor.
+- En otro dispositivo, abre la demo, pulsa **Sincronizar Drive** y aparece todo, incluido tu banco de preguntas.
+- Cada respuesta se sincroniza a los pocos segundos. Sin conexión la app sigue funcionando y sincroniza en el siguiente clic.
+- La fusión se hace pregunta a pregunta: ganan los contadores más altos de aciertos y fallos y el resultado más reciente. Reiniciar el progreso o importar un banco nuevo en un dispositivo también llega a los demás.
+
+Límites: el inicio de sesión de Google necesita una dirección web real, así que la sincronización no está disponible al abrir el archivo HTML con doble clic. La sesión de Google dura alrededor de una hora; después, un clic en el botón vuelve a iniciarla.
+
+**En un fork**, la función queda oculta hasta que pongas tu propio `GOOGLE_CLIENT_ID` en `src/config.js`: crea un proyecto en Google Cloud, activa la API de Google Drive, configura la pantalla de consentimiento de OAuth y crea un cliente OAuth de tipo _Aplicación web_ con tu sitio como origen de JavaScript autorizado. La app solo pide el permiso `drive.appdata`, que Google clasifica como no sensible, así que no hace falta revisión de la app.
 
 ## Desarrollo
 
@@ -148,6 +162,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 
 - **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
 - **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`, `repasa_lang_v1`).
+- **Sincronización _local-first_**: Google Drive es una copia opcional, nunca la fuente de verdad. La fusión es lógica pura y testeada (`src/core/sync.js`); el cliente de Drive usa `fetch` sin SDK (`src/drive.js`) y el token de acceso solo vive en memoria.
 - **Capa de traducción propia** (`src/i18n/`): el HTML estático usa atributos `data-i18n` y las vistas llaman a `t()`. Al cambiar de idioma se vuelve a pintar la vista actual sin perder el sitio, incluso a mitad de un test.
 - **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
 - **CSS por capas** (`src/styles/`): cada selector se define una sola vez, sin estilos en línea salvo los anchos que dependen de los datos (barras de progreso). La visibilidad se controla con el atributo `hidden`.
@@ -163,12 +178,16 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 │   │   ├── progress.js      estado por pregunta y fusión de progresos
 │   │   ├── scheduler.js     repaso espaciado
 │   │   ├── scoring.js       nota con penalización
+│   │   ├── sync.js          fusión de los datos de dos dispositivos
 │   │   └── utils.js         barajar, formato de tiempo, escapado HTML
 │   ├── i18n/                traducciones (es.js, en.js) y t()
 │   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav)
 │   ├── state.js             estado compartido de la sesión
 │   ├── progress-store.js    progreso en localStorage
 │   ├── io.js                importar/exportar bancos y copias de progreso
+│   ├── sync.js              sincronización con Google Drive (botón, sincronización automática)
+│   ├── drive.js             cliente mínimo de Drive para la carpeta oculta de la app
+│   ├── google-auth.js       inicio de sesión con Google (Google Identity Services)
 │   ├── actions.js           delegación de eventos (data-action)
 │   ├── dom.js               helper h() para crear DOM de forma segura
 │   ├── feedback.js          avisos (toasts) y diálogos de confirmación
@@ -194,7 +213,8 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 - [x] Interfaz en español e inglés.
 - [ ] Importar preguntas desde una hoja de cálculo (CSV, valores separados por comas) y descargar la plantilla desde la app.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
-- [ ] Sincronización opcional entre dispositivos con un backend ligero.
+- [x] Sincronización opcional entre dispositivos con Google Drive.
+- [ ] Backend propio (Spring Boot) para sincronizar con cuentas de usuario.
 
 ## Licencia
 

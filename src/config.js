@@ -4,6 +4,14 @@ export const STORAGE_KEY = 'repasa_progress_v1';
 export const THEME_KEY = 'repasa_theme_v1';
 export const LANG_KEY = 'repasa_lang_v1';
 export const BANK_KEY = 'repasa_bank_v1';
+export const META_KEY = 'repasa_meta_v1'; // { resetAt, bankUpdatedAt }: needed to merge devices
+export const SYNC_KEY = 'repasa_sync_v1'; // { connected, lastSyncAt }
+
+// Google Drive sync. The client ID is public by design (it identifies the app, it is not a secret).
+// Leave it empty to hide the feature, e.g. in a fork without its own Google Cloud project.
+export const GOOGLE_CLIENT_ID = '108251634172-dks60qhdjmkvptl4ma53bkpt12e8cs3e.apps.googleusercontent.com';
+export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+export const DRIVE_FILE_NAME = 'quiz-trainer-sync.json';
 
 export const SUBJECT_STYLES = [
   {

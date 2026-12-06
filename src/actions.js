@@ -4,6 +4,7 @@ import { $ } from './dom.js';
 import { setLanguage } from './i18n/index.js';
 import { state } from './state.js';
 import { confirmResetAll, exportProgressBackup, importBankFile, importProgressBackup, resetToDemoBank } from './io.js';
+import { connectOrSync, disconnectSync } from './sync.js';
 import { goHome, toggleTheme } from './views/nav.js';
 import { openBank, renderBank, toggleBankAnswers } from './views/bank.js';
 import { openConfig, setCfgCount, setCfgFilter, setCfgMode, setCfgPenalty, setCfgTime } from './views/setup.js';
@@ -34,6 +35,8 @@ const clickActions = {
   'pick-bank-file': () => $('importBankFile').click(),
   'reset-demo-bank': () => resetToDemoBank(),
   'reset-progress': () => confirmResetAll(),
+  'sync-drive': () => connectOrSync(),
+  'disconnect-drive': () => disconnectSync(),
 
   // Subjects
   'open-config': el => openConfig(subjectOf(el)),
