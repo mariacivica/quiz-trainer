@@ -19,7 +19,8 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Estadísticas** por asignatura, unidad y tipo, con lista de las preguntas más débiles.
 - **Banco consultable**: buscador, respuestas ocultables y avisos de errores en preguntas, que se pueden copiar para compartirlos.
 - **Bancos importables**: se valida el formato y se muestran mensajes de error claros.
-- **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos.
+- **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos. Si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
+- **Sin `alert`/`confirm`/`prompt`**: avisos propios (toasts) y diálogos con `<dialog>` nativo, accesibles y con el estilo de la app.
 - **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
 - **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
 
@@ -37,7 +38,7 @@ Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
 
 ## Tests
 
-La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 51 tests y 100 % de líneas cubiertas en `src/core/`, más tests del helper de DOM. Se ejecutan en cada push con GitHub Actions.
+La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 62 tests: 100 % de líneas cubiertas en `src/core/`, más tests del helper de DOM, del almacenamiento (simulando que está lleno) y de los diálogos. Se ejecutan en cada push con GitHub Actions.
 
 ```bash
 npm install
@@ -103,6 +104,8 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 │   ├── io.js                importar/exportar bancos y copias de progreso
 │   ├── actions.js           delegación de eventos (data-action)
 │   ├── dom.js               helper h() para crear DOM de forma segura
+│   ├── feedback.js          avisos (toasts) y diálogos de confirmación
+│   ├── storage.js           acceso a localStorage que nunca lanza errores
 │   ├── keyboard.js          atajos de teclado
 │   ├── config.js            constantes
 │   ├── data/demo-bank.js    banco de ejemplo
@@ -117,6 +120,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - [x] Tests unitarios de la lógica y CI (integración continua) con GitHub Actions.
 - [x] Separar la aplicación en módulos ES y compilar con Vite.
 - [x] Sustituir los `onclick` en línea por delegación de eventos y el `innerHTML` por nodos del DOM.
+- [x] Avisos y diálogos propios en lugar de `alert`/`confirm`, y errores de guardado visibles.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 
