@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import core from '../core.js';
-
-const { mergeProgress } = core;
+import { mergeProgress } from '../src/core/progress.js';
 
 describe('mergeProgress', () => {
   it('añade preguntas que solo están en el progreso importado', () => {

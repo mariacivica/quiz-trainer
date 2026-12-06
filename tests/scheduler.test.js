@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import core from '../core.js';
-
-const { isDue, reviewPriority, applyAnswer, normalizeStat, DAY_MS } = core;
+import { isDue, reviewPriority, DAY_MS } from '../src/core/scheduler.js';
+import { applyAnswer, normalizeStat } from '../src/core/progress.js';
 const NOW = Date.UTC(2026, 11, 6, 10, 0, 0);
 const daysAgo = d => NOW - d * DAY_MS;
 

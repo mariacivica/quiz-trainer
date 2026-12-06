@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import core from '../core.js';
-
-const { validateBank, unitsOf, shortUnit } = core;
+import { validateBank, unitsOf, shortUnit } from '../src/core/bank.js';
 
 const question = (extra = {}) => ({ stem: '¿Pregunta?', options: ['a', 'b', 'c'], correct: 1, ...extra });
 const bankWith = (...questions) => [{ name: 'Asignatura', questions }];

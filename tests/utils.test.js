@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import core from '../core.js';
-
-const { computeScore, shuffle, fmtTime, escapeHtml } = core;
+import { computeScore } from '../src/core/scoring.js';
+import { shuffle, fmtTime, escapeHtml } from '../src/core/utils.js';
 
 describe('computeScore', () => {
   it('sin penalización: 7 de 10 es un 7 y aprueba', () => {
