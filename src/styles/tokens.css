@@ -1,0 +1,58 @@
+/* Tokens de diseño (colores, radios, sombras) en tema claro y oscuro. Ver DESIGN.md. */
+
+:root {
+  --bg: #FFF8EE;
+  --surface: #FFFFFF;
+  --surface-2: #FFF2E0;
+  --border: #EEDFC9;
+  --text: #2B2733;
+  --text-muted: #6F6878;
+  --primary: #077468;
+  --primary-hover: #066357;
+  --primary-deep: #054E45;
+  --primary-soft: #DDF4EF;
+  --on-accent: #FFFFFF;
+  --sun: #FFC23D;
+  --sun-soft: #FFF1CC;
+  --success: #1F7A1D;
+  --success-deep: #155914;
+  --success-soft: #E4F7E1;
+  --success-border: #8FD68A;
+  --danger: #BE2F38;
+  --danger-deep: #8E1F27;
+  --danger-soft: #FDE7E8;
+  --danger-border: #F2A3A7;
+  --warning: #8A5200;
+  --warning-soft: #FFF1CC;
+  --shadow: 0 3px 0 #EEDFC9;
+  --shadow-lg: 0 5px 0 #E6D3B8;
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+[data-theme="dark"] {
+  --bg: #17141F;
+  --surface: #221E2C;
+  --surface-2: #2B2638;
+  --border: #3A3449;
+  --text: #F5F1EA;
+  --text-muted: #B3ABBE;
+  --primary: #2CC9B2;
+  --primary-hover: #3ED6C0;
+  --primary-deep: #1A9A87;
+  --primary-soft: rgba(44,201,178,0.16);
+  --on-accent: #0F2A26;
+  --sun-soft: rgba(255,194,61,0.16);
+  --success: #58D455;
+  --success-deep: #33A231;
+  --success-soft: rgba(88,212,85,0.14);
+  --success-border: rgba(88,212,85,0.5);
+  --danger: #FF6B72;
+  --danger-deep: #C9434A;
+  --danger-soft: rgba(255,107,114,0.14);
+  --danger-border: rgba(255,107,114,0.5);
+  --warning: #FFB648;
+  --warning-soft: rgba(255,182,72,0.15);
+  --shadow: 0 3px 0 #0E0C13;
+  --shadow-lg: 0 5px 0 #0E0C13;
+}

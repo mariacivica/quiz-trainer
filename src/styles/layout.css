@@ -1,0 +1,137 @@
+/* Estructura general: cabecera, contenedor, vistas. */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  backdrop-filter: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: var(--primary);
+  box-shadow: 0 3px 0 var(--primary-deep);
+  border-radius: 12px;
+  font-weight: 900;
+  transform: rotate(-4deg);
+}
+
+.brand h1 {
+  letter-spacing: -0.01em;
+  font-weight: 900;
+  font-size: 1.12rem;
+}
+
+.brand span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.view {
+  display: none;
+  animation: fadeIn 0.22s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--primary);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--primary-deep);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.brand:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.skip-link:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    flex-wrap: wrap;
+    position: static;
+    padding: 12px 14px;
+  }
+  .topbar-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .topbar-actions .btn {
+    flex: 1 1 auto;
+    font-size: 0.76rem;
+    padding: 6px 8px;
+  }
+  .container {
+    padding: 18px 12px 48px;
+  }
+}

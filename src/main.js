@@ -1,5 +1,5 @@
 // Punto de entrada de la aplicación (Vite)
-import './styles.css';
+import './styles/index.css';
 import { THEME_KEY } from './config.js';
 import { state } from './state.js';
 import { loadProgress } from './progress-store.js';
