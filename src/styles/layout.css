@@ -125,8 +125,26 @@
   }
 
   .topbar-actions {
+    position: relative;
     width: 100%;
     gap: 6px;
+  }
+
+  /* The "My data" menu opens below the whole header, full width */
+  .data-menu-wrap {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .data-menu-wrap > .btn {
+    width: 100%;
+  }
+
+  .data-menu {
+    left: 0;
+    right: 0;
+    width: auto;
   }
 
   .topbar-actions .btn {

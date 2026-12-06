@@ -51,7 +51,8 @@ function openDialog({
   okText = t('dialog.ok'),
   cancelText = t('dialog.cancel'),
   danger = false,
-  focus = 'ok'
+  focus = 'ok',
+  wide = false
 }) {
   const dialog = $('appDialog');
   const okBtn = $('appDialogOk');
@@ -66,6 +67,7 @@ function openDialog({
   okBtn.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
   cancelBtn.textContent = cancelText;
   cancelBtn.hidden = cancelText === null;
+  dialog.classList.toggle('is-wide', wide);
 
   return new Promise(resolve => {
     const form = dialog.querySelector('form');
@@ -139,6 +141,11 @@ export function showTextDialog({ title, message, text }) {
   });
   field.value = text;
   return openDialog({ title, message, body: field, okText: t('dialog.close'), cancelText: null });
+}
+
+/** Shows read-only content (e.g. the help) with a single "Close" button. */
+export function showContentDialog({ title, body }) {
+  return openDialog({ title, body, okText: t('dialog.close'), cancelText: null, wide: true });
 }
 
 /** Closes the open dialog, if any, as if it were cancelled. */

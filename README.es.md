@@ -24,6 +24,7 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Español e inglés**: español por defecto, con un selector ES / EN en la cabecera. La elección se recuerda y el banco de ejemplo existe en los dos idiomas, con el progreso compartido.
 - **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos. Si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
 - **Sincronización entre dispositivos con Google Drive** (opcional): inicias sesión con Google y tu progreso y tu banco importado se mantienen iguales en el ordenador y en el móvil. Ver [Sincronizar con Google Drive](#sincronizar-con-google-drive).
+- **Pensada para gente sin conocimientos técnicos**: una guía de inicio en la pantalla principal, una ventana de **Ayuda** con las dudas frecuentes y un menú **Mis datos** donde cada opción explica para qué sirve.
 - **Sin `alert`/`confirm`/`prompt`**: avisos propios (toasts) y diálogos con `<dialog>` nativo, accesibles y con el estilo de la app.
 - **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
 - **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
@@ -31,17 +32,17 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 ## Usar tus propias preguntas (sin programar)
 
 1. **Abre la app**: [demo en vivo](https://mariacivica.github.io/quiz-trainer/). No hay que instalar nada.
-2. **Descarga la plantilla**: abre [`examples/bank-template.json`](examples/bank-template.json) y pulsa **Download raw file** (el icono de descarga arriba a la derecha del archivo).
+2. **Descarga la plantilla**: en la app, abre **Mis datos** → **Descargar plantilla de preguntas** (o abre aquí [`examples/bank-template.json`](examples/bank-template.json) y pulsa **Download raw file**).
 3. **Rellénala** con tus asignaturas y preguntas, de una de estas dos formas:
    - Edita el archivo con cualquier editor de texto (Bloc de notas, VS Code…) siguiendo el [formato de más abajo](#formato-del-banco-de-preguntas).
    - O pide a un asistente de IA (inteligencia artificial) que lo escriba a partir de tus apuntes o de una lista de preguntas: mira [las instrucciones de más abajo](#crear-el-banco-con-un-asistente-de-ia).
-4. **Impórtala**: en la app, pulsa **Importar banco** y elige tu archivo `.json`. Si algo está mal, la app te dice exactamente dónde, por ejemplo: _"Biología, pregunta 12: "correct" debe ser la posición (empezando en 0) de la opción correcta."_ Corrígelo y vuelve a importarlo.
-5. Para volver a las preguntas de ejemplo, pulsa **Banco de ejemplo** en la cabecera.
+4. **Impórtala**: en la app, abre **Mis datos** → **Usar mis propias preguntas** y elige tu archivo `.json`. Si algo está mal, la app te dice exactamente dónde, por ejemplo: _"Biología, pregunta 12: "correct" debe ser la posición (empezando en 0) de la opción correcta."_ Corrígelo y vuelve a importarlo.
+5. Para volver a las preguntas de ejemplo, abre **Mis datos** → **Volver a las preguntas de ejemplo**.
 
 **¿Dónde están mis datos?** Tu banco y tu progreso se quedan **en tu navegador**: no se suben a ningún sitio.
 
-- El progreso se guarda por navegador y dispositivo. Para pasarlo a otro ordenador o navegador, usa **Guardar progreso** (descarga una copia `.json`) y **Cargar progreso** en el otro. Al cargarlo se fusiona con lo que ya había, así que no se pierde nada.
-- Si borras los datos del navegador, se borran el banco y el progreso: guarda una copia con **Guardar progreso**.
+- El progreso se guarda por navegador y dispositivo. Para pasarlo a otro ordenador o navegador, conecta Google Drive (ver más abajo) o usa **Mis datos** → **Descargar copia de seguridad** y **Restaurar una copia** en el otro. Al cargarlo se fusiona con lo que ya había, así que no se pierde nada.
+- Si borras los datos del navegador, se borran el banco y el progreso: guarda una copia con **Mis datos** → **Descargar copia de seguridad** o conecta Google Drive.
 - Si más adelante actualizas tu banco, **mantén el mismo `id` en cada pregunta** para conservar su progreso.
 
 ### Crear el banco con un asistente de IA
@@ -79,10 +80,10 @@ Revisa siempre el resultado antes de estudiar con él: una IA puede equivocarse,
 
 ## Sincronizar con Google Drive
 
-Pulsa **Conectar Drive** en la cabecera e inicia sesión con Google. A partir de ahí:
+Abre **Mis datos** → **Sincronizar con Google Drive** (o el botón de la guía de inicio) e inicia sesión con Google. A partir de ahí:
 
 - Tu progreso y tu banco importado se guardan en una **carpeta oculta de la app dentro de tu propio Google Drive** (`appDataFolder`). Solo esta app puede verla: no aparece entre tus archivos y nada se envía a ningún otro servidor.
-- En otro dispositivo, abre la demo, pulsa **Sincronizar Drive** y aparece todo, incluido tu banco de preguntas.
+- En otro dispositivo, abre la demo, abre **Mis datos** → **Sincronizar con Google Drive** y aparece todo, incluido tu banco de preguntas.
 - Cada respuesta se sincroniza a los pocos segundos. Sin conexión la app sigue funcionando y sincroniza en el siguiente clic.
 - La fusión se hace pregunta a pregunta: ganan los contadores más altos de aciertos y fallos y el resultado más reciente. Reiniciar el progreso o importar un banco nuevo en un dispositivo también llega a los demás.
 
@@ -181,7 +182,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 │   │   ├── sync.js          fusión de los datos de dos dispositivos
 │   │   └── utils.js         barajar, formato de tiempo, escapado HTML
 │   ├── i18n/                traducciones (es.js, en.js) y t()
-│   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav)
+│   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav), el menú de datos y la ayuda
 │   ├── state.js             estado compartido de la sesión
 │   ├── progress-store.js    progreso en localStorage
 │   ├── io.js                importar/exportar bancos y copias de progreso
@@ -211,7 +212,8 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 - [x] ESLint, Stylelint, Prettier, hook de pre-commit y lint en la CI.
 - [x] Despliegue automático de la demo en GitHub Pages.
 - [x] Interfaz en español e inglés.
-- [ ] Importar preguntas desde una hoja de cálculo (CSV, valores separados por comas) y descargar la plantilla desde la app.
+- [x] Guía de inicio, ayuda y descarga de la plantilla de preguntas desde la app.
+- [ ] Importar preguntas desde una hoja de cálculo (CSV, valores separados por comas).
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [x] Sincronización opcional entre dispositivos con Google Drive.
 - [ ] Backend propio (Spring Boot) para sincronizar con cuentas de usuario.

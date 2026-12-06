@@ -5,8 +5,10 @@ import { $, h, render, trustedSvg } from '../dom.js';
 import { t } from '../i18n/index.js';
 import { countDue, getQStat } from '../progress-store.js';
 import { state } from '../state.js';
+import { renderGettingStarted } from './help.js';
 
 export function renderHome() {
+  renderGettingStarted();
   let totalQ = 0,
     masteredQ = 0,
     totalHits = 0,

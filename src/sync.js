@@ -43,16 +43,26 @@ function setStatus(next) {
   renderSyncButton();
 }
 
+/** Updates every place that depends on the sync state: header button, data menu and getting started guide. */
 export function renderSyncButton() {
+  const supported = isSyncSupported();
+  const connected = supported && status !== 'off';
+  const show = (id, visible) => {
+    const el = $(id);
+    if (el) el.hidden = !visible;
+  };
+  show('menuSyncGroup', supported);
+  show('menuSyncConnect', supported && !connected);
+  show('menuSyncDisconnect', connected);
+  show('startSyncText', supported);
+  show('startBackupText', !supported);
+  show('startSyncBtn', supported && !connected);
   const btn = $('btnSync');
-  const off = $('btnSyncOff');
-  if (!btn || !off) return;
-  btn.hidden = !isSyncSupported();
-  off.hidden = btn.hidden || status === 'off';
-  if (btn.hidden) return;
+  if (!btn) return;
+  btn.hidden = !connected;
+  if (!connected) return;
   const time = lastSyncAt ? new Date(lastSyncAt).toLocaleTimeString(getLanguage(), { timeStyle: 'short' }) : '';
   const labels = {
-    off: t('sync.connect'),
     idle: t('sync.resume'),
     syncing: t('sync.syncing'),
     ok: t('sync.done', { time }),
@@ -60,7 +70,7 @@ export function renderSyncButton() {
     error: t('sync.retry')
   };
   btn.textContent = labels[status];
-  btn.title = status === 'off' ? t('sync.connectHint') : t('sync.syncHint');
+  btn.title = t('sync.syncHint');
   btn.setAttribute('aria-busy', String(status === 'syncing'));
   btn.classList.toggle('is-pending', status === 'pending' || status === 'error');
 }

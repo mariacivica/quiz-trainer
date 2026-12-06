@@ -735,3 +735,72 @@ button.mode-card {
     padding: 18px;
   }
 }
+
+/* Home: getting started guide */
+.getting-started {
+  margin-bottom: 24px;
+}
+
+.getting-started-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.getting-started-head h2 {
+  font-size: 1.3rem;
+}
+
+.start-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.start-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.start-step h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.start-step p {
+  color: var(--text-muted);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.start-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.start-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}

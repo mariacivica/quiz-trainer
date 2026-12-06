@@ -6,6 +6,13 @@ export const LANG_KEY = 'repasa_lang_v1';
 export const BANK_KEY = 'repasa_bank_v1';
 export const META_KEY = 'repasa_meta_v1'; // { resetAt, bankUpdatedAt }: needed to merge devices
 export const SYNC_KEY = 'repasa_sync_v1'; // { connected, lastSyncAt }
+export const START_KEY = 'repasa_start_v1'; // 'dismissed' once the getting started guide is hidden
+
+// Where the step-by-step guide to create a question bank lives (README in each language)
+export const GUIDE_URLS = {
+  es: 'https://github.com/mariacivica/quiz-trainer/blob/main/README.es.md#usar-tus-propias-preguntas-sin-programar',
+  en: 'https://github.com/mariacivica/quiz-trainer#use-your-own-questions-no-coding-needed'
+};
 
 // Google Drive sync. The client ID is public by design (it identifies the app, it is not a secret).
 // Leave it empty to hide the feature, e.g. in a fork without its own Google Cloud project.

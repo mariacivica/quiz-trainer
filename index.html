@@ -34,58 +34,73 @@
         <button class="btn btn-secondary btn-sm" id="btnHomeNav" data-action="go-home" hidden data-i18n="nav.home">
           Inicio
         </button>
-        <button
-          class="btn btn-secondary btn-sm"
-          data-action="export-progress"
-          title="Guardar tu progreso en un archivo JSON"
-          data-i18n-attr="title:nav.saveProgressHint"
-          data-i18n="nav.saveProgress"
-        >
-          Guardar progreso
-        </button>
-        <button
-          class="btn btn-secondary btn-sm"
-          data-action="pick-progress-file"
-          title="Restaurar progreso desde un archivo JSON"
-          data-i18n-attr="title:nav.loadProgressHint"
-          data-i18n="nav.loadProgress"
-        >
-          Cargar progreso
-        </button>
-        <input type="file" id="importProgressFile" accept=".json,application/json" hidden />
         <button class="btn btn-secondary btn-sm btn-sync" id="btnSync" data-action="sync-drive" hidden>
-          Conectar Drive
+          Sincronizar Drive
         </button>
-        <button
-          class="btn btn-secondary btn-sm btn-icon"
-          id="btnSyncOff"
-          data-action="disconnect-drive"
-          hidden
-          aria-label="Desconectar Google Drive"
-          title="Desconectar Google Drive"
-          data-i18n-attr="aria-label:sync.disconnect;title:sync.disconnect"
-        >
-          ×
-        </button>
-        <button
-          class="btn btn-secondary btn-sm"
-          data-action="pick-bank-file"
-          title="Cargar tu propio banco de preguntas (.json)"
-          data-i18n-attr="title:nav.importBankHint"
-          data-i18n="nav.importBank"
-        >
-          Importar banco
-        </button>
-        <input type="file" id="importBankFile" accept=".json,application/json" hidden />
-        <button
-          class="btn btn-secondary btn-sm"
-          id="btnDemoBank"
-          data-action="reset-demo-bank"
-          hidden
-          data-i18n="nav.demoBank"
-        >
-          Banco de ejemplo
-        </button>
+        <div class="data-menu-wrap">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            id="btnDataMenu"
+            data-action="toggle-data-menu"
+            aria-expanded="false"
+            aria-controls="dataMenu"
+          >
+            <span data-i18n="menu.button">Mis datos</span> <span aria-hidden="true">▾</span>
+          </button>
+          <div class="data-menu" id="dataMenu" hidden>
+            <p class="data-menu-group" id="menuSyncGroup" data-i18n="menu.groupSync">En todos tus dispositivos</p>
+            <button type="button" class="data-menu-item" id="menuSyncConnect" data-action="sync-drive">
+              <span class="data-menu-title" data-i18n="menu.syncConnect">Sincronizar con Google Drive</span>
+              <span class="data-menu-desc" data-i18n="menu.syncConnectDesc"
+                >Tu progreso y tus preguntas, también en el móvil.</span
+              >
+            </button>
+            <button type="button" class="data-menu-item" id="menuSyncDisconnect" hidden data-action="disconnect-drive">
+              <span class="data-menu-title" data-i18n="menu.syncDisconnect">Desconectar Google Drive</span>
+              <span class="data-menu-desc" data-i18n="menu.syncDisconnectDesc"
+                >Este dispositivo deja de sincronizar. No se borra nada.</span
+              >
+            </button>
+            <p class="data-menu-group" data-i18n="menu.groupQuestions">Preguntas</p>
+            <button type="button" class="data-menu-item" data-action="pick-bank-file">
+              <span class="data-menu-title" data-i18n="menu.useMyQuestions">Usar mis propias preguntas</span>
+              <span class="data-menu-desc" data-i18n="menu.useMyQuestionsDesc"
+                >Carga un archivo .json con tus preguntas.</span
+              >
+            </button>
+            <button type="button" class="data-menu-item" id="btnDemoBank" hidden data-action="reset-demo-bank">
+              <span class="data-menu-title" data-i18n="menu.demoBank">Volver a las preguntas de ejemplo</span>
+              <span class="data-menu-desc" data-i18n="menu.demoBankDesc"
+                >Sustituye tus preguntas por las de ejemplo.</span
+              >
+            </button>
+            <button type="button" class="data-menu-item" data-action="download-template">
+              <span class="data-menu-title" data-i18n="menu.template">Descargar plantilla de preguntas</span>
+              <span class="data-menu-desc" data-i18n="menu.templateDesc"
+                >Un archivo de ejemplo para escribir las tuyas.</span
+              >
+            </button>
+            <p class="data-menu-group" data-i18n="menu.groupBackup">Copia de seguridad en un archivo</p>
+            <button type="button" class="data-menu-item" data-action="export-progress">
+              <span class="data-menu-title" data-i18n="menu.backup">Descargar copia de seguridad</span>
+              <span class="data-menu-desc" data-i18n="menu.backupDesc">Guarda tu progreso en un archivo.</span>
+            </button>
+            <button type="button" class="data-menu-item" data-action="pick-progress-file">
+              <span class="data-menu-title" data-i18n="menu.restore">Restaurar una copia</span>
+              <span class="data-menu-desc" data-i18n="menu.restoreDesc"
+                >Recupera tu progreso desde un archivo y lo suma al actual.</span
+              >
+            </button>
+            <div class="data-menu-sep" role="separator"></div>
+            <button type="button" class="data-menu-item is-danger" data-action="reset-progress">
+              <span class="data-menu-title" data-i18n="menu.reset">Borrar todo mi progreso</span>
+              <span class="data-menu-desc" data-i18n="menu.resetDesc">Empiezas de cero. No se puede deshacer.</span>
+            </button>
+          </div>
+          <input type="file" id="importProgressFile" accept=".json,application/json" hidden />
+          <input type="file" id="importBankFile" accept=".json,application/json" hidden />
+        </div>
         <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
           <button
             type="button"
@@ -111,15 +126,7 @@
           </button>
         </div>
         <button class="btn btn-secondary btn-sm" data-action="toggle-theme" id="themeBtn">Modo oscuro</button>
-        <button
-          class="btn btn-danger-ghost btn-sm"
-          data-action="reset-progress"
-          title="Reiniciar todo el progreso guardado"
-          data-i18n-attr="title:nav.resetHint"
-          data-i18n="nav.reset"
-        >
-          Reiniciar progreso
-        </button>
+        <button class="btn btn-secondary btn-sm" data-action="open-help" data-i18n="help.button">Ayuda</button>
       </nav>
     </header>
     <main class="container" id="main" tabindex="-1">
@@ -141,6 +148,84 @@
           </div>
           <div class="hero-stats" id="globalStats"></div>
         </div>
+        <section class="card getting-started" id="gettingStarted" aria-labelledby="gettingStartedTitle" hidden>
+          <div class="getting-started-head">
+            <h2 id="gettingStartedTitle" data-i18n="start.title">¿Cómo empiezo?</h2>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-action="dismiss-start"
+              data-i18n="start.dismiss"
+            >
+              Entendido, ocultar
+            </button>
+          </div>
+          <ol class="start-steps">
+            <li class="start-step">
+              <span class="start-num" aria-hidden="true">1</span>
+              <div>
+                <h3 data-i18n="start.step1.title">Elige tus preguntas</h3>
+                <p data-i18n="start.step1.text">
+                  Prueba con las preguntas de ejemplo de abajo o carga las tuyas desde un archivo .json.
+                </p>
+                <div class="start-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-action="pick-bank-file"
+                    data-i18n="start.step1.load"
+                  >
+                    Usar mis preguntas
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-action="open-help"
+                    data-val="questions"
+                    data-i18n="start.step1.how"
+                  >
+                    ¿Cómo preparo el archivo?
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="start-step">
+              <span class="start-num" aria-hidden="true">2</span>
+              <div>
+                <h3 data-i18n="start.step2.title">Practica</h3>
+                <p data-i18n="start.step2.text">
+                  Pulsa «Practicar» en una asignatura y elige unidades y modo. La app recuerda lo que fallas y te lo
+                  vuelve a preguntar en los días siguientes.
+                </p>
+              </div>
+            </li>
+            <li class="start-step">
+              <span class="start-num" aria-hidden="true">3</span>
+              <div>
+                <h3 data-i18n="start.step3.title">Llévalo a todos tus dispositivos</h3>
+                <p id="startSyncText" data-i18n="start.step3.text">
+                  Conecta Google Drive y tu progreso y tus preguntas estarán también en el móvil.
+                </p>
+                <p id="startBackupText" data-i18n="start.step3.backup" hidden>
+                  Tu progreso se guarda en este navegador. Para pasarlo a otro, usa «Mis datos» → «Descargar copia de
+                  seguridad».
+                </p>
+                <div class="start-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    id="startSyncBtn"
+                    data-action="sync-drive"
+                    data-i18n="start.step3.connect"
+                  >
+                    Conectar Google Drive
+                  </button>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p class="start-note" data-i18n="start.note">Puedes volver a ver esta guía desde «Ayuda».</p>
+        </section>
         <div class="grid-2" id="subjectsGrid"></div>
       </section>
       <!-- VIEW 2: CONFIGURATOR -->

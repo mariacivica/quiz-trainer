@@ -6,6 +6,8 @@ import { state } from './state.js';
 import { confirmResetAll, exportProgressBackup, importBankFile, importProgressBackup, resetToDemoBank } from './io.js';
 import { connectOrSync, disconnectSync } from './sync.js';
 import { goHome, toggleTheme } from './views/nav.js';
+import { bindDataMenu, closeDataMenu, toggleDataMenu } from './views/menu.js';
+import { dismissGettingStarted, downloadTemplate, openHelp, showGettingStartedAgain } from './views/help.js';
 import { openBank, renderBank, toggleBankAnswers } from './views/bank.js';
 import { openConfig, setCfgCount, setCfgFilter, setCfgMode, setCfgPenalty, setCfgTime } from './views/setup.js';
 import {
@@ -37,6 +39,13 @@ const clickActions = {
   'reset-progress': () => confirmResetAll(),
   'sync-drive': () => connectOrSync(),
   'disconnect-drive': () => disconnectSync(),
+  'toggle-data-menu': () => toggleDataMenu(),
+  'download-template': () => downloadTemplate(),
+
+  // Help and getting started guide
+  'open-help': el => openHelp(el.dataset.val),
+  'dismiss-start': () => dismissGettingStarted(),
+  'show-start': () => showGettingStartedAgain(),
 
   // Subjects
   'open-config': el => openConfig(subjectOf(el)),
@@ -79,11 +88,14 @@ export function bindEvents() {
   document.addEventListener('click', event => {
     const el = event.target.closest('[data-action]');
     if (!el || el.disabled) return;
+    // Choosing an option of the "My data" menu closes it before running the action
+    if (el.closest('#dataMenu')) closeDataMenu();
     const action = clickActions[el.dataset.action];
     if (action) action(el, event);
     else console.warn('Unknown action:', el.dataset.action);
   });
 
+  bindDataMenu();
   $('importProgressFile').addEventListener('change', importProgressBackup);
   $('importBankFile').addEventListener('change', importBankFile);
 

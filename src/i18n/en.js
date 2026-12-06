@@ -76,6 +76,29 @@ export const en = {
   'finish.unanswered': 'You have {count} unanswered questions.',
   'finish.unanswered_one': 'You have 1 unanswered question.',
 
+  'help.button': 'Help',
+  'help.devices.a1':
+    'With Google Drive: in “My data” press “Sync with Google Drive” on both devices with the same account. Your questions and progress appear on their own.',
+  'help.devices.a2':
+    'Without Drive: in “My data” press “Download a backup”, move the file to the other device and press “Restore a backup” there.',
+  'help.devices.q': 'How do I continue on my phone or another computer?',
+  'help.questions.a1':
+    'You need a .json file with your questions. Download the template, replace the examples with yours and load it in “My data” → “Use my own questions”.',
+  'help.questions.a2':
+    'If you have notes or a PDF (document) of questions, you can ask an AI to prepare the file for you with the prompt in the guide.',
+  'help.questions.guide': 'See the step-by-step guide (with the AI prompt)',
+  'help.questions.q': 'How do I use my own questions?',
+  'help.review.a1': 'A question is mastered when your last answer to it was correct.',
+  'help.review.a2':
+    'Spaced repetition asks each question again after 1, 3, 7 or 14 days depending on how many times in a row you get it right; failed questions come back the same day.',
+  'help.review.q': 'What do “mastered” and “due today” mean?',
+  'help.saved.a1': 'In this browser, automatically, every time you answer. You do not need to press anything to save.',
+  'help.saved.a2':
+    'If you connect Google Drive (in “My data”), it is also saved in a private folder of your Drive that only this app can see, so you can continue on another device.',
+  'help.saved.q': 'Where is my progress saved?',
+  'help.showStart': 'Show the getting started guide again',
+  'help.title': 'Help',
+
   'home.accuracy': '{pct}% correct',
   'home.bank': 'Bank',
   'home.due': '{count} to review',
@@ -116,6 +139,27 @@ export const en = {
   'map.unanswered': 'unanswered',
   'map.wrong': 'wrong',
 
+  'menu.backup': 'Download a backup',
+  'menu.backupDesc': 'Saves your progress to a file.',
+  'menu.button': 'My data',
+  'menu.demoBank': 'Back to the sample questions',
+  'menu.demoBankDesc': 'Replaces your questions with the sample ones.',
+  'menu.groupBackup': 'Backup in a file',
+  'menu.groupQuestions': 'Questions',
+  'menu.groupSync': 'On all your devices',
+  'menu.reset': 'Delete all my progress',
+  'menu.resetDesc': 'You start from scratch. This cannot be undone.',
+  'menu.restore': 'Restore a backup',
+  'menu.restoreDesc': 'Brings back your progress from a file and adds it to the current one.',
+  'menu.syncConnect': 'Sync with Google Drive',
+  'menu.syncConnectDesc': 'Your progress and questions, on your phone too.',
+  'menu.syncDisconnect': 'Disconnect Google Drive',
+  'menu.syncDisconnectDesc': 'This device stops syncing. Nothing is deleted.',
+  'menu.template': 'Download the question template',
+  'menu.templateDesc': 'A sample file to write your own.',
+  'menu.useMyQuestions': 'Use my own questions',
+  'menu.useMyQuestionsDesc': 'Load a .json file with your questions.',
+
   'mode.exam': 'Exam',
   'mode.examDesc': 'No hints until you submit. Jump between questions, flag doubts and get a mark out of 10.',
   'mode.sim': 'Mock exam',
@@ -126,17 +170,8 @@ export const en = {
 
   'nav.actions': 'Actions',
   'nav.backHome': '← Home',
-  'nav.demoBank': 'Sample bank',
   'nav.home': 'Home',
   'nav.homeLink': 'Repasa: go to home',
-  'nav.importBank': 'Import bank',
-  'nav.importBankHint': 'Load your own question bank (.json)',
-  'nav.loadProgress': 'Load progress',
-  'nav.loadProgressHint': 'Restore progress from a JSON file',
-  'nav.reset': 'Reset progress',
-  'nav.resetHint': 'Reset all saved progress',
-  'nav.saveProgress': 'Save progress',
-  'nav.saveProgressHint': 'Save your progress to a JSON file',
 
   'penalty.none': 'No penalty (like the real exam)',
   'penalty.quarter': 'Minus 0.25',
@@ -236,6 +271,22 @@ export const en = {
   'review.wrong': 'Wrong and unanswered only',
   'review.yourAnswer': 'Your answer',
 
+  'start.dismiss': 'Got it, hide',
+  'start.note': 'You can see this guide again from “Help”.',
+  'start.step1.how': 'How do I prepare the file?',
+  'start.step1.load': 'Use my questions',
+  'start.step1.text': 'Try the sample questions below or load your own from a .json file.',
+  'start.step1.title': 'Choose your questions',
+  'start.step2.text':
+    'Press “Practise” on a subject and choose units and mode. The app remembers what you get wrong and asks it again over the next days.',
+  'start.step2.title': 'Practise',
+  'start.step3.backup':
+    'Your progress is saved in this browser. To move it to another one, use “My data” → “Download a backup”.',
+  'start.step3.connect': 'Connect Google Drive',
+  'start.step3.text': 'Connect Google Drive and your progress and questions will be on your phone too.',
+  'start.step3.title': 'Take it to all your devices',
+  'start.title': 'How do I start?',
+
   'stats.accuracy': '{pct}% correct',
   'stats.byType': 'By question type',
   'stats.byUnit': 'By unit',
@@ -274,8 +325,6 @@ export const en = {
 
   'sync.bankUpdated': 'Question bank updated from Google Drive.',
   'sync.cancelled': 'You closed the Google window without connecting.',
-  'sync.connect': 'Connect Drive',
-  'sync.connectHint': 'Sync your progress and imported bank across devices using your Google Drive',
   'sync.connected': 'Connected to Google Drive. Your progress now syncs automatically.',
   'sync.denied': 'Google did not grant access to Drive. Please try again.',
   'sync.disconnect': 'Disconnect Google Drive',

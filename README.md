@@ -24,6 +24,7 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 - **Spanish and English**: Spanish by default, with an ES / EN switch in the header. The choice is remembered, and the sample bank is available in both languages with shared progress.
 - **Saved progress** in `localStorage`, with JSON export and import. Imported progress is merged without losing data. If the browser cannot save (full storage or private browsing), the app says so instead of silently losing progress.
 - **Sync across devices with Google Drive** (optional): sign in with Google and your progress and imported bank are kept in step between your computer and your phone. See [Sync with Google Drive](#sync-with-google-drive).
+- **Made for non-technical people**: a getting started guide on the home screen, a **Help** dialog with frequent questions, and a **My data** menu where every option explains what it does.
 - **No `alert`/`confirm`/`prompt`**: custom toasts and native `<dialog>` modals, accessible and styled like the app.
 - **Accessible**: fully usable with keyboard and screen reader (`aria-pressed` toggles, `aria-live` announcements, focus management, skip link), WCAG AA (Web Content Accessibility Guidelines) contrast in light and dark themes, and `prefers-reduced-motion` support. Audited with axe-core: 0 issues on every view.
 - **Comfortable**: keyboard shortcuts, dark mode and mobile layout.
@@ -31,17 +32,17 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 ## Use your own questions (no coding needed)
 
 1. **Open the app**: [live demo](https://mariacivica.github.io/quiz-trainer/). Nothing to install.
-2. **Download the template**: open [`examples/bank-template.json`](examples/bank-template.json) and click **Download raw file** (the download icon at the top right of the file).
+2. **Download the template**: in the app, open **My data** → **Download the question template** (or open [`examples/bank-template.json`](examples/bank-template.json) here and click **Download raw file**).
 3. **Fill it in** with your subjects and questions, in one of two ways:
    - Edit the file with any text editor (Notepad, VS Code…) following the [format below](#question-bank-format).
    - Or let an AI assistant write it for you from your notes or a list of questions: see [the prompt below](#create-your-bank-with-an-ai-assistant).
-4. **Import it**: in the app, click **Import bank** and choose your `.json` file. If something is wrong, the app tells you exactly where, for example: _"Biology, question 12: "correct" must be the position (starting at 0) of the correct answer."_ Fix it and import it again.
-5. To go back to the sample questions, click **Sample bank** in the header.
+4. **Import it**: in the app, open **My data** → **Use my own questions** and choose your `.json` file. If something is wrong, the app tells you exactly where, for example: _"Biology, question 12: "correct" must be the position (starting at 0) of the correct answer."_ Fix it and import it again.
+5. To go back to the sample questions, open **My data** → **Back to the sample questions**.
 
 **Where is my data?** Your bank and your progress stay **in your browser**: nothing is uploaded anywhere.
 
-- Progress is saved per browser and device. To move it to another computer or browser, use **Save progress** (downloads a `.json` backup) and **Load progress** on the other one. Loading merges it with what is already there, so nothing is lost.
-- Clearing the browser data deletes the bank and the progress, so keep a backup with **Save progress**.
+- Progress is saved per browser and device. To move it to another computer or browser, connect Google Drive (see below) or use **My data** → **Download a backup** and **Restore a backup** on the other one. Loading merges it with what is already there, so nothing is lost.
+- Clearing the browser data deletes the bank and the progress, so keep a backup with **My data** → **Download a backup** or connect Google Drive.
 - If you update your bank later, **keep the same `id` for each question** so its progress is kept.
 
 ### Create your bank with an AI assistant
@@ -79,10 +80,10 @@ Always review the result before studying with it: an AI can make mistakes, espec
 
 ## Sync with Google Drive
 
-Press **Connect Drive** in the header and sign in with Google. From then on:
+Open **My data** → **Sync with Google Drive** (or the button in the getting started guide) and sign in with Google. From then on:
 
 - Your progress and your imported bank are saved in a **hidden app folder in your own Google Drive** (`appDataFolder`). Only this app can see it; it does not appear among your files, and nothing goes to any other server.
-- On another device, open the demo, press **Sync Drive** and everything appears, including your own question bank.
+- On another device, open the demo, open **My data** → **Sync with Google Drive** and everything appears, including your own question bank.
 - Each answer syncs a few seconds later. Without a connection the app keeps working and syncs on the next click.
 - Merging is done per question: the highest correct/wrong counts and the most recent result win. A progress reset or a newly imported bank on one device reaches the others too.
 
@@ -181,7 +182,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 │   │   ├── sync.js          merging the data of two devices
 │   │   └── utils.js         shuffle, time format, HTML escaping
 │   ├── i18n/                translations (es.js, en.js) and t()
-│   ├── views/               one module per screen (home, setup, quiz, results, bank, stats, nav)
+│   ├── views/               one module per screen (home, setup, quiz, results, bank, stats, nav), the data menu and the help
 │   ├── state.js             shared runtime state
 │   ├── progress-store.js    progress in localStorage
 │   ├── io.js                import/export of banks and progress backups
@@ -211,7 +212,8 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 - [x] ESLint, Stylelint, Prettier, pre-commit hook and lint in CI.
 - [x] Automatic deployment of the demo to GitHub Pages.
 - [x] Spanish / English interface.
-- [ ] Import questions from a spreadsheet (CSV, comma-separated values) and download the template from the app.
+- [x] Getting started guide, help and download of the question template from the app.
+- [ ] Import questions from a spreadsheet (CSV, comma-separated values).
 - [ ] Installable PWA (Progressive Web App) that works offline.
 - [x] Optional sync between devices with Google Drive.
 - [ ] Own backend (Spring Boot) for sync with user accounts.

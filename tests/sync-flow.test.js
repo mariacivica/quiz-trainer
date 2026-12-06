@@ -47,7 +47,8 @@ beforeEach(() => {
   token = null;
   localStorage.clear();
   vi.clearAllMocks();
-  document.body.innerHTML = '<button id="btnSync"></button><button id="btnSyncOff"></button><div id="toasts"></div>';
+  document.body.innerHTML =
+    '<button id="btnSync"></button><button id="menuSyncConnect"></button><button id="menuSyncDisconnect"></button><div id="toasts"></div>';
   state.progress = {};
   state.isCustomBank = false;
   initSync({ dataChanged });
@@ -62,7 +63,9 @@ describe('Drive sync flow', () => {
     const payload = drive.createJsonFile.mock.calls[0][2];
     expect(payload.progress.q1).toMatchObject({ ok: 1 });
     expect(document.getElementById('btnSync').textContent).toContain('✓');
-    expect(document.getElementById('btnSyncOff').hidden).toBe(false);
+    expect(document.getElementById('btnSync').hidden).toBe(false);
+    expect(document.getElementById('menuSyncConnect').hidden).toBe(true);
+    expect(document.getElementById('menuSyncDisconnect').hidden).toBe(false);
   });
 
   it('downloads a newer bank and the other device answers', async () => {

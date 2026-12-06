@@ -700,3 +700,115 @@ button.chip {
   min-width: 2.25rem;
   padding-inline: 0.5rem;
 }
+
+/* "My data" menu in the header */
+.data-menu-wrap {
+  position: relative;
+}
+
+.data-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.data-menu-group {
+  margin: 10px 10px 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.data-menu-group:first-child {
+  margin-top: 4px;
+}
+
+.data-menu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.data-menu-item:hover,
+.data-menu-item:focus-visible {
+  background: var(--surface-2);
+}
+
+.data-menu-item:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.data-menu-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.data-menu-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.data-menu-item.is-danger .data-menu-title {
+  color: var(--danger);
+}
+
+.data-menu-sep {
+  height: 2px;
+  margin: 8px 6px;
+  background: var(--border);
+}
+
+/* Wider dialog for content such as the help */
+.app-dialog.is-wide {
+  width: min(640px, calc(100vw - 32px));
+}
+
+.help-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.help-item h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.help-item p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.help-item p + p {
+  margin-top: 6px;
+}
+
+.help-body a {
+  color: var(--primary);
+  font-weight: 700;
+  align-self: center;
+}
