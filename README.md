@@ -10,6 +10,10 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 
 ![Iterum home screen](docs/screenshot-en.png)
 
+Answer on your laptop and carry on from your phone (the animation is in Spanish):
+
+![Animation: a question answered on the laptop is saved to Google Drive and shows up on the phone](docs/demo.gif)
+
 ## Features
 
 - **Three practice modes**:

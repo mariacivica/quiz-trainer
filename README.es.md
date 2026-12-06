@@ -10,6 +10,10 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 
 ![Portada de Iterum](docs/screenshot-es.png)
 
+Responde en el portátil y sigue en el móvil:
+
+![Animación: una pregunta respondida en el portátil se guarda en Google Drive y aparece en el móvil](docs/demo.gif)
+
 ## Funcionalidades
 
 - **Tres modos de práctica**:
