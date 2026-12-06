@@ -1,0 +1,34 @@
+[
+  {
+    "id": "mi_asignatura",
+    "name": "Mi asignatura",
+    "questions": [
+      {
+        "id": "mi_1",
+        "unit": "Unidad 1",
+        "category": "Teoría",
+        "stem": "Escribe aquí el enunciado de la pregunta",
+        "options": [
+          "Opción A",
+          "Opción B (correcta)",
+          "Opción C",
+          "Opción D"
+        ],
+        "correct": 1,
+        "explanation": "Por qué la B es la correcta."
+      },
+      {
+        "id": "mi_2",
+        "unit": "Unidad 2",
+        "category": "Casos prácticos",
+        "stem": "Otra pregunta, de otra unidad",
+        "options": [
+          "Verdadero",
+          "Falso"
+        ],
+        "correct": 0,
+        "explanation": ""
+      }
+    ]
+  }
+]
