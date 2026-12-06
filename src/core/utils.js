@@ -1,4 +1,4 @@
-/** Fisher-Yates. Acepta un generador aleatorio para poder probarlo de forma determinista. */
+/** Fisher-Yates shuffle. Accepts a random generator so it can be tested deterministically. */
 export function shuffle(arr, rng = Math.random) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {

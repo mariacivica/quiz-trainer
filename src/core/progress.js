@@ -1,17 +1,17 @@
-// Estado de una pregunta: { ok, err, last: 'ok'|'err'|null, flagged, streak, ts, reported? }
+// Stat of a question: { ok, err, last: 'ok'|'err'|null, flagged, streak, ts, reported? }
 
 export function emptyStat() {
   return { ok: 0, err: 0, last: null, flagged: false, streak: 0, ts: 0 };
 }
 
-/** Completa estados antiguos que no tenían racha o fecha. No modifica el original. */
+/** Fills in older stats that had no streak or timestamp. Does not modify the original. */
 export function normalizeStat(st) {
   const s = { ...emptyStat(), ...(st || {}) };
   if (st && st.streak === undefined) s.streak = s.last === 'ok' ? 1 : 0;
   return s;
 }
 
-/** Devuelve el nuevo estado tras responder una pregunta. */
+/** Returns the new stat after answering a question. */
 export function applyAnswer(st, isCorrect, now) {
   const s = normalizeStat(st);
   if (isCorrect) {
@@ -28,8 +28,8 @@ export function applyAnswer(st, isCorrect, now) {
 }
 
 /**
- * Fusiona dos progresos sin perder información: máximos de aciertos y fallos,
- * y el último resultado y la racha del registro más reciente.
+ * Merges two progress objects without losing information: the maximum correct and wrong counts,
+ * and the last result and streak from the most recent record.
  */
 export function mergeProgress(current, incoming) {
   const result = { ...current };

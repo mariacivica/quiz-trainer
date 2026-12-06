@@ -1,11 +1,11 @@
-// Repaso espaciado: cuándo vuelve cada pregunta y en qué orden se priorizan.
+// Spaced repetition: when each question comes back and in which order they are prioritised.
 import { normalizeStat } from './progress.js';
 
-// Intervalos de repaso (días) según aciertos seguidos: 0, 1, 3, 7, 14
+// Review intervals (days) by correct-answer streak: 0, 1, 3, 7, 14
 export const REVIEW_DAYS = [0, 1, 3, 7, 14];
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** ¿Toca repasar esta pregunta? Las falladas siempre; las acertadas según su racha. */
+/** Is this question due for review? Failed ones always are; correct ones depending on their streak. */
 export function isDue(st, now) {
   const s = normalizeStat(st);
   if (s.last === null) return false;
@@ -14,7 +14,7 @@ export function isDue(st, now) {
   return !s.ts || now - s.ts >= days * DAY_MS;
 }
 
-/** Prioridad de repaso (más alto = antes): falladas > pendientes de repaso > nuevas > dominadas. */
+/** Review priority (higher = sooner): failed > due for review > new > mastered. */
 export function reviewPriority(st, now) {
   const s = normalizeStat(st);
   if (s.last === 'err') return 3000 + s.err * 10 - s.ok;
