@@ -4,7 +4,7 @@
 import { LETTERS } from '../config.js';
 import { computeScore } from '../core/scoring.js';
 import { fmtTime } from '../core/utils.js';
-import { h, render } from '../dom.js';
+import { announce, h, render, setPressed } from '../dom.js';
 import { recordAnswer } from '../progress-store.js';
 import { state } from '../state.js';
 import { showView } from './nav.js';
@@ -53,6 +53,7 @@ export function finishQuiz(timeUp = false) {
   const passBadge = document.getElementById('resPassBadge');
   passBadge.className = 'badge ' + (passed ? 'badge-success' : 'badge-danger');
   passBadge.textContent = passed ? 'APROBADO' : 'NECESITA REPASO';
+  announce(`Test corregido: ${grade10.toFixed(2)} sobre 10, ${passed ? 'aprobado' : 'necesita repaso'}. ${ok} aciertos, ${err} fallos y ${skip} sin contestar.`);
 
   document.getElementById('resTimeBadge').textContent = `Tiempo: ${fmtTime(state.session.elapsedSec)}` + (state.session.timeLimit ? ` de ${fmtTime(state.session.timeLimit)}` : '');
   const modeName = state.session.isSim ? 'Simulacro oficial (40 preguntas · 90 min)' : (state.session.mode === 'exam' ? 'Modo Examen' : 'Modo Estudio');
@@ -77,7 +78,7 @@ export function finishQuiz(timeUp = false) {
 }
 
 export function renderReview(filter) {
-  document.querySelectorAll('#revFilterChips .chip').forEach(c => c.classList.toggle('selected', c.dataset.val === filter));
+  document.querySelectorAll('#revFilterChips .chip').forEach(c => setPressed(c, c.dataset.val === filter));
 
   const items = state.session.items
     .map((it, idx) => ({ it, idx, isSkip: it.selectedIdx === null }))

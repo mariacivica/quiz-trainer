@@ -16,12 +16,14 @@ export function toggleTheme() {
 }
 
 // Views
-export function showView(id) {
+export function showView(id, { moveFocus = true } = {}) {
   if (id !== 'view-quiz') document.title = 'Repasa · Simulador de tests';
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById('btnHomeNav').style.display = id === 'view-home' ? 'none' : 'inline-flex';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0 });
+  // Lleva el foco a la vista nueva para que el teclado y los lectores de pantalla no se queden atrás
+  if (moveFocus) document.getElementById(id).focus({ preventScroll: true });
 }
 
 export function goHome() {

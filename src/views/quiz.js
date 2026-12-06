@@ -4,7 +4,7 @@
 import { LETTERS } from '../config.js';
 import { reviewPriority } from '../core/scheduler.js';
 import { fmtTime, shuffle } from '../core/utils.js';
-import { h, render } from '../dom.js';
+import { $, announce, h, render } from '../dom.js';
 import { getQStat, recordAnswer, saveProgress, toggleFlagById } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, goHome, showView } from './nav.js';
@@ -57,8 +57,9 @@ export function startQuiz(customQuestions = null) {
 
   document.getElementById('quizSubjLabel').textContent = subj.name;
   startTimer();
-  renderQuizQuestion();
-  showView('view-quiz');
+  renderQuizQuestion({ focus: 'none' });
+  showView('view-quiz', { moveFocus: false });
+  $('qStem').focus({ preventScroll: true });
 }
 
 export function startTimer() {
@@ -88,12 +89,17 @@ export function stopTimer() {
   if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
 }
 
-export function renderQuizQuestion() {
+/** Pinta la pregunta actual. focus: 'stem' (al cambiar de pregunta), 'option' (tras responder) o 'none'. */
+export function renderQuizQuestion({ focus = 'stem' } = {}) {
   const item = state.session.items[state.session.idx];
   const total = state.session.items.length;
 
   document.getElementById('quizProgressLabel').textContent = `${state.session.idx + 1} / ${total}`;
-  document.getElementById('quizProgressBar').style.width = `${((state.session.idx + 1) / total) * 100}%`;
+  const progressPct = Math.round(((state.session.idx + 1) / total) * 100);
+  document.getElementById('quizProgressBar').style.width = `${progressPct}%`;
+  const bar = $('quizProgress');
+  bar.setAttribute('aria-valuenow', progressPct);
+  bar.setAttribute('aria-valuetext', `Pregunta ${state.session.idx + 1} de ${total}`);
   document.getElementById('qUnitBadge').textContent = item.q.unit;
   document.getElementById('qCatBadge').textContent = item.q.category;
   document.getElementById('qStem').textContent = `${state.session.idx + 1}. ${item.q.stem}`;
@@ -102,6 +108,7 @@ export function renderQuizQuestion() {
   const isFlagged = qst.flagged;
   const btnFlag = document.getElementById('btnFlagQ');
   btnFlag.textContent = isFlagged ? '★ Marcada' : '☆ Marcar duda';
+  btnFlag.setAttribute('aria-pressed', String(isFlagged));
   btnFlag.style.borderColor = isFlagged ? 'var(--warning)' : '';
   const btnRep = document.getElementById('btnReportQ');
   btnRep.textContent = qst.reported ? 'Aviso guardado' : 'Avisar de error';
@@ -113,8 +120,12 @@ export function renderQuizQuestion() {
     if (locked) cls += opt.isCorrect ? ' correct' : item.selectedIdx === oIdx ? ' wrong' : '';
     else if (item.selectedIdx === oIdx) cls += ' selected';
     return h('button', { type: 'button', class: cls, disabled: locked, dataset: { action: 'select-option', index: oIdx } },
-      h('span', { class: 'opt-letter' }, LETTERS[oIdx]),
-      h('span', {}, opt.text)
+      h('span', { class: 'opt-letter', 'aria-hidden': 'true' }, LETTERS[oIdx]),
+      h('span', { class: 'sr-only' }, `Opción ${LETTERS[oIdx]}: `),
+      h('span', {}, opt.text),
+      locked && opt.isCorrect && h('span', { class: 'sr-only' }, ' (respuesta correcta)'),
+      locked && !opt.isCorrect && item.selectedIdx === oIdx && h('span', { class: 'sr-only' }, ' (tu respuesta, incorrecta)'),
+      !locked && item.selectedIdx === oIdx && h('span', { class: 'sr-only' }, ' (seleccionada)')
     );
   }));
 
@@ -129,6 +140,9 @@ export function renderQuizQuestion() {
     const corrIdx = item.options.findIndex(o => o.isCorrect);
     fb.className = 'feedback-box show ' + (chosen.isCorrect ? 'ok' : 'err');
     fbTitle.textContent = chosen.isCorrect ? '✓ ¡Respuesta correcta!' : '✗ Respuesta incorrecta';
+    if (focus === 'option') {
+      announce(chosen.isCorrect ? 'Respuesta correcta.' : `Respuesta incorrecta. La correcta es la ${LETTERS[corrIdx]}: ${item.options[corrIdx].text}`);
+    }
     render(fbBody, chosen.isCorrect
       ? 'Bien hecho, pregunta dominada.'
       : ['La opción correcta es ', h('strong', {}, `${LETTERS[corrIdx]}) ${item.options[corrIdx].text}`)]);
@@ -148,6 +162,15 @@ export function renderQuizQuestion() {
   document.getElementById('btnFinishQuiz').style.display = isLast ? 'inline-flex' : 'none';
 
   renderQuizMap();
+
+  if (focus === 'stem') $('qStem').focus({ preventScroll: true });
+  if (focus === 'option' && item.selectedIdx !== null) {
+    // En modo estudio las opciones quedan bloqueadas: el foco pasa a "Siguiente" (o "Finalizar")
+    const target = locked
+      ? (isLast ? $('btnFinishQuiz') : $('btnNextQ'))
+      : document.querySelector(`#qOptions [data-index="${item.selectedIdx}"]`);
+    target?.focus({ preventScroll: true });
+  }
 }
 
 export function selectOption(oIdx) {
@@ -160,13 +183,14 @@ export function selectOption(oIdx) {
     const isOk = item.options[oIdx].isCorrect;
     recordAnswer(item.q.id, isOk);
   }
-  renderQuizQuestion();
+  renderQuizQuestion({ focus: 'option' });
 }
 
 export function toggleFlagCurrent() {
   if (!state.session) return;
-  toggleFlagById(state.session.items[state.session.idx].q.id);
-  renderQuizQuestion();
+  const flagged = toggleFlagById(state.session.items[state.session.idx].q.id);
+  renderQuizQuestion({ focus: 'none' });
+  announce(flagged ? 'Pregunta marcada como duda.' : 'Marca de duda quitada.');
 }
 
 // Avisos de preguntas con posibles errores: se guardan con el progreso
@@ -187,7 +211,7 @@ export function reportQuestion(qid) {
 }
 export function reportCurrent() {
   if (!state.session) return;
-  if (reportQuestion(state.session.items[state.session.idx].q.id)) renderQuizQuestion();
+  if (reportQuestion(state.session.items[state.session.idx].q.id)) renderQuizQuestion({ focus: 'none' });
 }
 export function copyReports() {
   const lines = [];
@@ -233,7 +257,15 @@ export function renderQuizMap() {
     if (getQStat(it.q.id).flagged) cls += ' flagged';
     if (state.session.mode === 'study' && it.locked) cls += it.options[it.selectedIdx].isCorrect ? ' ok' : ' err';
     else if (it.selectedIdx !== null) cls += ' answered';
-    return h('button', { type: 'button', class: cls, dataset: { action: 'go-to-question', index: i } }, i + 1);
+    const status = state.session.mode === 'study' && it.locked
+      ? (it.options[it.selectedIdx].isCorrect ? 'acertada' : 'fallada')
+      : (it.selectedIdx !== null ? 'respondida' : 'sin responder');
+    const flaggedTxt = getQStat(it.q.id).flagged ? ', marcada como duda' : '';
+    return h('button', {
+      type: 'button', class: cls, dataset: { action: 'go-to-question', index: i },
+      'aria-label': `Pregunta ${i + 1}: ${status}${flaggedTxt}`,
+      'aria-current': i === state.session.idx ? 'step' : null
+    }, i + 1);
   }));
   document.getElementById('mapAnsweredInfo').textContent = `${answered}/${state.session.items.length}`;
 }

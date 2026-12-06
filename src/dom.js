@@ -34,3 +34,18 @@ export function trustedSvg(markup) {
 }
 
 export const $ = id => document.getElementById(id);
+
+/** Marca un botón de selección (chip, tarjeta de modo) como activo o no, también para lectores de pantalla. */
+export function setPressed(el, pressed) {
+  el.classList.toggle('selected', pressed);
+  el.setAttribute('aria-pressed', String(pressed));
+}
+
+/** Anuncia un mensaje a los lectores de pantalla (región aria-live). */
+export function announce(message) {
+  const live = document.getElementById('srLive');
+  if (!live) return;
+  live.textContent = '';
+  // Un pequeño retardo garantiza que se anuncie aunque el texto se repita
+  setTimeout(() => { live.textContent = message; }, 50);
+}

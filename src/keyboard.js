@@ -4,7 +4,11 @@ import { nextQuestion, prevQuestion, selectOption, toggleFlagCurrent } from './v
 
 document.addEventListener('keydown', e => {
   if (!document.getElementById('view-quiz').classList.contains('active') || !state.session) return;
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  // Enter sobre un botón ya lo activa el navegador: no lo usamos también como atajo
+  if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A')) return;
 
   const key = e.key.toLowerCase();
   const item = state.session.items[state.session.idx];

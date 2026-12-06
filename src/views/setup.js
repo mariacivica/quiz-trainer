@@ -4,7 +4,7 @@
 import { SECONDS_PER_Q, SIM_QUESTIONS } from '../config.js';
 import { shortUnit, unitsOf } from '../core/bank.js';
 import { fmtTime } from '../core/utils.js';
-import { $, h, render } from '../dom.js';
+import { $, h, render, setPressed } from '../dom.js';
 import { getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
@@ -37,14 +37,14 @@ export function openConfig(subjId) {
 }
 
 function toggleChip(label, selectedSet, value) {
-  const chip = h('div', { class: 'chip' + (selectedSet.has(value) ? ' selected' : '') }, label);
+  const chip = h('button', { type: 'button', class: 'chip' + (selectedSet.has(value) ? ' selected' : ''), 'aria-pressed': String(selectedSet.has(value)) }, label);
   chip.addEventListener('click', () => {
     if (selectedSet.has(value)) {
       if (selectedSet.size > 1) selectedSet.delete(value);
     } else {
       selectedSet.add(value);
     }
-    chip.classList.toggle('selected', selectedSet.has(value));
+    setPressed(chip, selectedSet.has(value));
     updateConfigSummary();
   });
   return chip;
@@ -52,15 +52,13 @@ function toggleChip(label, selectedSet, value) {
 
 export function setCfgFilter(val) {
   state.cfg.filter = val;
-  document.querySelectorAll('#cfgFilter .chip').forEach(c => c.classList.toggle('selected', c.dataset.val === val));
+  document.querySelectorAll('#cfgFilter .chip').forEach(c => setPressed(c, c.dataset.val === val));
   document.getElementById('smartHint').classList.toggle('show', val === 'smart');
   updateConfigSummary();
 }
 export function setCfgMode(mode) {
   state.cfg.mode = mode;
-  document.getElementById('modeStudy').classList.toggle('selected', mode === 'study');
-  document.getElementById('modeExam').classList.toggle('selected', mode === 'exam');
-  document.getElementById('modeSim').classList.toggle('selected', mode === 'sim');
+  document.querySelectorAll('.mode-card').forEach(c => setPressed(c, c.dataset.val === mode));
   document.getElementById('examOptionsBox').style.display = mode === 'exam' ? 'block' : 'none';
   // El simulacro oficial usa siempre todo el banco de las unidades elegidas
   const isSim = mode === 'sim';
@@ -74,17 +72,17 @@ export function setCfgMode(mode) {
 }
 export function setCfgTime(val) {
   state.cfg.time = val;
-  document.querySelectorAll('#cfgTime .chip').forEach(c => c.classList.toggle('selected', c.dataset.val === String(val)));
+  document.querySelectorAll('#cfgTime .chip').forEach(c => setPressed(c, c.dataset.val === String(val)));
   updateConfigSummary();
 }
 export function setCfgPenalty(val) {
   state.cfg.penalty = val;
-  document.querySelectorAll('#cfgPenalty .chip').forEach(c => c.classList.toggle('selected', parseFloat(c.dataset.val) === val));
+  document.querySelectorAll('#cfgPenalty .chip').forEach(c => setPressed(c, parseFloat(c.dataset.val) === val));
   updateConfigSummary();
 }
 export function setCfgCount(val) {
   state.cfg.count = val;
-  document.querySelectorAll('#cfgCount .chip').forEach(c => c.classList.toggle('selected', parseInt(c.dataset.val) === val));
+  document.querySelectorAll('#cfgCount .chip').forEach(c => setPressed(c, parseInt(c.dataset.val, 10) === val));
   updateConfigSummary();
 }
 
