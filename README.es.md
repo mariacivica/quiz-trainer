@@ -27,7 +27,56 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
 - **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
 
-## Uso
+## Usar tus propias preguntas (sin programar)
+
+1. **Abre la app**: [demo en vivo](https://mariacivica.github.io/quiz-trainer/). No hay que instalar nada.
+2. **Descarga la plantilla**: abre [`examples/bank-template.json`](examples/bank-template.json) y pulsa **Download raw file** (el icono de descarga arriba a la derecha del archivo).
+3. **Rellénala** con tus asignaturas y preguntas, de una de estas dos formas:
+   - Edita el archivo con cualquier editor de texto (Bloc de notas, VS Code…) siguiendo el [formato de más abajo](#formato-del-banco-de-preguntas).
+   - O pide a un asistente de IA (inteligencia artificial) que lo escriba a partir de tus apuntes o de una lista de preguntas: mira [las instrucciones de más abajo](#crear-el-banco-con-un-asistente-de-ia).
+4. **Impórtala**: en la app, pulsa **Importar banco** y elige tu archivo `.json`. Si algo está mal, la app te dice exactamente dónde, por ejemplo: _"Biología, pregunta 12: "correct" debe ser la posición (empezando en 0) de la opción correcta."_ Corrígelo y vuelve a importarlo.
+5. Para volver a las preguntas de ejemplo, pulsa **Banco de ejemplo** en la cabecera.
+
+**¿Dónde están mis datos?** Tu banco y tu progreso se quedan **en tu navegador**: no se suben a ningún sitio.
+
+- El progreso se guarda por navegador y dispositivo. Para pasarlo a otro ordenador o navegador, usa **Guardar progreso** (descarga una copia `.json`) y **Cargar progreso** en el otro. Al cargarlo se fusiona con lo que ya había, así que no se pierde nada.
+- Si borras los datos del navegador, se borran el banco y el progreso: guarda una copia con **Guardar progreso**.
+- Si más adelante actualizas tu banco, **mantén el mismo `id` en cada pregunta** para conservar su progreso.
+
+### Crear el banco con un asistente de IA
+
+Pega estas instrucciones en un asistente de IA, seguidas de tus preguntas o apuntes, y guarda la respuesta como archivo `.json`:
+
+```text
+Convierte las preguntas de abajo en un array JSON con exactamente este formato y responde solo con el JSON:
+[
+  {
+    "id": "id_corto_asignatura",
+    "name": "Nombre de la asignatura",
+    "questions": [
+      {
+        "id": "id_corto_asignatura_1",
+        "unit": "Unidad 1",
+        "category": "Teoría",
+        "stem": "Enunciado de la pregunta",
+        "options": ["Opción A", "Opción B", "Opción C", "Opción D"],
+        "correct": 1,
+        "explanation": "Por qué la respuesta correcta es la correcta"
+      }
+    ]
+  }
+]
+Reglas: "correct" es la posición de la respuesta correcta empezando en 0 (A = 0, B = 1…);
+de 2 a 6 opciones por pregunta; los id deben ser únicos y usar solo letras, números, "_", "." o "-".
+Si mi material no indica cuál es la respuesta correcta, pregúntamelo en lugar de inventarla.
+
+PREGUNTAS:
+(pega aquí tus preguntas o apuntes)
+```
+
+Revisa siempre el resultado antes de estudiar con él: una IA puede equivocarse, sobre todo con las respuestas correctas.
+
+## Desarrollo
 
 ```bash
 npm install
@@ -37,7 +86,7 @@ npm run build    # genera dist/index.html
 
 `npm run build` genera **un único `dist/index.html`** con todo dentro (gracias a `vite-plugin-singlefile`), que funciona abriéndolo con doble clic, sin servidor ni conexión. Es el mismo archivo que la CI publica en GitHub Pages.
 
-Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
+Para usar tus propias preguntas, mira [Usar tus propias preguntas](#usar-tus-propias-preguntas-sin-programar).
 
 ## Tests
 
@@ -143,6 +192,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 - [x] ESLint, Stylelint, Prettier, hook de pre-commit y lint en la CI.
 - [x] Despliegue automático de la demo en GitHub Pages.
 - [x] Interfaz en español e inglés.
+- [ ] Importar preguntas desde una hoja de cálculo (CSV, valores separados por comas) y descargar la plantilla desde la app.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 

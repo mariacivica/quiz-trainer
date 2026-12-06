@@ -27,7 +27,56 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 - **Accessible**: fully usable with keyboard and screen reader (`aria-pressed` toggles, `aria-live` announcements, focus management, skip link), WCAG AA (Web Content Accessibility Guidelines) contrast in light and dark themes, and `prefers-reduced-motion` support. Audited with axe-core: 0 issues on every view.
 - **Comfortable**: keyboard shortcuts, dark mode and mobile layout.
 
-## Getting started
+## Use your own questions (no coding needed)
+
+1. **Open the app**: [live demo](https://mariacivica.github.io/quiz-trainer/). Nothing to install.
+2. **Download the template**: open [`examples/bank-template.json`](examples/bank-template.json) and click **Download raw file** (the download icon at the top right of the file).
+3. **Fill it in** with your subjects and questions, in one of two ways:
+   - Edit the file with any text editor (Notepad, VS Code…) following the [format below](#question-bank-format).
+   - Or let an AI assistant write it for you from your notes or a list of questions: see [the prompt below](#create-your-bank-with-an-ai-assistant).
+4. **Import it**: in the app, click **Import bank** and choose your `.json` file. If something is wrong, the app tells you exactly where, for example: _"Biology, question 12: "correct" must be the position (starting at 0) of the correct answer."_ Fix it and import it again.
+5. To go back to the sample questions, click **Sample bank** in the header.
+
+**Where is my data?** Your bank and your progress stay **in your browser**: nothing is uploaded anywhere.
+
+- Progress is saved per browser and device. To move it to another computer or browser, use **Save progress** (downloads a `.json` backup) and **Load progress** on the other one. Loading merges it with what is already there, so nothing is lost.
+- Clearing the browser data deletes the bank and the progress, so keep a backup with **Save progress**.
+- If you update your bank later, **keep the same `id` for each question** so its progress is kept.
+
+### Create your bank with an AI assistant
+
+Paste this prompt into an AI assistant, followed by your questions or notes, and save the answer as a `.json` file:
+
+```text
+Convert the questions below into a JSON array with this exact format, and reply only with the JSON:
+[
+  {
+    "id": "short_subject_id",
+    "name": "Subject name",
+    "questions": [
+      {
+        "id": "short_subject_id_1",
+        "unit": "Unit 1",
+        "category": "Theory",
+        "stem": "Question text",
+        "options": ["Option A", "Option B", "Option C", "Option D"],
+        "correct": 1,
+        "explanation": "Why the correct answer is right"
+      }
+    ]
+  }
+]
+Rules: "correct" is the position of the right answer starting at 0 (A = 0, B = 1…);
+2 to 6 options per question; ids must be unique and use only letters, numbers, "_", "." or "-".
+If my material does not say which answer is correct, ask me instead of guessing.
+
+QUESTIONS:
+(paste your questions or notes here)
+```
+
+Always review the result before studying with it: an AI can make mistakes, especially with the correct answers.
+
+## Development
 
 ```bash
 npm install
@@ -37,7 +86,7 @@ npm run build    # outputs dist/index.html
 
 `npm run build` produces **a single `dist/index.html`** with everything inlined (thanks to `vite-plugin-singlefile`). It works by double-clicking it, with no server and no connection, and it is the same file the CI deploys to GitHub Pages.
 
-Try the sample bank or click **Import bank** to load your own.
+To use your own questions, see [Use your own questions](#use-your-own-questions-no-coding-needed).
 
 ## Tests
 
@@ -143,6 +192,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 - [x] ESLint, Stylelint, Prettier, pre-commit hook and lint in CI.
 - [x] Automatic deployment of the demo to GitHub Pages.
 - [x] Spanish / English interface.
+- [ ] Import questions from a spreadsheet (CSV, comma-separated values) and download the template from the app.
 - [ ] Installable PWA (Progressive Web App) that works offline.
 - [ ] Optional sync between devices with a lightweight backend.
 
