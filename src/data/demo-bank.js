@@ -1,5 +1,6 @@
-// Banco de ejemplo (contenido original). Sustitúyelo con "Importar banco" usando un .json con el mismo formato.
-export const DEMO_BANK = [
+// Sample bank (original content) in Spanish and English. Both versions share the same ids,
+// so progress carries over when switching language. Replace it with "Import bank" using a .json file.
+const es = [
   {
     id: 'prog',
     name: 'Fundamentos de programación',
@@ -299,3 +300,296 @@ export const DEMO_BANK = [
     ]
   }
 ];
+
+const en = [
+  {
+    id: 'prog',
+    name: 'Programming fundamentals',
+    questions: [
+      {
+        id: 'prog_1',
+        unit: 'Unit 1',
+        category: 'Concepts',
+        stem: 'What is an algorithm?',
+        options: [
+          'A high-level programming language',
+          'A finite, ordered sequence of steps that solves a problem',
+          'A physical component of the processor',
+          'A type of database'
+        ],
+        correct: 1,
+        explanation:
+          'An algorithm is a finite, ordered and unambiguous sequence of steps. It does not depend on the language it is written in.'
+      },
+      {
+        id: 'prog_2',
+        unit: 'Unit 1',
+        category: 'Concepts',
+        stem: 'What is the main difference between a compiler and an interpreter?',
+        options: [
+          'A compiler translates the whole program before running it; an interpreter translates and runs it statement by statement',
+          'An interpreter only works with visual languages',
+          'A compiler runs the code in the browser',
+          'There is no difference: they are synonyms'
+        ],
+        correct: 0,
+        explanation:
+          'A compiler produces an executable from the whole source code; an interpreter translates and runs it on the fly.'
+      },
+      {
+        id: 'prog_3',
+        unit: 'Unit 1',
+        category: 'Data types',
+        stem: 'Which data type best stores whether a user has accepted the terms?',
+        options: ['Integer', 'String', 'Boolean', 'Decimal'],
+        correct: 2,
+        explanation: 'A boolean only has two values (true or false), which is exactly what accepting or not means.'
+      },
+      {
+        id: 'prog_4',
+        unit: 'Unit 1',
+        category: 'Data types',
+        stem: 'In JavaScript, what does the expression 0.1 + 0.2 === 0.3 return?',
+        options: ['true', 'false', 'It throws an error', 'undefined'],
+        correct: 1,
+        explanation:
+          'Floating-point numbers (IEEE 754) cannot represent 0.1 and 0.2 exactly: the sum is 0.30000000000000004.'
+      },
+      {
+        id: 'prog_5',
+        unit: 'Unit 2',
+        category: 'Control flow',
+        stem: 'Which structure repeats a block while a condition holds, without knowing how many times?',
+        options: ['if / else', 'switch', 'while', 'return'],
+        correct: 2,
+        explanation:
+          'A while loop repeats as long as the condition is true; for is more common when the number of iterations is known.'
+      },
+      {
+        id: 'prog_6',
+        unit: 'Unit 2',
+        category: 'Control flow',
+        stem: 'What happens if the condition of a while loop never becomes false?',
+        options: [
+          'The program ends successfully',
+          'You get an infinite loop',
+          'The loop runs only once',
+          'The compiler turns it into an if'
+        ],
+        correct: 1,
+        explanation: 'If nothing inside the loop changes the condition, it repeats forever (an infinite loop).'
+      },
+      {
+        id: 'prog_7',
+        unit: 'Unit 2',
+        category: 'Functions',
+        stem: 'What is the main benefit of splitting a program into functions?',
+        options: [
+          'It makes the program use more memory',
+          'Code can be reused and becomes easier to read and test',
+          'It removes the need for variables',
+          'It avoids having to compile'
+        ],
+        correct: 1,
+        explanation: 'Functions wrap a task: they can be reused, tested separately and make the code easier to read.'
+      },
+      {
+        id: 'prog_8',
+        unit: 'Unit 2',
+        category: 'Functions',
+        stem: 'What is a recursive function?',
+        options: [
+          'A function that calls itself',
+          'A function without parameters',
+          'A function that only returns numbers',
+          'A function declared inside a loop'
+        ],
+        correct: 0,
+        explanation: 'A recursive function calls itself and needs a base case to stop.'
+      },
+      {
+        id: 'prog_9',
+        unit: 'Unit 3',
+        category: 'Data structures',
+        stem: 'Which structure follows the LIFO principle (last in, first out)?',
+        options: ['Queue', 'Stack', 'Binary tree', 'Hash table'],
+        correct: 1,
+        explanation: 'A stack is LIFO, like a pile of plates; a queue is FIFO.'
+      },
+      {
+        id: 'prog_10',
+        unit: 'Unit 3',
+        category: 'Data structures',
+        stem: 'What is the average cost of looking up a key in a well-sized hash table?',
+        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+        correct: 0,
+        explanation: 'The hash function points straight to the slot, so an average lookup takes constant time, O(1).'
+      },
+      {
+        id: 'prog_11',
+        unit: 'Unit 3',
+        category: 'Algorithms',
+        stem: 'What does binary search require?',
+        options: [
+          'The list must be sorted',
+          'The list must have an even number of items',
+          'The items must be strings',
+          'Nothing'
+        ],
+        correct: 0,
+        explanation:
+          'Binary search discards half of the list at each step by comparing with the middle item, so the list must be sorted.'
+      },
+      {
+        id: 'prog_12',
+        unit: 'Unit 3',
+        category: 'Algorithms',
+        stem: 'What is the worst-case complexity of bubble sort?',
+        options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(1)'],
+        correct: 2,
+        explanation:
+          'Bubble sort compares neighbouring pairs in successive passes: in the worst case it makes on the order of n² comparisons.'
+      }
+    ]
+  },
+  {
+    id: 'web',
+    name: 'Networks and web development',
+    questions: [
+      {
+        id: 'web_1',
+        unit: 'Unit 1',
+        category: 'Networks',
+        stem: 'Which protocol translates domain names (such as example.com) into IP addresses?',
+        options: ['HTTP', 'DNS', 'FTP', 'SMTP'],
+        correct: 1,
+        explanation: 'DNS (Domain Name System) resolves domain names into IP addresses.'
+      },
+      {
+        id: 'web_2',
+        unit: 'Unit 1',
+        category: 'Networks',
+        stem: 'At which layer of the OSI model does a router mainly work?',
+        options: ['Physical', 'Data link', 'Network', 'Application'],
+        correct: 2,
+        explanation: 'A router forwards packets between networks using IP addresses, which belong to layer 3 (network).'
+      },
+      {
+        id: 'web_3',
+        unit: 'Unit 1',
+        category: 'Networks',
+        stem: 'What sets TCP apart from UDP?',
+        options: [
+          'TCP guarantees ordered delivery of data; UDP does not',
+          'UDP is more reliable than TCP',
+          'TCP is only used for live video',
+          'UDP needs to establish a connection before sending'
+        ],
+        correct: 0,
+        explanation:
+          'TCP is connection-oriented and guarantees order and delivery; UDP is lighter and used when speed matters more than losing a packet.'
+      },
+      {
+        id: 'web_4',
+        unit: 'Unit 1',
+        category: 'HTTP',
+        stem: 'What does an HTTP 404 status code mean?',
+        options: ['Internal server error', 'Resource not found', 'Successful request', 'Permanent redirect'],
+        correct: 1,
+        explanation: '4xx codes are client errors; 404 means the requested resource does not exist on the server.'
+      },
+      {
+        id: 'web_5',
+        unit: 'Unit 2',
+        category: 'HTML and CSS',
+        stem: 'Which HTML element is best for the main navigation?',
+        options: ['<div>', '<nav>', '<span>', '<section>'],
+        correct: 1,
+        explanation: '<nav> is the semantic element for main navigation; it helps accessibility and screen readers.'
+      },
+      {
+        id: 'web_6',
+        unit: 'Unit 2',
+        category: 'HTML and CSS',
+        stem: 'In CSS, which property turns a container into a two-dimensional grid?',
+        options: ['display: flex', 'display: grid', 'position: absolute', 'float: left'],
+        correct: 1,
+        explanation: 'display: grid creates rows and columns at once; flex lays items out in a single direction.'
+      },
+      {
+        id: 'web_7',
+        unit: 'Unit 2',
+        category: 'HTML and CSS',
+        stem: 'What minimum contrast does WCAG (Web Content Accessibility Guidelines) recommend for normal text at level AA?',
+        options: ['2:1', '3:1', '4.5:1', '7:1'],
+        correct: 2,
+        explanation: 'Level AA requires 4.5:1 for normal text and 3:1 for large text.'
+      },
+      {
+        id: 'web_8',
+        unit: 'Unit 2',
+        category: 'JavaScript',
+        stem: 'What does localStorage do in the browser?',
+        options: [
+          'Stores key-value data in the browser that persists after closing the tab',
+          'Sends encrypted data to the server',
+          'Stores data only while the tab is open',
+          'Stores files on the server disk'
+        ],
+        correct: 0,
+        explanation:
+          'localStorage keeps key-value strings per origin and they persist across sessions; sessionStorage is cleared when the tab closes.'
+      },
+      {
+        id: 'web_9',
+        unit: 'Unit 3',
+        category: 'Backend',
+        stem: 'In a REST API, which HTTP method is normally used to create a new resource?',
+        options: ['GET', 'POST', 'DELETE', 'HEAD'],
+        correct: 1,
+        explanation: 'POST creates resources; GET reads them, PUT or PATCH update them and DELETE removes them.'
+      },
+      {
+        id: 'web_10',
+        unit: 'Unit 3',
+        category: 'Backend',
+        stem: 'What is SQL injection?',
+        options: [
+          'A technique to optimise queries',
+          'An attack that injects SQL code through unvalidated input',
+          'A type of database index',
+          'An automatic schema migration'
+        ],
+        correct: 1,
+        explanation:
+          'It is prevented with parameterised queries or an ORM (Object-Relational Mapping), never by concatenating user input into the query.'
+      },
+      {
+        id: 'web_11',
+        unit: 'Unit 3',
+        category: 'Security',
+        stem: 'What does HTTPS add over HTTP?',
+        options: [
+          'It makes the site load offline',
+          'It encrypts the communication between browser and server using TLS',
+          'It compresses images',
+          'The server no longer needs a domain'
+        ],
+        correct: 1,
+        explanation:
+          'HTTPS adds TLS (Transport Layer Security): it encrypts data in transit and authenticates the server with a certificate.'
+      },
+      {
+        id: 'web_12',
+        unit: 'Unit 3',
+        category: 'Security',
+        stem: 'Which attack is prevented by escaping user input before showing it on the page?',
+        options: ['Denial of service (DoS)', 'Cross-Site Scripting (XSS)', 'Password brute force', 'Phishing'],
+        correct: 1,
+        explanation: 'XSS injects scripts into the page; escaping HTML (or using textContent) stops them from running.'
+      }
+    ]
+  }
+];
+
+export const DEMO_BANKS = { es, en };
