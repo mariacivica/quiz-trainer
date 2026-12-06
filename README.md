@@ -46,6 +46,19 @@ npm test            # ejecuta los tests
 npm run coverage    # tests con informe de cobertura
 ```
 
+## Calidad de código
+
+- **ESLint**: errores y malas prácticas en JavaScript. Además prohíbe `innerHTML` (salvo en `src/dom.js`), `alert`/`confirm`/`prompt` y el uso directo de `localStorage` fuera de `src/storage.js`.
+- **Stylelint**: errores de CSS, selectores y propiedades duplicados, notación moderna.
+- **Prettier**: formato uniforme de JS, CSS, HTML, Markdown y JSON.
+- **Husky + lint-staged**: antes de cada commit se revisan y formatean los archivos modificados.
+- **CI** (integración continua): en cada push se ejecutan lint, tests con cobertura y build.
+
+```bash
+npm run lint        # ESLint + Stylelint + comprobación de formato
+npm run format      # formatea todo con Prettier
+```
+
 ## Formato del banco de preguntas
 
 Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.json).
@@ -70,13 +83,13 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 ]
 ```
 
-| Campo | Obligatorio | Notas |
-|---|---|---|
-| `name`, `questions` | Sí | Una entrada por asignatura |
-| `stem`, `options`, `correct` | Sí | De 2 a 6 opciones. `correct` es la posición de la correcta, empezando en 0 |
-| `id` | No | Si falta, se genera. Solo letras, números, `_`, `.` y `-`. Mantenerlo estable conserva el progreso |
-| `unit`, `category` | No | Valor por defecto: `General`. Las unidades se detectan automáticamente |
-| `explanation`, `reference` | No | Se muestran al corregir |
+| Campo                        | Obligatorio | Notas                                                                                              |
+| ---------------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| `name`, `questions`          | Sí          | Una entrada por asignatura                                                                         |
+| `stem`, `options`, `correct` | Sí          | De 2 a 6 opciones. `correct` es la posición de la correcta, empezando en 0                         |
+| `id`                         | No          | Si falta, se genera. Solo letras, números, `_`, `.` y `-`. Mantenerlo estable conserva el progreso |
+| `unit`, `category`           | No          | Valor por defecto: `General`. Las unidades se detectan automáticamente                             |
+| `explanation`, `reference`   | No          | Se muestran al corregir                                                                            |
 
 > El `.gitignore` excluye los `*.json` para que no se suba por error un banco personal o una copia de progreso.
 
@@ -123,6 +136,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - [x] Sustituir los `onclick` en línea por delegación de eventos y el `innerHTML` por nodos del DOM.
 - [x] Avisos y diálogos propios en lugar de `alert`/`confirm`, y errores de guardado visibles.
 - [x] CSS sin duplicados, organizado por capas y sin estilos en línea.
+- [x] ESLint, Stylelint, Prettier, hook de pre-commit y lint en la CI.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 
