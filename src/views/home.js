@@ -51,13 +51,13 @@ export function renderHome() {
             h('div', { class: 'subj-meta' }, `${qs.length} preguntas · ${unitsOf(subj).length} unidades`)
           )
         ),
-        h('div', { class: 'pill-row', style: 'margin-top:14px;' },
+        h('div', { class: 'pill-row mt-14' },
           unitsOf(subj).map(u => h('span', { class: 'badge' }, `${shortUnit(u)}: ${uCounts[u]}`)),
           sFailed > 0 && h('span', { class: 'badge badge-danger' }, `✗ ${sFailed} falladas`),
           sDue > 0 && h('span', { class: 'badge badge-warning' }, `${sDue} para repasar`),
           acc !== null && h('span', { class: 'badge badge-success' }, `${acc}% acierto`)
         ),
-        h('div', { class: 'progress-wrap', style: 'margin-top:14px;' },
+        h('div', { class: 'progress-wrap mt-14' },
           h('div', { class: 'progress-top' },
             h('span', {}, `Dominio: ${sMastered} / ${qs.length}`),
             h('span', {}, `${pct}%`)

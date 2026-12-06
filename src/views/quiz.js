@@ -110,10 +110,10 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
   const btnFlag = document.getElementById('btnFlagQ');
   btnFlag.textContent = isFlagged ? '★ Marcada' : '☆ Marcar duda';
   btnFlag.setAttribute('aria-pressed', String(isFlagged));
-  btnFlag.style.borderColor = isFlagged ? 'var(--warning)' : '';
+  btnFlag.classList.toggle('btn-attention', isFlagged);
   const btnRep = document.getElementById('btnReportQ');
   btnRep.textContent = qst.reported ? 'Aviso guardado' : 'Avisar de error';
-  btnRep.style.borderColor = qst.reported ? 'var(--warning)' : '';
+  btnRep.classList.toggle('btn-attention', !!qst.reported);
 
   const locked = state.session.mode === 'study' && item.locked;
   render('qOptions', item.options.map((opt, oIdx) => {
@@ -149,9 +149,9 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
       : ['La opción correcta es ', h('strong', {}, `${LETTERS[corrIdx]}) ${item.options[corrIdx].text}`)]);
     if (item.q.explanation) {
       render(fbExp, h('strong', {}, `${item.q.reference || 'Justificación'}:`), ` ${item.q.explanation}`);
-      fbExp.style.display = 'block';
+      fbExp.hidden = false;
     } else {
-      fbExp.style.display = 'none';
+      fbExp.hidden = true;
     }
   } else {
     fb.className = 'feedback-box';
@@ -159,8 +159,8 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
 
   document.getElementById('btnPrevQ').disabled = state.session.idx === 0;
   const isLast = state.session.idx === total - 1;
-  document.getElementById('btnNextQ').style.display = isLast ? 'none' : 'inline-flex';
-  document.getElementById('btnFinishQuiz').style.display = isLast ? 'inline-flex' : 'none';
+  $('btnNextQ').hidden = isLast;
+  $('btnFinishQuiz').hidden = !isLast;
 
   renderQuizMap();
 

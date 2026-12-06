@@ -23,9 +23,8 @@ export function openConfig(subjId) {
   const countBy = (key, value) => subj.questions.filter(q => q[key] === value).length;
   render('cfgUnits', unitsOf(subj).map(u => toggleChip(`${u} (${countBy('unit', u)})`, state.cfg.units, u)));
 
-  const cGroup = $('cfgCatGroup');
-  cGroup.dataset.hidden = allCats.length > 1 ? '0' : '1';
-  cGroup.style.display = allCats.length > 1 ? 'block' : 'none';
+  // Si la asignatura solo tiene un tipo de pregunta, el filtro de tipos no aporta nada
+  $('cfgCatGroup').dataset.single = allCats.length > 1 ? 'false' : 'true';
   render('cfgCategories', allCats.length > 1
     ? allCats.map(cat => toggleChip(`${cat} (${countBy('category', cat)})`, state.cfg.categories, cat))
     : []);
@@ -59,15 +58,12 @@ export function setCfgFilter(val) {
 export function setCfgMode(mode) {
   state.cfg.mode = mode;
   document.querySelectorAll('.mode-card').forEach(c => setPressed(c, c.dataset.val === mode));
-  document.getElementById('examOptionsBox').style.display = mode === 'exam' ? 'block' : 'none';
+  $('examOptionsBox').hidden = mode !== 'exam';
   // El simulacro oficial usa siempre todo el banco de las unidades elegidas
   const isSim = mode === 'sim';
-  ['cfgCountGroup', 'cfgCatGroup'].forEach(id => {
-    const el = document.getElementById(id);
-    if (id === 'cfgCatGroup' && el.dataset.hidden === '1') { el.style.display = 'none'; return; }
-    el.style.display = isSim ? 'none' : 'block';
-  });
-  document.getElementById('cfgFilter').closest('.form-group').style.display = isSim ? 'none' : 'block';
+  $('cfgCountGroup').hidden = isSim;
+  $('cfgCatGroup').hidden = isSim || $('cfgCatGroup').dataset.single === 'true';
+  $('cfgFilter').closest('.form-group').hidden = isSim;
   updateConfigSummary();
 }
 export function setCfgTime(val) {

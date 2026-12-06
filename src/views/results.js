@@ -74,11 +74,11 @@ export async function finishQuiz(timeUp = false) {
     const upct = Math.round((us.ok / us.total) * 100);
     return h('div', { class: 'unit-box' },
       h('div', { class: 'u-title' }, u),
-      h('div', { class: 'u-val' }, `${us.ok}/${us.total} `, h('span', { style: 'font-size:0.85rem;color:var(--text-muted)' }, `(${upct}%)`))
+      h('div', { class: 'u-val' }, `${us.ok}/${us.total} `, h('span', { class: 'unit-pct' }, `(${upct}%)`))
     );
   }));
 
-  document.getElementById('btnRetryWrong').style.display = (err + skip) > 0 ? 'inline-flex' : 'none';
+  document.getElementById('btnRetryWrong').hidden = (err + skip) === 0;
   renderReview('all');
   showView('view-results');
 }
@@ -93,26 +93,25 @@ export function renderReview(filter) {
 
   render('reviewContainer', items.length
     ? items.map(reviewItem)
-    : h('div', { class: 'card', style: 'text-align:center; color:var(--text-muted);' }, 'No hay preguntas en este filtro.'));
+    : h('div', { class: 'card empty-state' }, 'No hay preguntas en este filtro.'));
 }
 
 function reviewItem({ it, idx, isOk, isSkip }) {
   const [badgeCls, badgeTxt] = isOk ? ['badge-success', 'Correcta'] : isSkip ? ['badge-warning', 'Sin contestar'] : ['badge-danger', 'Incorrecta'];
   return h('article', { class: 'review-item ' + (isOk ? 'rev-ok' : isSkip ? 'rev-skip' : 'rev-err') },
-    h('div', { class: 'pill-row', style: 'margin-bottom:8px;' },
+    h('div', { class: 'pill-row mb-8' },
       h('span', { class: 'badge badge-accent' }, it.q.unit),
       h('span', { class: 'badge' }, it.q.category),
       h('span', { class: `badge ${badgeCls}` }, badgeTxt)
     ),
-    h('div', { style: 'font-weight:600; margin-bottom:10px;' }, `${idx + 1}. ${it.q.stem}`),
+    h('div', { class: 'question-text' }, `${idx + 1}. ${it.q.stem}`),
     it.options.map((opt, oi) => {
       const chosenWrong = !opt.isCorrect && it.selectedIdx === oi;
       return h('div', {
-        class: 'bank-opt' + (opt.isCorrect ? ' is-correct' : ''),
-        style: chosenWrong ? 'background:var(--danger-soft);border:1px solid var(--danger-border);' : null
+        class: 'bank-opt' + (opt.isCorrect ? ' is-correct' : '') + (chosenWrong ? ' is-wrong' : '')
       }, h('strong', {}, `${LETTERS[oi]})`), ` ${opt.text}${opt.isCorrect ? ' ✓' : chosenWrong ? ' ✗ (Tu respuesta)' : ''}`);
     }),
-    it.q.explanation && h('div', { class: 'feedback-exp', style: 'margin-top:10px;' },
+    it.q.explanation && h('div', { class: 'feedback-exp mt-10' },
       h('strong', {}, `${it.q.reference || 'Justificación'}:`), ` ${it.q.explanation}`)
   );
 }

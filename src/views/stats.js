@@ -7,22 +7,23 @@ import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
 import { openConfig, setCfgFilter, setCfgMode } from './setup.js';
 
-export function statColor(p) {
-  if (p === null) return 'var(--border)';
-  return p >= 70 ? 'var(--success)' : (p >= 50 ? 'var(--warning)' : 'var(--danger)');
+/** Nivel de acierto para colorear la fila: good (≥70 %), mid (≥50 %), low o none (sin datos). */
+export function statLevel(p) {
+  if (p === null) return 'none';
+  return p >= 70 ? 'good' : p >= 50 ? 'mid' : 'low';
 }
 export function statBlock(groups) {
   return Object.keys(groups).map(name => {
     const g = groups[name];
     const acc = g.tries ? Math.round((g.hits / g.tries) * 100) : null;
-    return h('div', { class: 'stat-row' },
+    return h('div', { class: 'stat-row', dataset: { level: statLevel(acc) } },
       h('div', {},
         h('div', { class: 's-name' }, name),
         h('div', { class: 's-sub' }, `${g.seen}/${g.total} vistas · ${g.mastered} dominadas · ${g.failed} falladas`)
       ),
       h('div', { class: 'mini-bar', role: 'img', 'aria-label': acc === null ? 'Sin datos' : `${acc}% de acierto` },
-        h('div', { style: `width:${acc === null ? 0 : acc}%; background:${statColor(acc)};` })),
-      h('div', { class: 's-pct', style: `color:${statColor(acc)}` }, acc === null ? '—' : acc + '%')
+        h('div', { class: 'mini-bar-fill', style: `width:${acc ?? 0}%` })),
+      h('div', { class: 's-pct' }, acc === null ? '—' : acc + '%')
     );
   });
 }
@@ -54,16 +55,16 @@ export function openStats(subjId) {
     .slice(0, 10);
   render('statsWeak', weak.length
     ? weak.map(({ q, st }) => h('div', { class: 'weak-item' },
-        h('div', { class: 'pill-row', style: 'margin-bottom:4px;' },
+        h('div', { class: 'pill-row mb-4' },
           h('span', { class: 'badge badge-accent' }, q.unit),
           h('span', { class: 'badge' }, q.category),
           h('span', { class: 'badge badge-danger' }, `✗ ${st.err}`),
           h('span', { class: 'badge badge-success' }, `✓ ${st.ok}`)
         ),
         h('div', {}, q.stem),
-        h('div', { style: 'margin-top:4px; color:var(--success); font-weight:600;' }, `✓ ${q.options[q.correct]}`)
+        h('div', { class: 'correct-answer' }, `✓ ${q.options[q.correct]}`)
       ))
-    : h('div', { style: 'color:var(--text-muted); font-size:0.88rem;' },
+    : h('div', { class: 'empty-note' },
         'Todavía no has fallado ninguna pregunta de esta asignatura. ¡Haz algún test para ver aquí tus puntos débiles!'));
   showView('view-stats');
 }

@@ -61,7 +61,7 @@ export function renderBank() {
   render('bankCountLabel',
     `Mostrando ${filtered.length} de ${subj.questions.length} preguntas únicas`,
     nRep > 0 && ` · ${nRep} con aviso de error `,
-    nRep > 0 && h('button', { type: 'button', class: 'btn btn-secondary btn-sm', style: 'margin-left:8px;', dataset: { action: 'copy-reports' } }, 'Copiar avisos')
+    nRep > 0 && h('button', { type: 'button', class: 'btn btn-secondary btn-sm ml-8', dataset: { action: 'copy-reports' } }, 'Copiar avisos')
   );
 
   render('bankList', filtered.map((q, idx) => bankCard(q, idx)));
@@ -76,22 +76,22 @@ function bankCard(q, idx) {
       : h('span', { class: 'badge' }, 'Nueva');
 
   return h('article', { class: 'review-item bank-card' + (state.bankHideAnswers ? ' hide-answers' : '') },
-    h('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;' },
+    h('div', { class: 'row row-between gap-8 mb-8' },
       h('div', { class: 'pill-row' },
         h('span', { class: 'badge badge-accent' }, q.unit),
         h('span', { class: 'badge' }, q.category),
         statusBadge
       ),
-      h('div', { style: 'display:flex; gap:6px;' },
+      h('div', { class: 'row gap-6' },
         h('button', { type: 'button', class: 'btn btn-secondary btn-sm', dataset: { action: 'report-question', qid: q.id } },
           st.reported ? 'Quitar aviso' : 'Avisar'),
         h('button', { type: 'button', class: 'btn btn-secondary btn-sm', dataset: { action: 'toggle-card-answers' } }, 'Ver/ocultar')
       )
     ),
-    h('div', { style: 'font-weight:600; margin-bottom:10px;' }, `${idx + 1}. ${q.stem}`),
+    h('div', { class: 'question-text' }, `${idx + 1}. ${q.stem}`),
     q.options.map((opt, oi) => h('div', { class: 'bank-opt' + (oi === q.correct ? ' is-correct' : '') },
       h('strong', {}, `${LETTERS[oi]})`), ` ${opt}${oi === q.correct ? ' ✓' : ''}`)),
-    q.explanation && h('div', { class: 'feedback-exp bank-exp', style: 'margin-top:10px;' },
+    q.explanation && h('div', { class: 'feedback-exp bank-exp mt-10' },
       h('strong', {}, `${q.reference || 'Justificación'}:`), ` ${q.explanation}`),
     st.reported && h('div', { class: 'report-note' }, `Tu aviso: ${st.reported}`)
   );
