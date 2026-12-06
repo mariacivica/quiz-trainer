@@ -20,7 +20,8 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Banco consultable**: buscador, respuestas ocultables y avisos de errores en preguntas, que se pueden copiar para compartirlos.
 - **Bancos importables**: se valida el formato y se muestran mensajes de error claros.
 - **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos.
-- **Accesibilidad y uso**: atajos de teclado, modo oscuro, diseño adaptado a móvil y foco visible.
+- **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
+- **Cómodo**: atajos de teclado, modo oscuro y diseño adaptado a móvil.
 
 ## Uso
 
