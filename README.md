@@ -1,5 +1,7 @@
 # Repasa · simulador de tests con repaso espaciado
 
+![CI](https://github.com/TU-USUARIO/simulador-tests/actions/workflows/ci.yml/badge.svg)
+
 Aplicación web para preparar exámenes tipo test. Funciona en el navegador, sin dependencias, sin servidor y sin cuenta.
 
 Nació para preparar los exámenes parciales de mi máster: necesitaba algo más útil que un PDF de preguntas, con simulacros cronometrados y un sistema que me devolviera lo que más fallaba. Este repositorio incluye solo un **banco de ejemplo con contenido propio**. Cada persona importa su banco en JSON y este se queda en su navegador.
@@ -24,6 +26,16 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 
 1. Clona el repositorio y abre `index.html` en el navegador. También se puede publicar tal cual en GitHub Pages.
 2. Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
+
+## Tests
+
+La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `core.js` y tiene tests unitarios con [Vitest](https://vitest.dev/): 47 tests y 100 % de líneas cubiertas. Se ejecutan en cada push con GitHub Actions.
+
+```bash
+npm install
+npm test            # ejecuta los tests
+npm run coverage    # tests con informe de cobertura
+```
 
 ## Formato del banco de preguntas
 
@@ -69,7 +81,9 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 ```
 ├── index.html          estructura y vistas
 ├── styles.css          estilos (tokens en DESIGN.md)
-├── app.js              lógica: banco, progreso, repaso espaciado, vistas
+├── core.js             lógica pura y testeable (banco, repaso espaciado, progreso, nota)
+├── app.js              estado, almacenamiento y vistas
+├── tests/              tests unitarios (Vitest)
 ├── data/demo-bank.js   banco de ejemplo
 ├── examples/           plantilla de banco
 └── DESIGN.md           sistema de diseño
@@ -77,7 +91,8 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 
 ## Próximos pasos
 
-- [ ] Separar `app.js` en módulos ES (banco, progreso, vistas) y añadir tests unitarios del repaso espaciado y la validación.
+- [x] Tests unitarios de la lógica y CI (integración continua) con GitHub Actions.
+- [ ] Separar `app.js` en módulos ES (banco, progreso, vistas).
 - [ ] Sustituir los `onclick` en línea por `addEventListener` y plantillas seguras.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
