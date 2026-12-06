@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/TU-USUARIO/simulador-tests/actions/workflows/ci.yml/badge.svg)
 
+**[Probar la demo →](https://TU-USUARIO.github.io/simulador-tests/)**
+
 Aplicación web para preparar exámenes tipo test. Funciona en el navegador, sin dependencias, sin servidor y sin cuenta.
 
 Nació para preparar los exámenes parciales de mi máster: necesitaba algo más útil que un PDF de preguntas, con simulacros cronometrados y un sistema que me devolviera lo que más fallaba. Este repositorio incluye solo un **banco de ejemplo con contenido propio**. Cada persona importa su banco en JSON y este se queda en su navegador.
@@ -32,7 +34,7 @@ npm run dev      # servidor de desarrollo con recarga en caliente
 npm run build    # genera dist/index.html
 ```
 
-`npm run build` genera **un único `dist/index.html`** con todo dentro (gracias a `vite-plugin-singlefile`), que funciona abriéndolo con doble clic, sin servidor ni conexión. Ese mismo archivo se puede publicar en GitHub Pages.
+`npm run build` genera **un único `dist/index.html`** con todo dentro (gracias a `vite-plugin-singlefile`), que funciona abriéndolo con doble clic, sin servidor ni conexión. Es el mismo archivo que la CI publica en GitHub Pages.
 
 Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
 
@@ -52,7 +54,7 @@ npm run coverage    # tests con informe de cobertura
 - **Stylelint**: errores de CSS, selectores y propiedades duplicados, notación moderna.
 - **Prettier**: formato uniforme de JS, CSS, HTML, Markdown y JSON.
 - **Husky + lint-staged**: antes de cada commit se revisan y formatean los archivos modificados.
-- **CI** (integración continua): en cada push se ejecutan lint, tests con cobertura y build.
+- **CI/CD** (integración y despliegue continuos): en cada push se ejecutan lint, tests con cobertura y build; si todo pasa en `main`, la demo se publica automáticamente en GitHub Pages.
 
 ```bash
 npm run lint        # ESLint + Stylelint + comprobación de formato
@@ -137,6 +139,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - [x] Avisos y diálogos propios en lugar de `alert`/`confirm`, y errores de guardado visibles.
 - [x] CSS sin duplicados, organizado por capas y sin estilos en línea.
 - [x] ESLint, Stylelint, Prettier, hook de pre-commit y lint en la CI.
+- [x] Despliegue automático de la demo en GitHub Pages.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 
