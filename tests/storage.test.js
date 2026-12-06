@@ -11,25 +11,25 @@ afterEach(() => {
 const quotaError = () => Object.assign(new Error('lleno'), { name: 'QuotaExceededError' });
 
 describe('readJSON', () => {
-  it('devuelve el valor por defecto si no existe la clave o el JSON está corrupto', () => {
+  it('returns the fallback if the key is missing or the JSON is corrupt', () => {
     expect(readJSON('nada', { a: 1 })).toEqual({ a: 1 });
     localStorage.setItem('roto', '{no es json');
     expect(readJSON('roto', [])).toEqual([]);
   });
 
-  it('lee y parsea lo guardado', () => {
+  it('reads and parses the stored value', () => {
     localStorage.setItem('k', JSON.stringify({ ok: 2 }));
     expect(readJSON('k', null)).toEqual({ ok: 2 });
   });
 });
 
 describe('writeValue', () => {
-  it('guarda y devuelve true', () => {
+  it('stores the value and returns true', () => {
     expect(writeValue('k', { a: 1 })).toBe(true);
     expect(localStorage.getItem('k')).toBe('{"a":1}');
   });
 
-  it('si el almacenamiento está lleno no lanza: devuelve false y avisa al manejador', () => {
+  it('when storage is full it does not throw: returns false and notifies the handler', () => {
     const handler = vi.fn();
     setStorageErrorHandler(handler);
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -42,7 +42,7 @@ describe('writeValue', () => {
 });
 
 describe('isStorageAvailable', () => {
-  it('detecta un almacenamiento bloqueado', () => {
+  it('detects blocked storage', () => {
     expect(isStorageAvailable()).toBe(true);
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('SecurityError');

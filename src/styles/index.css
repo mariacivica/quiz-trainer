@@ -1,4 +1,4 @@
-/* Hoja de estilos de Repasa, por capas: de lo más general a lo más concreto. */
+/* Repasa stylesheet, in layers: from the most general to the most specific. */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';

@@ -1,15 +1,15 @@
-// ==========================================
-// VIEW 2: CONFIGURATOR
-// ==========================================
+// Test setup view: units, question types, selection, mode and options
 import { SECONDS_PER_Q, SIM_QUESTIONS } from '../config.js';
 import { shortUnit, unitsOf } from '../core/bank.js';
 import { fmtTime } from '../core/utils.js';
 import { $, h, render, setPressed } from '../dom.js';
+import { t } from '../i18n/index.js';
 import { getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
 
-export function openConfig(subjId) {
+/** Opens the setup view for a subject. moveFocus:false keeps focus where it is (e.g. on the language switch). */
+export function openConfig(subjId, { moveFocus = true } = {}) {
   state.currentSubjectId = subjId;
   const subj = getSubject(subjId);
   document.getElementById('configSubjTitle').textContent = subj.name;
@@ -19,14 +19,14 @@ export function openConfig(subjId) {
   state.cfg.categories = new Set(allCats);
   state.cfg.filter = 'all';
 
-  // Chips de unidades y tipos: al menos uno debe quedar seleccionado
+  // Unit and type chips: at least one of each must stay selected
   const countBy = (key, value) => subj.questions.filter(q => q[key] === value).length;
   render(
     'cfgUnits',
     unitsOf(subj).map(u => toggleChip(`${u} (${countBy('unit', u)})`, state.cfg.units, u))
   );
 
-  // Si la asignatura solo tiene un tipo de pregunta, el filtro de tipos no aporta nada
+  // With a single question type, the type filter adds nothing
   $('cfgCatGroup').dataset.single = allCats.length > 1 ? 'false' : 'true';
   render(
     'cfgCategories',
@@ -38,7 +38,7 @@ export function openConfig(subjId) {
   setCfgFilter('all');
   setCfgMode(state.cfg.mode);
   updateConfigSummary();
-  showView('view-config');
+  showView('view-config', { moveFocus });
 }
 
 function toggleChip(label, selectedSet, value) {
@@ -73,7 +73,7 @@ export function setCfgMode(mode) {
   state.cfg.mode = mode;
   document.querySelectorAll('.mode-card').forEach(c => setPressed(c, c.dataset.val === mode));
   $('examOptionsBox').hidden = mode !== 'exam';
-  // El simulacro oficial usa siempre todo el banco de las unidades elegidas
+  // The mock exam always draws from the whole bank of the chosen units
   const isSim = mode === 'sim';
   $('cfgCountGroup').hidden = isSim;
   $('cfgCatGroup').hidden = isSim || $('cfgCatGroup').dataset.single === 'true';
@@ -126,29 +126,22 @@ export function updateConfigSummary() {
   const pool = getFilteredPool();
   const actualCount = Math.min(pool.length, getQuestionCount());
   document.getElementById('cfgAvailCount').textContent = actualCount;
-  document.getElementById('cfgAvailSub').textContent = `de ${pool.length} disponibles con estos filtros`;
+  document.getElementById('cfgAvailSub').textContent = t('config.available', { count: pool.length });
   document.getElementById('btnStartQuiz').disabled = actualCount === 0;
 
   const pen = state.cfg.mode === 'exam' ? state.cfg.penalty : 0;
-  const penText = pen === 0 ? 'Sin penalización' : `-${pen.toFixed(2)} por fallo`;
-  const modeText = { study: 'Estudio', exam: 'Examen', sim: 'Simulacro oficial' }[state.cfg.mode];
+  const penText = pen === 0 ? t('summary.noPenalty') : t('summary.penalty', { value: pen.toFixed(2) });
+  const modeText = t(`mode.${state.cfg.mode}`);
   const limit = getTimeLimit(actualCount);
-  const filterText = {
-    all: 'Todas',
-    smart: 'Repaso inteligente',
-    unseen: 'Sin ver',
-    unmastered: 'No dominadas',
-    failed: 'Falladas',
-    flagged: 'Marcadas'
-  }[state.cfg.filter];
+  const filterText = t(`summary.filter.${state.cfg.filter}`);
   const row = (label, value) => h('li', {}, h('span', {}, label), h('strong', {}, value));
   render(
     'cfgSummaryList',
-    row('Unidades', [...state.cfg.units].map(shortUnit).join(', ')),
-    row('Modo', modeText),
-    state.cfg.mode !== 'sim' && row('Selección', filterText),
-    state.cfg.mode !== 'study' && row('Penalización', penText),
-    state.cfg.mode !== 'study' && row('Tiempo', limit ? fmtTime(limit) : 'Sin límite'),
-    row('Preguntas', actualCount)
+    row(t('summary.units'), [...state.cfg.units].map(shortUnit).join(', ')),
+    row(t('summary.mode'), modeText),
+    state.cfg.mode !== 'sim' && row(t('summary.selection'), filterText),
+    state.cfg.mode !== 'study' && row(t('summary.penaltyLabel'), penText),
+    state.cfg.mode !== 'study' && row(t('summary.time'), limit ? fmtTime(limit) : t('time.none')),
+    row(t('summary.questions'), actualCount)
   );
 }

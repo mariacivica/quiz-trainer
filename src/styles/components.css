@@ -1,4 +1,4 @@
-/* Componentes reutilizables: botones, tarjetas, chips, insignias, formularios, avisos, diálogo. */
+/* Reusable components: buttons, cards, chips, badges, forms, toasts, dialog. */
 
 .btn {
   display: inline-flex;
@@ -650,4 +650,43 @@ button.chip {
 
 .stat-row[data-level='low'] {
   --level-color: var(--danger);
+}
+
+/* Language switch (ES / EN): segmented control in the top bar */
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+.lang-option {
+  min-width: 38px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lang-option:hover {
+  color: var(--primary);
+}
+
+.lang-option[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-accent);
+}
+
+.lang-option:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
 }

@@ -1,4 +1,4 @@
-// Keyboard shortcuts during quiz
+// Keyboard shortcuts during a quiz
 import { state } from './state.js';
 import { nextQuestion, prevQuestion, selectOption, toggleFlagCurrent } from './views/quiz.js';
 
@@ -7,7 +7,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  // Enter sobre un botón ya lo activa el navegador: no lo usamos también como atajo
+  // Enter on a button is already handled by the browser: don't also use it as a shortcut
   if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A')) return;
 
   const key = e.key.toLowerCase();
@@ -29,7 +29,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// Aviso si se cierra la pestaña con un test a medias
+// Warn before closing the tab in the middle of a test
 window.addEventListener('beforeunload', e => {
   if (state.session && document.getElementById('view-quiz').classList.contains('active')) {
     e.preventDefault();

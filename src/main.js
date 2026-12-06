@@ -1,49 +1,89 @@
-// Punto de entrada de la aplicación (Vite)
+// App entry point (Vite)
 import './styles/index.css';
-import { THEME_KEY } from './config.js';
+import { LANG_KEY, THEME_KEY } from './config.js';
 import { state } from './state.js';
 import { loadProgress } from './progress-store.js';
-import { renderHome } from './views/home.js';
 import './keyboard.js';
 import { bindEvents } from './actions.js';
 import { toast } from './feedback.js';
-import { isQuotaError, isStorageAvailable, readString, setStorageErrorHandler } from './storage.js';
-import { loadBank } from './io.js';
+import { DEFAULT_LANGUAGE, getLanguage, onLanguageChange, setLanguage, t } from './i18n/index.js';
+import { isQuotaError, isStorageAvailable, readString, setStorageErrorHandler, writeValue } from './storage.js';
+import { loadBank, loadDemoBank } from './io.js';
 import { applyTheme } from './views/nav.js';
+import { renderHome } from './views/home.js';
+import { openConfig, updateConfigSummary } from './views/setup.js';
+import { renderQuizQuestion } from './views/quiz.js';
+import { renderResults } from './views/results.js';
+import { renderBank, renderBankControls } from './views/bank.js';
+import { renderStats } from './views/stats.js';
 
-// Avisar una sola vez por sesión si no se puede guardar en el navegador (no repetir en cada respuesta)
+// Warn only once per session if the browser cannot save data (not on every answer)
 let storageWarned = false;
 setStorageErrorHandler(error => {
   if (storageWarned) return;
   storageWarned = true;
-  toast(
-    isQuotaError(error)
-      ? 'El almacenamiento del navegador está lleno: tu progreso no se está guardando. Descarga una copia con "Guardar progreso".'
-      : 'Este navegador no permite guardar datos (¿navegación privada?): tu progreso se perderá al cerrar. Descarga una copia con "Guardar progreso".',
-    { type: 'error', duration: 0 }
-  );
+  toast(t(isQuotaError(error) ? 'storage.full' : 'storage.blocked'), { type: 'error', duration: 0 });
 });
 
-// Estado inicial
-const { bank, custom } = loadBank();
+/** Header label: tagline for the sample bank, or the number of subjects of an imported bank. */
+function renderBankLabel() {
+  const label = document.getElementById('bankLabel');
+  label.textContent = state.isCustomBank ? t('app.importedBank', { count: state.subjects.length }) : t('app.tagline');
+  document.getElementById('btnDemoBank').hidden = !state.isCustomBank;
+}
+
+function syncLanguageSwitch(lang) {
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.val === lang));
+  });
+}
+
+/** Re-renders whatever is on screen after a language change, keeping the user's place. */
+function rerenderCurrentView({ bankSwapped }) {
+  const active = document.querySelector('.view.active')?.id;
+  if (active === 'view-home') renderHome();
+  if (active === 'view-config') {
+    // The sample bank's unit names change with the language, so the selection must be rebuilt
+    if (bankSwapped) openConfig(state.currentSubjectId, { moveFocus: false });
+    else updateConfigSummary();
+  }
+  if (active === 'view-quiz' && state.session) renderQuizQuestion({ focus: 'none' });
+  if (active === 'view-results') renderResults();
+  if (active === 'view-bank') {
+    renderBankControls({ reset: bankSwapped });
+    renderBank();
+  }
+  if (active === 'view-stats') renderStats();
+}
+
+onLanguageChange(lang => {
+  writeValue(LANG_KEY, lang);
+  syncLanguageSwitch(lang);
+  // The sample bank exists in both languages (same ids); an imported bank stays as it is
+  let bankSwapped = false;
+  if (!state.isCustomBank) {
+    state.subjects = loadDemoBank(lang);
+    bankSwapped = true;
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+  renderBankLabel();
+  rerenderCurrentView({ bankSwapped });
+});
+
+// Initial state
+const lang = readString(LANG_KEY, DEFAULT_LANGUAGE);
+const { bank, custom } = loadBank(lang);
 state.subjects = bank;
 state.isCustomBank = custom;
 state.progress = loadProgress();
 
 bindEvents();
+setLanguage(lang === 'en' ? 'en' : 'es');
+syncLanguageSwitch(getLanguage());
 if (!isStorageAvailable()) {
-  toast('Este navegador no permite guardar datos: el progreso solo durará mientras tengas la página abierta.', {
-    type: 'error',
-    duration: 0
-  });
+  toast(t('storage.unavailable'), { type: 'error', duration: 0 });
   storageWarned = true;
 }
 applyTheme(readString(THEME_KEY, 'light'));
+renderBankLabel();
 renderHome();
-
-// Banco activo en la cabecera
-if (state.isCustomBank) {
-  const n = state.subjects.length;
-  document.getElementById('bankLabel').textContent = `Banco importado · ${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
-  document.getElementById('btnDemoBank').hidden = false;
-}

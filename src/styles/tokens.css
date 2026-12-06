@@ -1,4 +1,4 @@
-/* Tokens de diseño (colores, radios, sombras) en tema claro y oscuro. Ver DESIGN.md. */
+/* Design tokens (colours, radii, shadows) for light and dark themes. See DESIGN.md. */
 
 :root {
   --bg: #fff8ee;

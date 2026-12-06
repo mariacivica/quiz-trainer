@@ -1,4 +1,4 @@
-// Progreso del usuario guardado en localStorage
+// User progress stored in localStorage
 // Progress state: { [qId]: { ok, err, last: 'ok'|'err', flagged, streak, ts, reported } }
 import { STORAGE_KEY } from './config.js';
 import { applyAnswer, normalizeStat } from './core/progress.js';
@@ -11,7 +11,7 @@ export function loadProgress() {
   return saved && typeof saved === 'object' ? saved : {};
 }
 
-/** Guarda el progreso. Si falla, storage.js avisa al usuario (ver main.js). */
+/** Saves the progress. If it fails, storage.js notifies the user (see main.js). */
 export function saveProgress() {
   return writeValue(STORAGE_KEY, state.progress);
 }

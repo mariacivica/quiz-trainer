@@ -1,7 +1,8 @@
-// Constantes de la aplicación
+// App constants
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 export const STORAGE_KEY = 'repasa_progress_v1';
 export const THEME_KEY = 'repasa_theme_v1';
+export const LANG_KEY = 'repasa_lang_v1';
 export const BANK_KEY = 'repasa_bank_v1';
 
 export const SUBJECT_STYLES = [
@@ -27,7 +28,7 @@ export const SUBJECT_STYLES = [
   }
 ];
 
-// Formato del simulacro de examen: 40 preguntas en 90 minutos
+// Mock exam format: 40 questions in 90 minutes
 export const SIM_QUESTIONS = 40;
 export const SIM_SECONDS = 90 * 60;
 export const SECONDS_PER_Q = SIM_SECONDS / SIM_QUESTIONS; // 135 s = 2 min 15 s

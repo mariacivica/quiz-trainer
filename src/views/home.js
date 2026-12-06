@@ -1,9 +1,8 @@
-// ==========================================
-// VIEW 1: HOME
-// ==========================================
+// Home view: one card per subject plus global stats
 import { SUBJECT_STYLES } from '../config.js';
 import { shortUnit, unitsOf } from '../core/bank.js';
 import { $, h, render, trustedSvg } from '../dom.js';
+import { t } from '../i18n/index.js';
 import { countDue, getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 
@@ -62,16 +61,20 @@ export function renderHome() {
             'div',
             {},
             h('h3', { class: 'subj-title' }, subj.name),
-            h('div', { class: 'subj-meta' }, `${qs.length} preguntas · ${unitsOf(subj).length} unidades`)
+            h(
+              'div',
+              { class: 'subj-meta' },
+              t('home.subjectMeta', { questions: qs.length, units: unitsOf(subj).length })
+            )
           )
         ),
         h(
           'div',
           { class: 'pill-row mt-14' },
           unitsOf(subj).map(u => h('span', { class: 'badge' }, `${shortUnit(u)}: ${uCounts[u]}`)),
-          sFailed > 0 && h('span', { class: 'badge badge-danger' }, `✗ ${sFailed} falladas`),
-          sDue > 0 && h('span', { class: 'badge badge-warning' }, `${sDue} para repasar`),
-          acc !== null && h('span', { class: 'badge badge-success' }, `${acc}% acierto`)
+          sFailed > 0 && h('span', { class: 'badge badge-danger' }, `✗ ${t('home.failed', { count: sFailed })}`),
+          sDue > 0 && h('span', { class: 'badge badge-warning' }, t('home.due', { count: sDue })),
+          acc !== null && h('span', { class: 'badge badge-success' }, t('home.accuracy', { pct: acc }))
         ),
         h(
           'div',
@@ -79,7 +82,7 @@ export function renderHome() {
           h(
             'div',
             { class: 'progress-top' },
-            h('span', {}, `Dominio: ${sMastered} / ${qs.length}`),
+            h('span', {}, t('home.mastery', { done: sMastered, total: qs.length })),
             h('span', {}, `${pct}%`)
           ),
           h(
@@ -87,7 +90,7 @@ export function renderHome() {
             {
               class: 'progress-bar',
               role: 'progressbar',
-              'aria-label': `Dominio de ${subj.name}`,
+              'aria-label': t('home.masteryOf', { name: subj.name }),
               'aria-valuemin': 0,
               'aria-valuemax': 100,
               'aria-valuenow': pct
@@ -99,9 +102,9 @@ export function renderHome() {
       h(
         'div',
         { class: 'subj-actions' },
-        action('open-config', 'Practicar', 'btn-primary'),
-        action('open-bank', 'Banco', 'btn-secondary'),
-        action('open-stats', 'Estadísticas', 'btn-secondary')
+        action('open-config', t('home.practice'), 'btn-primary'),
+        action('open-bank', t('home.bank'), 'btn-secondary'),
+        action('open-stats', t('home.stats'), 'btn-secondary')
       )
     );
     card.style.setProperty('--accent', stStyle.accent);
@@ -116,9 +119,9 @@ export function renderHome() {
     h('div', { class: 'hero-stat' }, h('div', { class: 'val' }, val), h('div', { class: 'lbl' }, lbl));
   render(
     'globalStats',
-    stat(totalQ, 'Preguntas únicas'),
-    stat(`${masteredQ} (${gPct}%)`, 'Dominadas'),
-    stat(gAcc, 'Precisión global'),
-    stat(totalDue, 'Para repasar hoy')
+    stat(totalQ, t('home.statQuestions')),
+    stat(`${masteredQ} (${gPct}%)`, t('home.statMastered')),
+    stat(gAcc, t('home.statAccuracy')),
+    stat(totalDue, t('home.statDue'))
   );
 }

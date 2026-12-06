@@ -1,9 +1,9 @@
-// Estado compartido de la aplicación en ejecución.
-// Un único objeto mutable: los módulos leen y escriben state.x en lugar de usar variables globales.
+// Shared runtime state of the app.
+// A single mutable object: modules read and write state.x instead of using global variables.
 export const state = {
-  subjects: [], // banco activo (ejemplo o importado)
+  subjects: [], // active bank (sample or imported)
   isCustomBank: false,
-  progress: {}, // { [idPregunta]: estado } — ver core/progress.js
+  progress: {}, // { [questionId]: stat } — see core/progress.js
   currentSubjectId: null,
   cfg: {
     units: new Set(),
@@ -14,7 +14,9 @@ export const state = {
     time: 0,
     count: 20
   },
-  session: null, // test en curso
+  session: null, // test in progress
   timerInterval: null,
-  bankHideAnswers: false
+  bankHideAnswers: false,
+  lastResult: null, // last marked test, used to re-render the results view
+  reviewFilter: 'all'
 };

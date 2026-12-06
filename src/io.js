@@ -1,27 +1,37 @@
-// Importar/exportar: banco de preguntas y copias de progreso
-// ==========================================
-// BANCO DE PREGUNTAS: ejemplo incluido o importado por el usuario
-// (validateBank, unitsOf y shortUnit están en core.js)
-// ==========================================
-import { DEMO_BANK } from './data/demo-bank.js';
+// Import/export: question banks and progress backups
+import { DEMO_BANKS } from './data/demo-bank.js';
 import { BANK_KEY, STORAGE_KEY } from './config.js';
-import { validateBank } from './core/bank.js';
+import { BankValidationError, validateBank } from './core/bank.js';
 import { mergeProgress } from './core/progress.js';
 import { saveProgress } from './progress-store.js';
 import { state } from './state.js';
+import { t } from './i18n/index.js';
 import { confirmDialog, toast } from './feedback.js';
 import { isQuotaError, readJSON, removeValue } from './storage.js';
 import { renderHome } from './views/home.js';
 import { goHome } from './views/nav.js';
 
-export function loadBank() {
+/** Loads the imported bank, or the sample bank in the given language if there is none. */
+export function loadBank(lang) {
   try {
     const saved = readJSON(BANK_KEY, null);
     if (saved) return { bank: validateBank(saved), custom: true };
   } catch (e) {
-    console.warn('Banco guardado no válido, se usa el de ejemplo:', e);
+    console.warn('Saved bank is not valid, using the sample bank instead:', e);
   }
-  return { bank: validateBank(structuredClone(DEMO_BANK)), custom: false };
+  return { bank: loadDemoBank(lang), custom: false };
+}
+
+/** The sample bank in Spanish or English (same ids, so progress is shared between languages). */
+export function loadDemoBank(lang) {
+  return validateBank(structuredClone(DEMO_BANKS[lang] || DEMO_BANKS.es));
+}
+
+/** Human-readable reason for a failed bank import, in the current language. */
+export function describeImportError(err) {
+  if (err instanceof SyntaxError) return t('import.invalidJson');
+  if (err instanceof BankValidationError) return t(`import.${err.code}`, err.params);
+  return err.message;
 }
 
 export function importBankFile(event) {
@@ -31,23 +41,17 @@ export function importBankFile(event) {
     .text()
     .then(text => {
       const bank = validateBank(JSON.parse(text));
-      // Escritura directa (sin writeValue) para explicar el motivo concreto en el aviso de importación
+      // Write directly (not via writeValue) so the import message can explain the exact reason
       try {
-        // eslint-disable-next-line no-restricted-globals -- necesitamos el error concreto para explicarlo
+        // eslint-disable-next-line no-restricted-globals -- we need the specific error to explain it
         localStorage.setItem(BANK_KEY, JSON.stringify(bank));
       } catch (error) {
-        throw new Error(
-          isQuotaError(error)
-            ? 'el banco es demasiado grande para guardarlo en este navegador.'
-            : 'este navegador no permite guardar datos.',
-          { cause: error }
-        );
+        throw new Error(t(isQuotaError(error) ? 'import.tooLarge' : 'import.storageBlocked'), { cause: error });
       }
       location.reload();
     })
     .catch(err => {
-      const reason = err instanceof SyntaxError ? 'el archivo no es un JSON válido.' : err.message;
-      toast('No se pudo importar el banco: ' + reason, { type: 'error' });
+      toast(t('import.failed', { reason: describeImportError(err) }), { type: 'error' });
     })
     .finally(() => {
       event.target.value = '';
@@ -56,9 +60,9 @@ export function importBankFile(event) {
 
 export async function resetToDemoBank() {
   const ok = await confirmDialog({
-    title: '¿Volver al banco de ejemplo?',
-    message: 'Tu banco importado se quitará de este navegador. Tu progreso se conserva.',
-    okText: 'Volver al ejemplo'
+    title: t('demo.title'),
+    message: t('demo.message'),
+    okText: t('demo.ok')
   });
   if (!ok) return;
   removeValue(BANK_KEY);
@@ -67,17 +71,16 @@ export async function resetToDemoBank() {
 
 export async function confirmResetAll() {
   const ok = await confirmDialog({
-    title: '¿Borrar todo tu progreso?',
-    message:
-      'Se perderán los aciertos, fallos, dudas marcadas y avisos de todas las asignaturas. No se puede deshacer: si quieres, descarga antes una copia con "Guardar progreso".',
-    okText: 'Borrar progreso',
+    title: t('resetAll.title'),
+    message: t('resetAll.message'),
+    okText: t('resetAll.ok'),
     danger: true
   });
   if (!ok) return;
   state.progress = {};
   saveProgress();
   goHome();
-  toast('Progreso borrado.', { type: 'success' });
+  toast(t('resetAll.done'), { type: 'success' });
 }
 
 export function exportProgressBackup() {
@@ -92,7 +95,7 @@ export function exportProgressBackup() {
   const a = document.createElement('a');
   const d = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `progreso_repasa_${d}.json`;
+  a.download = `repasa-progress-${d}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -107,18 +110,16 @@ export function importProgressBackup(event) {
     try {
       const parsed = JSON.parse(e.target.result);
       const incoming = parsed && parsed.progress ? parsed.progress : parsed;
-      if (!incoming || typeof incoming !== 'object') throw new Error('Formato inválido');
+      if (!incoming || typeof incoming !== 'object') throw new Error(t('progressImport.badFormat'));
       // Merge incoming with current state.progress so nothing is lost
       state.progress = mergeProgress(state.progress, incoming);
       saveProgress();
       renderHome();
       const n = Object.keys(incoming).length;
-      toast(`Progreso importado: ${n} ${n === 1 ? 'pregunta fusionada' : 'preguntas fusionadas'} con el actual.`, {
-        type: 'success'
-      });
+      toast(t('progressImport.done', { count: n }), { type: 'success' });
     } catch (err) {
-      const reason = err instanceof SyntaxError ? 'no es un JSON válido.' : err.message;
-      toast('No se pudo leer el archivo de progreso: ' + reason, { type: 'error' });
+      const reason = err instanceof SyntaxError ? t('import.invalidJson') : err.message;
+      toast(t('progressImport.failed', { reason }), { type: 'error' });
     } finally {
       event.target.value = '';
     }

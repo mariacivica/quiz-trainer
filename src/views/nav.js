@@ -1,29 +1,28 @@
-// Tema, navegación entre vistas y utilidades comunes
-// Theme
+// Theme, navigation between views and shared helpers
 import { THEME_KEY } from '../config.js';
+import { t } from '../i18n/index.js';
 import { state } from '../state.js';
 import { writeValue } from '../storage.js';
 import { renderHome } from './home.js';
 import { stopTimer } from './quiz.js';
 
-export function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  document.getElementById('themeBtn').textContent = t === 'dark' ? 'Modo claro' : 'Modo oscuro';
-  writeValue(THEME_KEY, t);
+export function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').textContent = t(theme === 'dark' ? 'theme.light' : 'theme.dark');
+  writeValue(THEME_KEY, theme);
 }
 export function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme');
   applyTheme(cur === 'dark' ? 'light' : 'dark');
 }
 
-// Views
 export function showView(id, { moveFocus = true } = {}) {
-  if (id !== 'view-quiz') document.title = 'Repasa · Simulador de tests';
+  if (id !== 'view-quiz') document.title = t('app.title');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById('btnHomeNav').hidden = id === 'view-home';
   window.scrollTo({ top: 0 });
-  // Lleva el foco a la vista nueva para que el teclado y los lectores de pantalla no se queden atrás
+  // Move focus to the new view so keyboard and screen reader users are not left behind
   if (moveFocus) document.getElementById(id).focus({ preventScroll: true });
 }
 

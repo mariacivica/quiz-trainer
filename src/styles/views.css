@@ -1,4 +1,4 @@
-/* Estilos propios de cada vista: portada, configuración, test, resultados, banco y estadísticas. */
+/* View-specific styles: home, setup, quiz, results, bank and statistics. */
 
 .hero {
   background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 55%, #06b6d4 100%);

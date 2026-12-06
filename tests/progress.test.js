@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { mergeProgress } from '../src/core/progress.js';
 
 describe('mergeProgress', () => {
-  it('añade preguntas que solo están en el progreso importado', () => {
+  it('adds questions that only exist in the imported progress', () => {
     const merged = mergeProgress({}, { q1: { ok: 1, err: 0, last: 'ok', ts: 10 } });
     expect(merged.q1).toMatchObject({ ok: 1, last: 'ok' });
   });
 
-  it('conserva el máximo de aciertos y fallos de ambos lados', () => {
+  it('keeps the highest correct and wrong counts from both sides', () => {
     const merged = mergeProgress(
       { q1: { ok: 5, err: 1, last: 'ok', ts: 100 } },
       { q1: { ok: 2, err: 3, last: 'err', ts: 50 } }
@@ -15,7 +15,7 @@ describe('mergeProgress', () => {
     expect(merged.q1).toMatchObject({ ok: 5, err: 3 });
   });
 
-  it('el último resultado y la racha vienen del registro más reciente', () => {
+  it('takes the last result and streak from the most recent record', () => {
     const merged = mergeProgress(
       { q1: { ok: 1, err: 0, last: 'ok', streak: 1, ts: 100 } },
       { q1: { ok: 1, err: 1, last: 'err', streak: 0, ts: 200 } }
@@ -23,7 +23,7 @@ describe('mergeProgress', () => {
     expect(merged.q1).toMatchObject({ last: 'err', streak: 0, ts: 200 });
   });
 
-  it('mantiene marcadas y avisos aunque solo estén en un lado', () => {
+  it('keeps flags and reports even if only one side has them', () => {
     const merged = mergeProgress(
       { q1: { ok: 0, err: 0, last: null, flagged: true, ts: 1 } },
       { q1: { ok: 0, err: 0, last: null, flagged: false, reported: 'Errata', ts: 2 } }
@@ -31,7 +31,7 @@ describe('mergeProgress', () => {
     expect(merged.q1).toMatchObject({ flagged: true, reported: 'Errata' });
   });
 
-  it('ignora entradas no válidas y no modifica el progreso actual', () => {
+  it('ignores invalid entries and does not modify the current progress', () => {
     const current = { q1: { ok: 1, err: 0, last: 'ok', ts: 1 } };
     const merged = mergeProgress(current, { q2: null, q3: 'texto' });
     expect(Object.keys(merged)).toEqual(['q1']);

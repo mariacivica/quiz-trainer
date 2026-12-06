@@ -1,9 +1,9 @@
-// Acceso seguro a localStorage: el almacenamiento puede estar lleno (QuotaExceededError)
-// o bloqueado (navegación privada, políticas del navegador). Nunca lanza excepciones.
+// Safe access to localStorage: storage can be full (QuotaExceededError)
+// or blocked (private browsing, browser policies). These functions never throw.
 
 let onWriteError = () => {};
 
-/** Registra qué hacer cuando falla una escritura (la app muestra un aviso). */
+/** Registers what to do when a write fails (the app shows a notification). */
 export function setStorageErrorHandler(handler) {
   onWriteError = handler;
 }
@@ -19,7 +19,7 @@ export function isStorageAvailable() {
   }
 }
 
-/** Lee y parsea JSON. Si no existe, no se puede leer o está corrupto, devuelve el valor por defecto. */
+/** Reads and parses JSON. Returns the fallback if the key is missing, unreadable or corrupt. */
 export function readJSON(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -37,7 +37,7 @@ export function readString(key, fallback = null) {
   }
 }
 
-/** Guarda un valor. Devuelve true si se ha guardado; si no, avisa al manejador registrado. */
+/** Saves a value. Returns true on success; otherwise notifies the registered handler. */
 export function writeValue(key, value) {
   try {
     localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
@@ -58,7 +58,7 @@ export function removeValue(key) {
   }
 }
 
-/** ¿El error es porque el almacenamiento está lleno? */
+/** Is the error caused by full storage? */
 export function isQuotaError(error) {
   return (
     !!error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22)

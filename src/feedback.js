@@ -1,10 +1,11 @@
-// Avisos (toasts) y diálogos propios: sustituyen a alert(), confirm() y prompt(),
-// que bloquean la página, no se pueden personalizar y no encajan con el diseño.
+// Toasts and custom dialogs: they replace alert(), confirm() and prompt(),
+// which block the page, cannot be styled and don't fit the design.
 import { $, h } from './dom.js';
+import { t } from './i18n/index.js';
 
 const TOAST_MS = { info: 4000, success: 4000, error: 8000 };
 
-// <dialog> nativo con alternativa para entornos que no lo implementan (p. ej. jsdom en los tests)
+// Native <dialog> with a fallback for environments that don't implement it (e.g. jsdom in tests)
 const isOpen = dialog => dialog.hasAttribute('open');
 function showModal(dialog) {
   if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -19,13 +20,13 @@ function hideModal(dialog) {
 }
 
 /**
- * Muestra un aviso no bloqueante. Los de tipo "error" se anuncian de inmediato (role="alert").
+ * Shows a non-blocking notification. "error" toasts are announced immediately (role="alert").
  * @param {string} message
  * @param {{ type?: 'info'|'success'|'error', duration?: number }} [options]
  */
 export function toast(message, { type = 'info', duration = TOAST_MS[type] } = {}) {
   const container = $('toasts');
-  const close = h('button', { type: 'button', class: 'toast-close', 'aria-label': 'Cerrar aviso' }, '×');
+  const close = h('button', { type: 'button', class: 'toast-close', 'aria-label': t('toast.close') }, '×');
   const el = h(
     'div',
     { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' },
@@ -40,15 +41,15 @@ export function toast(message, { type = 'info', duration = TOAST_MS[type] } = {}
 }
 
 /**
- * Abre el diálogo de la app y resuelve con el botón pulsado (true = aceptar) y el valor del campo, si lo hay.
- * Usa <dialog> nativo: atrapa el foco, se cierra con Esc y devuelve el foco al elemento anterior.
+ * Opens the app dialog and resolves with the button pressed (true = accept).
+ * Uses the native <dialog>: traps focus, closes with Esc and returns focus to the previous element.
  */
 function openDialog({
   title,
   message = '',
   body = null,
-  okText = 'Aceptar',
-  cancelText = 'Cancelar',
+  okText = t('dialog.ok'),
+  cancelText = t('dialog.cancel'),
   danger = false,
   focus = 'ok'
 }) {
@@ -87,7 +88,7 @@ function openDialog({
       event.preventDefault();
       finish(false);
     };
-    // Si se cierra desde fuera (p. ej. se acaba el tiempo del examen), cuenta como cancelar
+    // Closing it from outside (e.g. the exam time runs out) counts as cancelling
     const onClose = () => finish(false);
     form.addEventListener('submit', onSubmit);
     dialog.addEventListener('cancel', onCancel);
@@ -100,13 +101,26 @@ function openDialog({
   });
 }
 
-/** Pide confirmación. Con danger:true el botón principal es rojo y el foco empieza en "Cancelar". */
-export function confirmDialog({ title, message, okText = 'Aceptar', cancelText = 'Cancelar', danger = false }) {
+/** Asks for confirmation. With danger:true the main button is red and focus starts on "Cancel". */
+export function confirmDialog({
+  title,
+  message,
+  okText = t('dialog.ok'),
+  cancelText = t('dialog.cancel'),
+  danger = false
+}) {
   return openDialog({ title, message, okText, cancelText, danger, focus: danger ? 'cancel' : 'ok' });
 }
 
-/** Pide un texto. Resuelve con el texto (puede ser "") o null si se cancela. */
-export async function promptDialog({ title, message, label, placeholder = '', initial = '', okText = 'Guardar' }) {
+/** Asks for some text. Resolves with the text (may be "") or null if cancelled. */
+export async function promptDialog({
+  title,
+  message,
+  label,
+  placeholder = '',
+  initial = '',
+  okText = t('dialog.save')
+}) {
   const field = h('textarea', { id: 'appDialogField', class: 'search-input dialog-field', rows: 3, placeholder });
   field.value = initial;
   const body = h('div', {}, h('label', { class: 'form-label', for: 'appDialogField' }, label), field);
@@ -114,7 +128,7 @@ export async function promptDialog({ title, message, label, placeholder = '', in
   return accepted ? field.value : null;
 }
 
-/** Muestra un texto seleccionado para copiarlo a mano (cuando el portapapeles no está disponible). */
+/** Shows selected text to copy by hand (when the clipboard is not available). */
 export function showTextDialog({ title, message, text }) {
   const field = h('textarea', {
     id: 'appDialogField',
@@ -124,10 +138,10 @@ export function showTextDialog({ title, message, text }) {
     'aria-label': title
   });
   field.value = text;
-  return openDialog({ title, message, body: field, okText: 'Cerrar', cancelText: null });
+  return openDialog({ title, message, body: field, okText: t('dialog.close'), cancelText: null });
 }
 
-/** Cierra el diálogo abierto, si lo hay, como si se cancelara. */
+/** Closes the open dialog, if any, as if it were cancelled. */
 export function closeDialog() {
   const dialog = $('appDialog');
   if (isOpen(dialog)) hideModal(dialog);

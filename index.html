@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -6,6 +7,7 @@
     <meta
       name="description"
       content="Simulador de tests de estudio con repaso espaciado, simulacros cronometrados y bancos de preguntas importables."
+      data-i18n-attr="content:app.description"
     />
     <title>Repasa · Simulador de tests</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,22 +15,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
-
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
     <header class="topbar">
-      <a class="brand" href="#main" data-action="go-home" aria-label="Repasa: ir al inicio">
+      <a
+        class="brand"
+        href="#main"
+        data-action="go-home"
+        aria-label="Repasa: ir al inicio"
+        data-i18n-attr="aria-label:nav.homeLink"
+      >
         <div class="brand-logo" aria-hidden="true">R</div>
         <div>
           <h1>Repasa</h1>
           <span id="bankLabel">Simulador de tests con repaso espaciado</span>
         </div>
       </a>
-      <nav class="topbar-actions" aria-label="Acciones">
-        <button class="btn btn-secondary btn-sm" id="btnHomeNav" data-action="go-home" hidden>Inicio</button>
+      <nav class="topbar-actions" aria-label="Acciones" data-i18n-attr="aria-label:nav.actions">
+        <button class="btn btn-secondary btn-sm" id="btnHomeNav" data-action="go-home" hidden data-i18n="nav.home">
+          Inicio
+        </button>
         <button
           class="btn btn-secondary btn-sm"
           data-action="export-progress"
           title="Guardar tu progreso en un archivo JSON"
+          data-i18n-attr="title:nav.saveProgressHint"
+          data-i18n="nav.saveProgress"
         >
           Guardar progreso
         </button>
@@ -36,6 +47,8 @@
           class="btn btn-secondary btn-sm"
           data-action="pick-progress-file"
           title="Restaurar progreso desde un archivo JSON"
+          data-i18n-attr="title:nav.loadProgressHint"
+          data-i18n="nav.loadProgress"
         >
           Cargar progreso
         </button>
@@ -44,31 +57,70 @@
           class="btn btn-secondary btn-sm"
           data-action="pick-bank-file"
           title="Cargar tu propio banco de preguntas (.json)"
+          data-i18n-attr="title:nav.importBankHint"
+          data-i18n="nav.importBank"
         >
           Importar banco
         </button>
         <input type="file" id="importBankFile" accept=".json,application/json" hidden />
-        <button class="btn btn-secondary btn-sm" id="btnDemoBank" data-action="reset-demo-bank" hidden>
+        <button
+          class="btn btn-secondary btn-sm"
+          id="btnDemoBank"
+          data-action="reset-demo-bank"
+          hidden
+          data-i18n="nav.demoBank"
+        >
           Banco de ejemplo
         </button>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+          <button
+            type="button"
+            class="lang-option"
+            data-action="set-language"
+            data-val="es"
+            lang="es"
+            aria-label="Español"
+            aria-pressed="true"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            class="lang-option"
+            data-action="set-language"
+            data-val="en"
+            lang="en"
+            aria-label="English"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
         <button class="btn btn-secondary btn-sm" data-action="toggle-theme" id="themeBtn">Modo oscuro</button>
         <button
           class="btn btn-danger-ghost btn-sm"
           data-action="reset-progress"
           title="Reiniciar todo el progreso guardado"
+          data-i18n-attr="title:nav.resetHint"
+          data-i18n="nav.reset"
         >
           Reiniciar progreso
         </button>
       </nav>
     </header>
-
     <main class="container" id="main" tabindex="-1">
       <!-- VIEW 1: DASHBOARD -->
-      <section id="view-home" class="view active" tabindex="-1" aria-label="Inicio">
+      <section
+        id="view-home"
+        class="view active"
+        tabindex="-1"
+        aria-label="Inicio"
+        data-i18n-attr="aria-label:nav.home"
+      >
         <div class="hero">
           <div>
-            <h2>Entrena por asignatura</h2>
-            <p>
+            <h2 data-i18n="home.title">Entrena por asignatura</h2>
+            <p data-i18n="home.intro">
               Practica con tests por unidades, haz simulacros cronometrados y deja que el repaso espaciado te traiga de
               vuelta lo que más fallas. Importa tu propio banco de preguntas en JSON: se queda en tu navegador.
             </p>
@@ -77,56 +129,101 @@
         </div>
         <div class="grid-2" id="subjectsGrid"></div>
       </section>
-
       <!-- VIEW 2: CONFIGURATOR -->
-      <section id="view-config" class="view" tabindex="-1" aria-label="Configurar test">
+      <section
+        id="view-config"
+        class="view"
+        tabindex="-1"
+        aria-label="Configurar test"
+        data-i18n-attr="aria-label:view.config"
+      >
         <div class="breadcrumb">
-          <button class="btn btn-secondary btn-sm" data-action="go-home">← Volver a asignaturas</button>
+          <button class="btn btn-secondary btn-sm" data-action="go-home" data-i18n="config.back">
+            ← Volver a asignaturas
+          </button>
           <h2 class="view-title" id="configSubjTitle"></h2>
         </div>
-
         <div class="config-grid">
           <div class="card">
             <div class="form-group">
-              <span class="form-label" id="lblUnits">1. Unidades a incluir</span>
+              <span class="form-label" id="lblUnits" data-i18n="config.units">1. Unidades a incluir</span>
               <div class="chip-group" id="cfgUnits" role="group" aria-labelledby="lblUnits"></div>
             </div>
-
             <div class="form-group" id="cfgCatGroup">
-              <span class="form-label" id="lblCats">2. Tipo de preguntas</span>
+              <span class="form-label" id="lblCats" data-i18n="config.categories">2. Tipo de preguntas</span>
               <div class="chip-group" id="cfgCategories" role="group" aria-labelledby="lblCats"></div>
             </div>
-
             <div class="form-group">
-              <span class="form-label" id="lblFilter">3. Selección del banco</span>
+              <span class="form-label" id="lblFilter" data-i18n="config.selection">3. Selección del banco</span>
               <div class="chip-group" id="cfgFilter" role="group" aria-labelledby="lblFilter">
-                <button type="button" class="chip selected" data-val="all" data-action="set-filter" aria-pressed="true">
+                <button
+                  type="button"
+                  class="chip selected"
+                  data-val="all"
+                  data-action="set-filter"
+                  aria-pressed="true"
+                  data-i18n="filter.all"
+                >
                   Todas las preguntas
                 </button>
-                <button type="button" class="chip" data-val="smart" data-action="set-filter" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="smart"
+                  data-action="set-filter"
+                  aria-pressed="false"
+                  data-i18n="filter.smart"
+                >
                   Repaso inteligente
                 </button>
-                <button type="button" class="chip" data-val="unseen" data-action="set-filter" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="unseen"
+                  data-action="set-filter"
+                  aria-pressed="false"
+                  data-i18n="filter.unseen"
+                >
                   Solo nuevas / Sin ver
                 </button>
-                <button type="button" class="chip" data-val="unmastered" data-action="set-filter" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="unmastered"
+                  data-action="set-filter"
+                  aria-pressed="false"
+                  data-i18n="filter.unmastered"
+                >
                   Pendientes / No dominadas
                 </button>
-                <button type="button" class="chip" data-val="failed" data-action="set-filter" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="failed"
+                  data-action="set-filter"
+                  aria-pressed="false"
+                  data-i18n="filter.failed"
+                >
                   Solo falladas
                 </button>
-                <button type="button" class="chip" data-val="flagged" data-action="set-filter" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="flagged"
+                  data-action="set-filter"
+                  aria-pressed="false"
+                  data-i18n="filter.flagged"
+                >
                   Marcadas ★
                 </button>
               </div>
-              <div class="hint-box" id="smartHint">
+              <div class="hint-box" id="smartHint" data-i18n="config.smartHint">
                 Ordena las preguntas por prioridad: primero las que fallaste, después las que toca repasar según el
                 tiempo que hace que las viste (1, 3, 7 y 14 días tras acertarlas seguidas) y por último las nuevas.
               </div>
             </div>
-
             <div class="form-group">
-              <span class="form-label" id="lblMode">4. Modo de práctica</span>
+              <span class="form-label" id="lblMode" data-i18n="config.mode">4. Modo de práctica</span>
               <div class="mode-cards three" role="group" aria-labelledby="lblMode">
                 <button
                   type="button"
@@ -136,8 +233,10 @@
                   data-val="study"
                   aria-pressed="true"
                 >
-                  <span class="mode-title">Estudio</span>
-                  <span class="mode-desc">Corrección al momento tras cada respuesta, con la explicación.</span>
+                  <span class="mode-title" data-i18n="mode.study">Estudio</span>
+                  <span class="mode-desc" data-i18n="mode.studyDesc"
+                    >Corrección al momento tras cada respuesta, con la explicación.</span
+                  >
                 </button>
                 <button
                   type="button"
@@ -147,8 +246,8 @@
                   data-val="exam"
                   aria-pressed="false"
                 >
-                  <span class="mode-title">Examen</span>
-                  <span class="mode-desc"
+                  <span class="mode-title" data-i18n="mode.exam">Examen</span>
+                  <span class="mode-desc" data-i18n="mode.examDesc"
                     >Sin pistas hasta entregar. Saltar entre preguntas, marcar dudas y nota sobre 10.</span
                   >
                 </button>
@@ -160,41 +259,74 @@
                   data-val="sim"
                   aria-pressed="false"
                 >
-                  <span class="mode-title">Simulacro oficial</span>
-                  <span class="mode-desc"
+                  <span class="mode-title" data-i18n="mode.sim">Simulacro oficial</span>
+                  <span class="mode-desc" data-i18n="mode.simDesc"
                     >40 preguntas de las unidades elegidas, mezcladas, con 90 minutos y sin penalización.</span
                   >
-                  <span class="mode-tag">Si se acaba el tiempo, se entrega solo</span>
+                  <span class="mode-tag" data-i18n="mode.simTag">Si se acaba el tiempo, se entrega solo</span>
                 </button>
               </div>
             </div>
-
             <div class="form-group" id="examOptionsBox" hidden>
-              <span class="form-label" id="lblPenalty">Penalización por fallo</span>
+              <span class="form-label" id="lblPenalty" data-i18n="config.penalty">Penalización por fallo</span>
               <div class="chip-group" id="cfgPenalty" role="group" aria-labelledby="lblPenalty">
-                <button type="button" class="chip selected" data-val="0" data-action="set-penalty" aria-pressed="true">
+                <button
+                  type="button"
+                  class="chip selected"
+                  data-val="0"
+                  data-action="set-penalty"
+                  aria-pressed="true"
+                  data-i18n="penalty.none"
+                >
                   Sin penalización (como el examen real)
                 </button>
-                <button type="button" class="chip" data-val="0.25" data-action="set-penalty" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="0.25"
+                  data-action="set-penalty"
+                  aria-pressed="false"
+                  data-i18n="penalty.quarter"
+                >
                   Resta -0,25
                 </button>
-                <button type="button" class="chip" data-val="0.3333" data-action="set-penalty" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="0.3333"
+                  data-action="set-penalty"
+                  aria-pressed="false"
+                  data-i18n="penalty.third"
+                >
                   Resta -0,33
                 </button>
               </div>
-              <span class="form-label mt-16" id="lblTime">Tiempo límite</span>
+              <span class="form-label mt-16" id="lblTime" data-i18n="config.time">Tiempo límite</span>
               <div class="chip-group" id="cfgTime" role="group" aria-labelledby="lblTime">
-                <button type="button" class="chip selected" data-val="0" data-action="set-time" aria-pressed="true">
+                <button
+                  type="button"
+                  class="chip selected"
+                  data-val="0"
+                  data-action="set-time"
+                  aria-pressed="true"
+                  data-i18n="time.none"
+                >
                   Sin límite
                 </button>
-                <button type="button" class="chip" data-val="real" data-action="set-time" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="real"
+                  data-action="set-time"
+                  aria-pressed="false"
+                  data-i18n="time.real"
+                >
                   Ritmo real (2 min 15 s por pregunta)
                 </button>
               </div>
             </div>
-
             <div class="form-group" id="cfgCountGroup">
-              <span class="form-label" id="lblCount">5. Número de preguntas</span>
+              <span class="form-label" id="lblCount" data-i18n="config.count">5. Número de preguntas</span>
               <div class="chip-group" id="cfgCount" role="group" aria-labelledby="lblCount">
                 <button type="button" class="chip" data-val="10" data-action="set-count" aria-pressed="false">
                   10
@@ -211,55 +343,74 @@
                 <button type="button" class="chip" data-val="50" data-action="set-count" aria-pressed="false">
                   50
                 </button>
-                <button type="button" class="chip" data-val="9999" data-action="set-count" aria-pressed="false">
+                <button
+                  type="button"
+                  class="chip"
+                  data-val="9999"
+                  data-action="set-count"
+                  aria-pressed="false"
+                  data-i18n="common.all"
+                >
                   Todas
                 </button>
               </div>
             </div>
-
             <div class="form-group">
-              <span class="form-label">6. Opciones adicionales</span>
+              <span class="form-label" data-i18n="config.extra">6. Opciones adicionales</span>
               <label class="toggle-row">
-                <span>Barajar orden de las preguntas</span>
+                <span data-i18n="config.shuffleQuestions">Barajar orden de las preguntas</span>
                 <input type="checkbox" id="chkShuffleQ" checked />
               </label>
               <label class="toggle-row">
-                <span>Barajar orden de las opciones (A–E)</span>
+                <span data-i18n="config.shuffleOptions">Barajar orden de las opciones (A–E)</span>
                 <input type="checkbox" id="chkShuffleOpts" checked />
               </label>
             </div>
           </div>
-
           <div class="summary-box">
-            <div class="summary-kicker">Preguntas seleccionadas</div>
+            <div class="summary-kicker" data-i18n="config.selected">Preguntas seleccionadas</div>
             <div class="summary-big" id="cfgAvailCount">0</div>
             <div class="summary-sub" id="cfgAvailSub">de 0 disponibles con estos filtros</div>
-
             <ul class="summary-list" id="cfgSummaryList"></ul>
-
-            <button class="btn btn-primary btn-block btn-lg" id="btnStartQuiz" data-action="start-quiz">
+            <button
+              class="btn btn-primary btn-block btn-lg"
+              id="btnStartQuiz"
+              data-action="start-quiz"
+              data-i18n="config.start"
+            >
               Comenzar Test
             </button>
-            <button class="btn btn-secondary btn-block mt-10" data-action="open-bank">
+            <button class="btn btn-secondary btn-block mt-10" data-action="open-bank" data-i18n="config.browseBank">
               Consultar Banco de Preguntas
             </button>
           </div>
         </div>
       </section>
-
       <!-- VIEW 3: QUIZ RUNNER -->
-      <section id="view-quiz" class="view" tabindex="-1" aria-label="Test en curso">
+      <section
+        id="view-quiz"
+        class="view"
+        tabindex="-1"
+        aria-label="Test en curso"
+        data-i18n-attr="aria-label:view.quiz"
+      >
         <div class="quiz-header-bar">
           <div class="row">
-            <button class="btn btn-secondary btn-sm" data-action="exit-quiz">Salir</button>
+            <button class="btn btn-secondary btn-sm" data-action="exit-quiz" data-i18n="quiz.exit">Salir</button>
             <strong class="quiz-subject" id="quizSubjLabel"></strong>
           </div>
           <div class="row">
-            <span class="timer-pill" id="quizTimer" role="timer" aria-label="Tiempo">00:00</span>
+            <span
+              class="timer-pill"
+              id="quizTimer"
+              role="timer"
+              aria-label="Tiempo"
+              data-i18n-attr="aria-label:quiz.timer"
+              >00:00</span
+            >
             <span class="badge badge-accent" id="quizProgressLabel">1 / 20</span>
           </div>
         </div>
-
         <div
           class="progress-bar quiz-progress"
           id="quizProgress"
@@ -268,10 +419,10 @@
           aria-valuemin="0"
           aria-valuemax="100"
           aria-valuenow="0"
+          data-i18n-attr="aria-label:quiz.progress"
         >
           <div class="progress-fill" id="quizProgressBar"></div>
         </div>
-
         <div class="quiz-layout">
           <div class="q-card">
             <div class="q-meta-row">
@@ -285,109 +436,163 @@
                   id="btnReportQ"
                   data-action="report-current"
                   title="Avisar de que esta pregunta parece tener un error"
+                  data-i18n-attr="title:quiz.reportHint"
                 >
                   Avisar de error
                 </button>
                 <button class="btn btn-secondary btn-sm" id="btnFlagQ" data-action="toggle-flag">☆ Marcar duda</button>
               </div>
             </div>
-
             <h2 class="q-stem" id="qStem" tabindex="-1"></h2>
             <div class="options-list" id="qOptions" role="group" aria-labelledby="qStem"></div>
-
             <div class="feedback-box" id="qFeedback">
               <div class="feedback-title" id="qFeedbackTitle"></div>
               <div id="qFeedbackBody"></div>
               <div class="feedback-exp" id="qFeedbackExp" hidden></div>
             </div>
-
             <div class="q-footer">
-              <button class="btn btn-secondary" id="btnPrevQ" data-action="prev-question">← Anterior</button>
+              <button class="btn btn-secondary" id="btnPrevQ" data-action="prev-question" data-i18n="quiz.prev">
+                ← Anterior
+              </button>
               <div class="row">
-                <button class="btn btn-primary" id="btnNextQ" data-action="next-question">Siguiente →</button>
-                <button class="btn btn-success" id="btnFinishQuiz" data-action="finish-quiz" hidden>
+                <button class="btn btn-primary" id="btnNextQ" data-action="next-question" data-i18n="quiz.next">
+                  Siguiente →
+                </button>
+                <button
+                  class="btn btn-success"
+                  id="btnFinishQuiz"
+                  data-action="finish-quiz"
+                  hidden
+                  data-i18n="quiz.finish"
+                >
                   ✓ Finalizar y corregir
                 </button>
               </div>
             </div>
           </div>
-
           <aside class="q-map-card">
             <div class="row row-between">
-              <h3 class="map-title" id="lblMap">Mapa del test</h3>
+              <h3 class="map-title" id="lblMap" data-i18n="quiz.map">Mapa del test</h3>
               <span class="map-count" id="mapAnsweredInfo">0/0</span>
             </div>
             <div class="q-map-grid" id="qMapGrid" role="group" aria-labelledby="lblMap"></div>
-            <button class="btn btn-success btn-sm btn-block" data-action="finish-quiz">Entregar test</button>
+            <button class="btn btn-success btn-sm btn-block" data-action="finish-quiz" data-i18n="quiz.submit">
+              Entregar test
+            </button>
             <div class="kbd-hint">
-              <strong>Atajos:</strong> <kbd>1</kbd>–<kbd>5</kbd> o <kbd>A</kbd>–<kbd>E</kbd> responder ·
-              <kbd>Enter</kbd> / <kbd>→</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>F</kbd> marcar.
+              <strong data-i18n="quiz.shortcuts">Atajos:</strong> <kbd>1</kbd>–<kbd>5</kbd>
+              <span data-i18n="quiz.keysOr">o</span> <kbd>A</kbd>–<kbd>E</kbd>
+              <span data-i18n="quiz.keyAnswer">responder</span> · <kbd>Enter</kbd> / <kbd>→</kbd>
+              <span data-i18n="quiz.keyNext">siguiente</span> · <kbd>←</kbd>
+              <span data-i18n="quiz.keyPrev">anterior</span> · <kbd>F</kbd>
+              <span data-i18n="quiz.keyFlag">marcar</span>.
             </div>
           </aside>
         </div>
       </section>
-
       <!-- VIEW 4: RESULTS -->
-      <section id="view-results" class="view" tabindex="-1" aria-label="Resultados">
+      <section
+        id="view-results"
+        class="view"
+        tabindex="-1"
+        aria-label="Resultados"
+        data-i18n-attr="aria-label:view.results"
+      >
         <div class="results-hero">
           <div class="score-ring" id="resRing">
             <div class="score-num" id="resGrade">0.00</div>
-            <div class="score-sub">sobre 10</div>
+            <div class="score-sub" data-i18n="results.outOf10">sobre 10</div>
           </div>
           <div>
             <div class="pill-row mb-8">
               <span class="badge" id="resPassBadge"></span>
               <span class="badge badge-accent" id="resTimeBadge"></span>
             </div>
-            <h2 class="results-title" id="resTitle">Resultados del Test</h2>
+            <h2 class="results-title" id="resTitle" data-i18n="results.title">Resultados del Test</h2>
             <p class="results-subtitle" id="resSubj"></p>
-
             <div class="pill-row mb-14">
               <span class="badge badge-success" id="resOkCount">✓ 0 aciertos</span>
               <span class="badge badge-danger" id="resErrCount">✗ 0 fallos</span>
               <span class="badge badge-warning" id="resSkipCount">0 sin contestar</span>
             </div>
-
             <div class="unit-breakdown" id="resUnitBreakdown"></div>
-
             <div class="row">
-              <button class="btn btn-primary" id="btnRetryWrong" data-action="retry-wrong" hidden>
+              <button
+                class="btn btn-primary"
+                id="btnRetryWrong"
+                data-action="retry-wrong"
+                hidden
+                data-i18n="results.retryWrong"
+              >
                 Repasar solo los fallos
               </button>
-              <button class="btn btn-secondary" data-action="open-config">Nuevo test</button>
-              <button class="btn btn-secondary" data-action="go-home">Inicio</button>
+              <button class="btn btn-secondary" data-action="open-config" data-i18n="results.newTest">
+                Nuevo test
+              </button>
+              <button class="btn btn-secondary" data-action="go-home" data-i18n="nav.home">Inicio</button>
             </div>
           </div>
         </div>
-
         <div class="row row-between mb-16">
-          <h3 class="section-title">Revisión detallada</h3>
-          <div class="chip-group" id="revFilterChips" role="group" aria-label="Filtrar revisión">
-            <button type="button" class="chip selected" data-val="all" data-action="review-filter" aria-pressed="true">
+          <h3 class="section-title" data-i18n="results.review">Revisión detallada</h3>
+          <div
+            class="chip-group"
+            id="revFilterChips"
+            role="group"
+            aria-label="Filtrar revisión"
+            data-i18n-attr="aria-label:results.filterLabel"
+          >
+            <button
+              type="button"
+              class="chip selected"
+              data-val="all"
+              data-action="review-filter"
+              aria-pressed="true"
+              data-i18n="common.all"
+            >
               Todas
             </button>
-            <button type="button" class="chip" data-val="wrong" data-action="review-filter" aria-pressed="false">
+            <button
+              type="button"
+              class="chip"
+              data-val="wrong"
+              data-action="review-filter"
+              aria-pressed="false"
+              data-i18n="review.wrong"
+            >
               Solo fallos y sin contestar
             </button>
-            <button type="button" class="chip" data-val="correct" data-action="review-filter" aria-pressed="false">
+            <button
+              type="button"
+              class="chip"
+              data-val="correct"
+              data-action="review-filter"
+              aria-pressed="false"
+              data-i18n="review.correct"
+            >
               Solo aciertos
             </button>
           </div>
         </div>
-
         <div id="reviewContainer"></div>
       </section>
-
       <!-- VIEW 5: QUESTION BANK BROWSER -->
-      <section id="view-bank" class="view" tabindex="-1" aria-label="Banco de preguntas">
+      <section
+        id="view-bank"
+        class="view"
+        tabindex="-1"
+        aria-label="Banco de preguntas"
+        data-i18n-attr="aria-label:view.bank"
+      >
         <div class="breadcrumb row-between">
           <div class="row">
-            <button class="btn btn-secondary btn-sm" data-action="go-home">← Inicio</button>
-            <button class="btn btn-primary btn-sm" data-action="open-config">Hacer test de esta asignatura</button>
+            <button class="btn btn-secondary btn-sm" data-action="go-home" data-i18n="nav.backHome">← Inicio</button>
+            <button class="btn btn-primary btn-sm" data-action="open-config" data-i18n="bank.takeTest">
+              Hacer test de esta asignatura
+            </button>
           </div>
           <h2 class="view-title" id="bankSubjTitle"></h2>
         </div>
-
         <div class="search-bar">
           <input
             type="search"
@@ -395,56 +600,77 @@
             class="search-input"
             aria-label="Buscar en el banco"
             placeholder="Buscar por palabra clave en enunciados, opciones o justificaciones..."
+            data-i18n-attr="aria-label:bank.searchLabel;placeholder:bank.searchPlaceholder"
           />
-          <select id="bankUnitSel" class="select-input" aria-label="Filtrar por unidad">
+          <select
+            id="bankUnitSel"
+            class="select-input"
+            aria-label="Filtrar por unidad"
+            data-i18n-attr="aria-label:bank.unitFilter"
+          >
             <option value="all">Todas las unidades</option>
           </select>
-          <select id="bankCatSel" class="select-input" aria-label="Filtrar por tipo">
+          <select
+            id="bankCatSel"
+            class="select-input"
+            aria-label="Filtrar por tipo"
+            data-i18n-attr="aria-label:bank.typeFilter"
+          >
             <option value="all">Todos los tipos</option>
           </select>
-          <select id="bankStatusSel" class="select-input" aria-label="Filtrar por estado">
-            <option value="all">Cualquier estado</option>
-            <option value="failed">Falladas</option>
-            <option value="mastered">Acertadas (dominadas)</option>
-            <option value="unseen">Sin ver</option>
-            <option value="flagged">Marcadas ★</option>
-            <option value="reported">Con aviso de error</option>
+          <select
+            id="bankStatusSel"
+            class="select-input"
+            aria-label="Filtrar por estado"
+            data-i18n-attr="aria-label:bank.statusFilter"
+          >
+            <option value="all" data-i18n="status.any">Cualquier estado</option>
+            <option value="failed" data-i18n="status.failed">Falladas</option>
+            <option value="mastered" data-i18n="status.mastered">Acertadas (dominadas)</option>
+            <option value="unseen" data-i18n="status.unseen">Sin ver</option>
+            <option value="flagged" data-i18n="filter.flagged">Marcadas ★</option>
+            <option value="reported" data-i18n="status.reported">Con aviso de error</option>
           </select>
           <button class="btn btn-secondary btn-sm" id="btnToggleBankAns" data-action="toggle-bank-answers">
             Ocultar respuestas
           </button>
         </div>
-
         <div class="count-label" id="bankCountLabel" aria-live="polite"></div>
         <div id="bankList"></div>
       </section>
-
       <!-- VIEW 6: STATS -->
-      <section id="view-stats" class="view" tabindex="-1" aria-label="Estadísticas">
+      <section
+        id="view-stats"
+        class="view"
+        tabindex="-1"
+        aria-label="Estadísticas"
+        data-i18n-attr="aria-label:view.stats"
+      >
         <div class="breadcrumb row-between">
           <div class="row">
-            <button class="btn btn-secondary btn-sm" data-action="go-home">← Inicio</button>
-            <button class="btn btn-primary btn-sm" data-action="smart-review">Repasar lo más flojo</button>
+            <button class="btn btn-secondary btn-sm" data-action="go-home" data-i18n="nav.backHome">← Inicio</button>
+            <button class="btn btn-primary btn-sm" data-action="smart-review" data-i18n="stats.smart">
+              Repasar lo más flojo
+            </button>
           </div>
           <h2 class="view-title" id="statsSubjTitle"></h2>
         </div>
         <div class="stats-grid">
           <div class="card">
-            <h3>Por unidad</h3>
+            <h3 data-i18n="stats.byUnit">Por unidad</h3>
             <div id="statsUnits"></div>
           </div>
           <div class="card">
-            <h3>Por tipo de pregunta</h3>
+            <h3 data-i18n="stats.byType">Por tipo de pregunta</h3>
             <div id="statsCats"></div>
           </div>
         </div>
         <div class="card">
-          <h3>Preguntas que más fallas</h3>
+          <h3 data-i18n="stats.weak">Preguntas que más fallas</h3>
           <div id="statsWeak"></div>
         </div>
       </section>
     </main>
-
     <!-- Diálogo de la app (sustituye a confirm/prompt) -->
     <dialog id="appDialog" class="app-dialog" aria-labelledby="appDialogTitle">
       <form method="dialog" class="dialog-form">
@@ -458,13 +684,10 @@
         </div>
       </form>
     </dialog>
-
     <!-- Avisos (toasts) -->
     <div id="toasts" class="toasts"></div>
-
     <!-- Anuncios para lectores de pantalla -->
     <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

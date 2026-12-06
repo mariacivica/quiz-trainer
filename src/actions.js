@@ -1,6 +1,7 @@
-// Eventos de la interfaz: un único listener por tipo de evento (delegación).
-// Los elementos declaran qué hacen con data-action="..." y, si hace falta, data-val / data-index / data-subject.
+// UI events: a single listener per event type (event delegation).
+// Elements declare what they do with data-action="..." and, when needed, data-val / data-index / data-subject.
 import { $ } from './dom.js';
+import { setLanguage } from './i18n/index.js';
 import { state } from './state.js';
 import { confirmResetAll, exportProgressBackup, importBankFile, importProgressBackup, resetToDemoBank } from './io.js';
 import { goHome, toggleTheme } from './views/nav.js';
@@ -24,22 +25,23 @@ import { openStats, startSmartFromStats } from './views/stats.js';
 const subjectOf = el => el.dataset.subject || state.currentSubjectId;
 
 const clickActions = {
-  // Cabecera y navegación
+  // Header and navigation
   'go-home': () => goHome(),
   'toggle-theme': () => toggleTheme(),
+  'set-language': el => setLanguage(el.dataset.val),
   'export-progress': () => exportProgressBackup(),
   'pick-progress-file': () => $('importProgressFile').click(),
   'pick-bank-file': () => $('importBankFile').click(),
   'reset-demo-bank': () => resetToDemoBank(),
   'reset-progress': () => confirmResetAll(),
 
-  // Asignaturas
+  // Subjects
   'open-config': el => openConfig(subjectOf(el)),
   'open-bank': el => openBank(subjectOf(el)),
   'open-stats': el => openStats(subjectOf(el)),
   'smart-review': () => startSmartFromStats(),
 
-  // Configuración del test
+  // Test setup
   'set-filter': el => setCfgFilter(el.dataset.val),
   'set-mode': el => setCfgMode(el.dataset.val),
   'set-penalty': el => setCfgPenalty(Number(el.dataset.val)),
@@ -47,7 +49,7 @@ const clickActions = {
   'set-count': el => setCfgCount(Number(el.dataset.val)),
   'start-quiz': () => startQuiz(),
 
-  // Test en curso
+  // Test in progress
   'select-option': el => selectOption(Number(el.dataset.index)),
   'go-to-question': el => goToQuestion(Number(el.dataset.index)),
   'prev-question': () => prevQuestion(),
@@ -57,11 +59,11 @@ const clickActions = {
   'finish-quiz': () => finishQuiz(),
   'exit-quiz': () => confirmExitQuiz(),
 
-  // Resultados
+  // Results
   'review-filter': el => renderReview(el.dataset.val),
   'retry-wrong': () => retryWrongQuestions(),
 
-  // Banco de preguntas
+  // Question bank
   'toggle-bank-answers': () => toggleBankAnswers(),
   'toggle-card-answers': el => el.closest('.bank-card').classList.toggle('hide-answers'),
   'report-question': async el => {
@@ -76,7 +78,7 @@ export function bindEvents() {
     if (!el || el.disabled) return;
     const action = clickActions[el.dataset.action];
     if (action) action(el, event);
-    else console.warn('Acción desconocida:', el.dataset.action);
+    else console.warn('Unknown action:', el.dataset.action);
   });
 
   $('importProgressFile').addEventListener('change', importProgressBackup);

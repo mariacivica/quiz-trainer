@@ -1,13 +1,12 @@
-// ==========================================
-// VIEW 6: STATS
-// ==========================================
+// Statistics view: accuracy by unit and type, plus the questions you miss most
 import { h, render } from '../dom.js';
+import { t } from '../i18n/index.js';
 import { getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
 import { openConfig, setCfgFilter, setCfgMode } from './setup.js';
 
-/** Nivel de acierto para colorear la fila: good (≥70 %), mid (≥50 %), low o none (sin datos). */
+/** Accuracy level used to colour a row: good (≥70%), mid (≥50%), low, or none (no data). */
 export function statLevel(p) {
   if (p === null) return 'none';
   return p >= 70 ? 'good' : p >= 50 ? 'mid' : 'low';
@@ -23,11 +22,19 @@ export function statBlock(groups) {
         'div',
         {},
         h('div', { class: 's-name' }, name),
-        h('div', { class: 's-sub' }, `${g.seen}/${g.total} vistas · ${g.mastered} dominadas · ${g.failed} falladas`)
+        h(
+          'div',
+          { class: 's-sub' },
+          t('stats.rowSummary', { seen: g.seen, total: g.total, mastered: g.mastered, failed: g.failed })
+        )
       ),
       h(
         'div',
-        { class: 'mini-bar', role: 'img', 'aria-label': acc === null ? 'Sin datos' : `${acc}% de acierto` },
+        {
+          class: 'mini-bar',
+          role: 'img',
+          'aria-label': acc === null ? t('stats.noData') : t('stats.accuracy', { pct: acc })
+        },
         h('div', { class: 'mini-bar-fill', style: `width:${acc ?? 0}%` })
       ),
       h('div', { class: 's-pct' }, acc === null ? '—' : acc + '%')
@@ -36,7 +43,13 @@ export function statBlock(groups) {
 }
 export function openStats(subjId) {
   state.currentSubjectId = subjId;
-  const subj = getSubject(subjId);
+  renderStats();
+  showView('view-stats');
+}
+
+/** Renders the statistics of the current subject (also used when the language changes). */
+export function renderStats() {
+  const subj = getSubject(state.currentSubjectId);
   document.getElementById('statsSubjTitle').textContent = subj.name;
   const byUnit = {},
     byCat = {};
@@ -57,7 +70,7 @@ export function openStats(subjId) {
   });
   const sortedUnits = {};
   Object.keys(byUnit)
-    .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .forEach(k => (sortedUnits[k] = byUnit[k]));
   render('statsUnits', statBlock(sortedUnits));
   render('statsCats', statBlock(byCat));
@@ -86,13 +99,8 @@ export function openStats(subjId) {
             h('div', { class: 'correct-answer' }, `✓ ${q.options[q.correct]}`)
           )
         )
-      : h(
-          'div',
-          { class: 'empty-note' },
-          'Todavía no has fallado ninguna pregunta de esta asignatura. ¡Haz algún test para ver aquí tus puntos débiles!'
-        )
+      : h('div', { class: 'empty-note' }, t('stats.noMistakes'))
   );
-  showView('view-stats');
 }
 export function startSmartFromStats() {
   openConfig(state.currentSubjectId);

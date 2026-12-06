@@ -1,8 +1,8 @@
-// Utilidades para crear DOM de forma segura: el texto siempre entra como nodo de texto, nunca como HTML.
+// Helpers to build the DOM safely: text is always inserted as a text node, never as HTML.
 
 /**
- * Crea un elemento. Los hijos de tipo string se insertan como texto (a prueba de XSS).
- * attrs: class, dataset, style, aria-*, cualquier atributo; los valores null/false se omiten.
+ * Creates an element. String children are inserted as text (XSS-safe).
+ * attrs: class, dataset, style, aria-* or any attribute; null/false values are skipped.
  *
  *   h('button', { class: 'btn', dataset: { action: 'go-home' } }, 'Inicio')
  */
@@ -24,14 +24,14 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
-/** Sustituye el contenido de un elemento por los nodos indicados. */
+/** Replaces the content of an element with the given nodes. */
 export function render(target, ...children) {
   const el = typeof target === 'string' ? document.getElementById(target) : target;
   el.replaceChildren(...children.flat().filter(c => c !== null && c !== undefined && c !== false));
   return el;
 }
 
-/** Crea un <svg> a partir de marcado de confianza definido en el propio código (iconos). */
+/** Creates an <svg> from trusted markup defined in the code itself (icons). */
 export function trustedSvg(markup) {
   const tpl = document.createElement('template');
   tpl.innerHTML = markup.trim();
@@ -40,18 +40,18 @@ export function trustedSvg(markup) {
 
 export const $ = id => document.getElementById(id);
 
-/** Marca un botón de selección (chip, tarjeta de modo) como activo o no, también para lectores de pantalla. */
+/** Marks a toggle button (chip, mode card) as selected or not, also for screen readers. */
 export function setPressed(el, pressed) {
   el.classList.toggle('selected', pressed);
   el.setAttribute('aria-pressed', String(pressed));
 }
 
-/** Anuncia un mensaje a los lectores de pantalla (región aria-live). */
+/** Announces a message to screen readers (aria-live region). */
 export function announce(message) {
   const live = document.getElementById('srLive');
   if (!live) return;
   live.textContent = '';
-  // Un pequeño retardo garantiza que se anuncie aunque el texto se repita
+  // A short delay makes sure the message is announced even if the text repeats
   setTimeout(() => {
     live.textContent = message;
   }, 50);

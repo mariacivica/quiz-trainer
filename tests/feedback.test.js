@@ -15,7 +15,7 @@ beforeEach(() => {
 const click = id => document.getElementById(id).click();
 
 describe('toast', () => {
-  it('muestra el mensaje como texto; los errores usan role="alert"', () => {
+  it('shows the message as text; errors use role="alert"', () => {
     toast('<b>hola</b>', { type: 'error', duration: 0 });
     const el = document.querySelector('.toast');
     expect(el.getAttribute('role')).toBe('alert');
@@ -23,45 +23,45 @@ describe('toast', () => {
     expect(el.textContent).toContain('<b>hola</b>');
   });
 
-  it('se puede cerrar con su botón', () => {
-    toast('Guardado', { type: 'success', duration: 0 });
+  it('can be closed with its button', () => {
+    toast('Saved', { type: 'success', duration: 0 });
     document.querySelector('.toast-close').click();
     expect(document.querySelector('.toast')).toBeNull();
   });
 });
 
 describe('confirmDialog', () => {
-  it('resuelve true al aceptar y false al cancelar', async () => {
-    const accepted = confirmDialog({ title: '¿Seguro?', message: 'Texto' });
-    expect(document.getElementById('appDialogTitle').textContent).toBe('¿Seguro?');
+  it('resolves true on accept and false on cancel', async () => {
+    const accepted = confirmDialog({ title: 'Are you sure?', message: 'Text' });
+    expect(document.getElementById('appDialogTitle').textContent).toBe('Are you sure?');
     click('appDialogOk');
     await expect(accepted).resolves.toBe(true);
 
-    const cancelled = confirmDialog({ title: '¿Seguro?' });
+    const cancelled = confirmDialog({ title: 'Are you sure?' });
     click('appDialogCancel');
     await expect(cancelled).resolves.toBe(false);
   });
 
-  it('cerrar el diálogo desde fuera cuenta como cancelar', async () => {
-    const pending = confirmDialog({ title: '¿Salir?' });
+  it('closing the dialog from outside counts as cancelling', async () => {
+    const pending = confirmDialog({ title: 'Leave?' });
     closeDialog();
     await expect(pending).resolves.toBe(false);
   });
 
-  it('en acciones peligrosas el foco empieza en "Cancelar"', () => {
-    confirmDialog({ title: '¿Borrar?', danger: true });
+  it('for destructive actions focus starts on "Cancel"', () => {
+    confirmDialog({ title: 'Delete?', danger: true });
     expect(document.activeElement.id).toBe('appDialogCancel');
   });
 });
 
 describe('promptDialog', () => {
-  it('devuelve el texto escrito o null si se cancela', async () => {
-    const answer = promptDialog({ title: 'Aviso', label: '¿Qué pasa?' });
-    document.getElementById('appDialogField').value = 'Errata en la B';
+  it('returns the typed text, or null when cancelled', async () => {
+    const answer = promptDialog({ title: 'Report', label: 'What is wrong?' });
+    document.getElementById('appDialogField').value = 'Typo in option B';
     click('appDialogOk');
-    await expect(answer).resolves.toBe('Errata en la B');
+    await expect(answer).resolves.toBe('Typo in option B');
 
-    const cancelled = promptDialog({ title: 'Aviso', label: '¿Qué pasa?' });
+    const cancelled = promptDialog({ title: 'Report', label: 'What is wrong?' });
     click('appDialogCancel');
     await expect(cancelled).resolves.toBeNull();
   });

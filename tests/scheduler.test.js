@@ -5,17 +5,17 @@ const NOW = Date.UTC(2026, 11, 6, 10, 0, 0);
 const daysAgo = d => NOW - d * DAY_MS;
 
 describe('applyAnswer', () => {
-  it('suma acierto, marca last=ok y sube la racha', () => {
+  it('counts a correct answer, sets last=ok and increases the streak', () => {
     const st = applyAnswer(undefined, true, NOW);
     expect(st).toMatchObject({ ok: 1, err: 0, last: 'ok', streak: 1, ts: NOW });
   });
 
-  it('un fallo reinicia la racha', () => {
+  it('a wrong answer resets the streak', () => {
     const st = applyAnswer({ ok: 3, err: 0, last: 'ok', streak: 3, ts: 1 }, false, NOW);
     expect(st).toMatchObject({ ok: 3, err: 1, last: 'err', streak: 0, ts: NOW });
   });
 
-  it('no modifica el estado original', () => {
+  it('does not modify the original stat', () => {
     const original = { ok: 1, err: 0, last: 'ok', streak: 1, ts: 1 };
     applyAnswer(original, true, NOW);
     expect(original).toEqual({ ok: 1, err: 0, last: 'ok', streak: 1, ts: 1 });
@@ -23,18 +23,18 @@ describe('applyAnswer', () => {
 });
 
 describe('normalizeStat', () => {
-  it('deduce la racha en progresos antiguos sin "streak"', () => {
+  it('infers the streak for older progress without "streak"', () => {
     expect(normalizeStat({ ok: 2, err: 0, last: 'ok' }).streak).toBe(1);
     expect(normalizeStat({ ok: 0, err: 1, last: 'err' }).streak).toBe(0);
   });
 });
 
 describe('isDue', () => {
-  it('una pregunta nueva no está pendiente de repaso', () => {
+  it('a new question is not due for review', () => {
     expect(isDue(undefined, NOW)).toBe(false);
   });
 
-  it('una pregunta fallada siempre toca repasarla', () => {
+  it('a failed question is always due', () => {
     expect(isDue({ last: 'err', streak: 0, ts: NOW }, NOW)).toBe(true);
   });
 
@@ -48,7 +48,7 @@ describe('isDue', () => {
     [4, 13, false],
     [4, 14, true],
     [9, 14, true]
-  ])('racha %i, respondida hace %f días -> %s', (streak, days, expected) => {
+  ])('streak %i, answered %f days ago -> %s', (streak, days, expected) => {
     expect(isDue({ last: 'ok', streak, ts: daysAgo(days) }, NOW)).toBe(expected);
   });
 });
@@ -59,14 +59,14 @@ describe('reviewPriority', () => {
   const fresh = undefined;
   const mastered = { ok: 4, err: 0, last: 'ok', streak: 4, ts: daysAgo(1) };
 
-  it('ordena: falladas > pendientes > nuevas > dominadas', () => {
+  it('orders failed > due > new > mastered', () => {
     const p = st => reviewPriority(st, NOW);
     expect(p(failed)).toBeGreaterThan(p(due));
     expect(p(due)).toBeGreaterThan(p(fresh));
     expect(p(fresh)).toBeGreaterThan(p(mastered));
   });
 
-  it('entre falladas, primero la que más se ha fallado', () => {
+  it('among failed questions, the most missed comes first', () => {
     const many = { ...failed, err: 5 };
     expect(reviewPriority(many, NOW)).toBeGreaterThan(reviewPriority(failed, NOW));
   });
