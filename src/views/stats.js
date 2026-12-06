@@ -1,7 +1,7 @@
 // ==========================================
 // VIEW 6: STATS
 // ==========================================
-import { escapeHtml } from '../core/utils.js';
+import { h, render } from '../dom.js';
 import { getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
@@ -15,13 +15,16 @@ export function statBlock(groups) {
   return Object.keys(groups).map(name => {
     const g = groups[name];
     const acc = g.tries ? Math.round((g.hits / g.tries) * 100) : null;
-    return `<div class="stat-row">
-      <div><div class="s-name">${escapeHtml(name)}</div>
-        <div class="s-sub">${g.seen}/${g.total} vistas · ${g.mastered} dominadas · ${g.failed} falladas</div></div>
-      <div class="mini-bar"><div style="width:${acc === null ? 0 : acc}%; background:${statColor(acc)};"></div></div>
-      <div class="s-pct" style="color:${statColor(acc)}">${acc === null ? '—' : acc + '%'}</div>
-    </div>`;
-  }).join('');
+    return h('div', { class: 'stat-row' },
+      h('div', {},
+        h('div', { class: 's-name' }, name),
+        h('div', { class: 's-sub' }, `${g.seen}/${g.total} vistas · ${g.mastered} dominadas · ${g.failed} falladas`)
+      ),
+      h('div', { class: 'mini-bar', role: 'img', 'aria-label': acc === null ? 'Sin datos' : `${acc}% de acierto` },
+        h('div', { style: `width:${acc === null ? 0 : acc}%; background:${statColor(acc)};` })),
+      h('div', { class: 's-pct', style: `color:${statColor(acc)}` }, acc === null ? '—' : acc + '%')
+    );
+  });
 }
 export function openStats(subjId) {
   state.currentSubjectId = subjId;
@@ -40,25 +43,28 @@ export function openStats(subjId) {
     });
   });
   const sortedUnits = {};
-  Object.keys(byUnit).sort().forEach(k => sortedUnits[k] = byUnit[k]);
-  document.getElementById('statsUnits').innerHTML = statBlock(sortedUnits);
-  document.getElementById('statsCats').innerHTML = statBlock(byCat);
+  Object.keys(byUnit).sort((a, b) => a.localeCompare(b, 'es', { numeric: true })).forEach(k => sortedUnits[k] = byUnit[k]);
+  render('statsUnits', statBlock(sortedUnits));
+  render('statsCats', statBlock(byCat));
 
   const weak = subj.questions
     .map(q => ({ q, st: getQStat(q.id) }))
     .filter(x => x.st.err > 0)
     .sort((a, b) => (b.st.err - b.st.ok) - (a.st.err - a.st.ok) || b.st.err - a.st.err)
     .slice(0, 10);
-  document.getElementById('statsWeak').innerHTML = weak.length
-    ? weak.map(({ q, st }) => `<div class="weak-item">
-        <div class="pill-row" style="margin-bottom:4px;">
-          <span class="badge badge-accent">${escapeHtml(q.unit)}</span><span class="badge">${escapeHtml(q.category)}</span>
-          <span class="badge badge-danger">✗ ${st.err}</span><span class="badge badge-success">✓ ${st.ok}</span>
-        </div>
-        <div>${escapeHtml(q.stem)}</div>
-        <div style="margin-top:4px; color:var(--success); font-weight:600;">✓ ${escapeHtml(q.options[q.correct])}</div>
-      </div>`).join('')
-    : '<div style="color:var(--text-muted); font-size:0.88rem;">Todavía no has fallado ninguna pregunta de esta asignatura. ¡Haz algún test para ver aquí tus puntos débiles!</div>';
+  render('statsWeak', weak.length
+    ? weak.map(({ q, st }) => h('div', { class: 'weak-item' },
+        h('div', { class: 'pill-row', style: 'margin-bottom:4px;' },
+          h('span', { class: 'badge badge-accent' }, q.unit),
+          h('span', { class: 'badge' }, q.category),
+          h('span', { class: 'badge badge-danger' }, `✗ ${st.err}`),
+          h('span', { class: 'badge badge-success' }, `✓ ${st.ok}`)
+        ),
+        h('div', {}, q.stem),
+        h('div', { style: 'margin-top:4px; color:var(--success); font-weight:600;' }, `✓ ${q.options[q.correct]}`)
+      ))
+    : h('div', { style: 'color:var(--text-muted); font-size:0.88rem;' },
+        'Todavía no has fallado ninguna pregunta de esta asignatura. ¡Haz algún test para ver aquí tus puntos débiles!'));
   showView('view-stats');
 }
 export function startSmartFromStats() {

@@ -3,7 +3,8 @@
 // ==========================================
 import { LETTERS } from '../config.js';
 import { reviewPriority } from '../core/scheduler.js';
-import { escapeHtml, fmtTime, shuffle } from '../core/utils.js';
+import { fmtTime, shuffle } from '../core/utils.js';
+import { h, render } from '../dom.js';
 import { getQStat, recordAnswer, saveProgress, toggleFlagById } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, goHome, showView } from './nav.js';
@@ -106,24 +107,16 @@ export function renderQuizQuestion() {
   btnRep.textContent = qst.reported ? 'Aviso guardado' : 'Avisar de error';
   btnRep.style.borderColor = qst.reported ? 'var(--warning)' : '';
 
-  const optsWrap = document.getElementById('qOptions');
-  optsWrap.innerHTML = '';
-
-  item.options.forEach((opt, oIdx) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    if (state.session.mode === 'study' && item.locked) {
-      btn.disabled = true;
-      if (opt.isCorrect) btn.classList.add('correct');
-      else if (item.selectedIdx === oIdx) btn.classList.add('wrong');
-    } else if (item.selectedIdx === oIdx) {
-      btn.classList.add('selected');
-    }
-
-    btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(opt.text)}</span>`;
-    btn.onclick = () => selectOption(oIdx);
-    optsWrap.appendChild(btn);
-  });
+  const locked = state.session.mode === 'study' && item.locked;
+  render('qOptions', item.options.map((opt, oIdx) => {
+    let cls = 'option-btn';
+    if (locked) cls += opt.isCorrect ? ' correct' : item.selectedIdx === oIdx ? ' wrong' : '';
+    else if (item.selectedIdx === oIdx) cls += ' selected';
+    return h('button', { type: 'button', class: cls, disabled: locked, dataset: { action: 'select-option', index: oIdx } },
+      h('span', { class: 'opt-letter' }, LETTERS[oIdx]),
+      h('span', {}, opt.text)
+    );
+  }));
 
   // Feedback box (Study mode)
   const fb = document.getElementById('qFeedback');
@@ -136,12 +129,11 @@ export function renderQuizQuestion() {
     const corrIdx = item.options.findIndex(o => o.isCorrect);
     fb.className = 'feedback-box show ' + (chosen.isCorrect ? 'ok' : 'err');
     fbTitle.textContent = chosen.isCorrect ? '✓ ¡Respuesta correcta!' : '✗ Respuesta incorrecta';
-    fbBody.innerHTML = chosen.isCorrect
+    render(fbBody, chosen.isCorrect
       ? 'Bien hecho, pregunta dominada.'
-      : `La opción correcta es <strong>${LETTERS[corrIdx]}) ${escapeHtml(item.options[corrIdx].text)}</strong>`;
+      : ['La opción correcta es ', h('strong', {}, `${LETTERS[corrIdx]}) ${item.options[corrIdx].text}`)]);
     if (item.q.explanation) {
-      const refStr = item.q.reference ? `<strong>${escapeHtml(item.q.reference)}:</strong> ` : '<strong>Justificación:</strong> ';
-      fbExp.innerHTML = refStr + escapeHtml(item.q.explanation);
+      render(fbExp, h('strong', {}, `${item.q.reference || 'Justificación'}:`), ` ${item.q.explanation}`);
       fbExp.style.display = 'block';
     } else {
       fbExp.style.display = 'none';
@@ -219,6 +211,12 @@ export function prevQuestion() {
     renderQuizQuestion();
   }
 }
+export function goToQuestion(i) {
+  if (!state.session || i < 0 || i >= state.session.items.length) return;
+  state.session.idx = i;
+  renderQuizQuestion();
+}
+
 export function nextQuestion() {
   if (state.session && state.session.idx < state.session.items.length - 1) {
     state.session.idx++;
@@ -227,25 +225,16 @@ export function nextQuestion() {
 }
 
 export function renderQuizMap() {
-  const grid = document.getElementById('qMapGrid');
-  grid.innerHTML = '';
   let answered = 0;
-  state.session.items.forEach((it, i) => {
+  render('qMapGrid', state.session.items.map((it, i) => {
     if (it.selectedIdx !== null) answered++;
-    const dot = document.createElement('button');
-    dot.className = 'q-dot';
-    if (i === state.session.idx) dot.classList.add('current');
-    if (getQStat(it.q.id).flagged) dot.classList.add('flagged');
-
-    if (state.session.mode === 'study' && it.locked) {
-      dot.classList.add(it.options[it.selectedIdx].isCorrect ? 'ok' : 'err');
-    } else if (it.selectedIdx !== null) {
-      dot.classList.add('answered');
-    }
-    dot.textContent = i + 1;
-    dot.onclick = () => { state.session.idx = i; renderQuizQuestion(); };
-    grid.appendChild(dot);
-  });
+    let cls = 'q-dot';
+    if (i === state.session.idx) cls += ' current';
+    if (getQStat(it.q.id).flagged) cls += ' flagged';
+    if (state.session.mode === 'study' && it.locked) cls += it.options[it.selectedIdx].isCorrect ? ' ok' : ' err';
+    else if (it.selectedIdx !== null) cls += ' answered';
+    return h('button', { type: 'button', class: cls, dataset: { action: 'go-to-question', index: i } }, i + 1);
+  }));
   document.getElementById('mapAnsweredInfo').textContent = `${answered}/${state.session.items.length}`;
 }
 

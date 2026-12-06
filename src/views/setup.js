@@ -3,7 +3,8 @@
 // ==========================================
 import { SECONDS_PER_Q, SIM_QUESTIONS } from '../config.js';
 import { shortUnit, unitsOf } from '../core/bank.js';
-import { escapeHtml, fmtTime } from '../core/utils.js';
+import { fmtTime } from '../core/utils.js';
+import { $, h, render } from '../dom.js';
 import { getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { getSubject, showView } from './nav.js';
@@ -18,57 +19,35 @@ export function openConfig(subjId) {
   state.cfg.categories = new Set(allCats);
   state.cfg.filter = 'all';
 
-  // Render Unit chips
-  const uWrap = document.getElementById('cfgUnits');
-  uWrap.innerHTML = '';
-  unitsOf(subj).forEach(u => {
-    const cnt = subj.questions.filter(q => q.unit === u).length;
-    const el = document.createElement('div');
-    el.className = 'chip selected';
-    el.textContent = `${u} (${cnt})`;
-    el.onclick = () => {
-      if (state.cfg.units.has(u)) {
-        if (state.cfg.units.size > 1) state.cfg.units.delete(u);
-      } else {
-        state.cfg.units.add(u);
-      }
-      el.classList.toggle('selected', state.cfg.units.has(u));
-      updateConfigSummary();
-    };
-    uWrap.appendChild(el);
-  });
+  // Chips de unidades y tipos: al menos uno debe quedar seleccionado
+  const countBy = (key, value) => subj.questions.filter(q => q[key] === value).length;
+  render('cfgUnits', unitsOf(subj).map(u => toggleChip(`${u} (${countBy('unit', u)})`, state.cfg.units, u)));
 
-  // Render Category chips
-  const cGroup = document.getElementById('cfgCatGroup');
-  const cWrap = document.getElementById('cfgCategories');
-  cWrap.innerHTML = '';
+  const cGroup = $('cfgCatGroup');
   cGroup.dataset.hidden = allCats.length > 1 ? '0' : '1';
-  if (allCats.length > 1) {
-    cGroup.style.display = 'block';
-    allCats.forEach(cat => {
-      const cnt = subj.questions.filter(q => q.category === cat).length;
-      const el = document.createElement('div');
-      el.className = 'chip selected';
-      el.textContent = `${cat} (${cnt})`;
-      el.onclick = () => {
-        if (state.cfg.categories.has(cat)) {
-          if (state.cfg.categories.size > 1) state.cfg.categories.delete(cat);
-        } else {
-          state.cfg.categories.add(cat);
-        }
-        el.classList.toggle('selected', state.cfg.categories.has(cat));
-        updateConfigSummary();
-      };
-      cWrap.appendChild(el);
-    });
-  } else {
-    cGroup.style.display = 'none';
-  }
+  cGroup.style.display = allCats.length > 1 ? 'block' : 'none';
+  render('cfgCategories', allCats.length > 1
+    ? allCats.map(cat => toggleChip(`${cat} (${countBy('category', cat)})`, state.cfg.categories, cat))
+    : []);
 
   setCfgFilter('all');
   setCfgMode(state.cfg.mode);
   updateConfigSummary();
   showView('view-config');
+}
+
+function toggleChip(label, selectedSet, value) {
+  const chip = h('div', { class: 'chip' + (selectedSet.has(value) ? ' selected' : '') }, label);
+  chip.addEventListener('click', () => {
+    if (selectedSet.has(value)) {
+      if (selectedSet.size > 1) selectedSet.delete(value);
+    } else {
+      selectedSet.add(value);
+    }
+    chip.classList.toggle('selected', selectedSet.has(value));
+    updateConfigSummary();
+  });
+  return chip;
 }
 
 export function setCfgFilter(val) {
@@ -147,12 +126,13 @@ export function updateConfigSummary() {
   const modeText = { study: 'Estudio', exam: 'Examen', sim: 'Simulacro oficial' }[state.cfg.mode];
   const limit = getTimeLimit(actualCount);
   const filterText = { all: 'Todas', smart: 'Repaso inteligente', unseen: 'Sin ver', unmastered: 'No dominadas', failed: 'Falladas', flagged: 'Marcadas' }[state.cfg.filter];
-  document.getElementById('cfgSummaryList').innerHTML = `
-    <li><span>Unidades</span><strong>${[...state.cfg.units].map(u => escapeHtml(shortUnit(u))).join(', ')}</strong></li>
-    <li><span>Modo</span><strong>${modeText}</strong></li>
-    ${state.cfg.mode !== 'sim' ? `<li><span>Selección</span><strong>${filterText}</strong></li>` : ''}
-    ${state.cfg.mode !== 'study' ? `<li><span>Penalización</span><strong>${penText}</strong></li>` : ''}
-    ${state.cfg.mode !== 'study' ? `<li><span>Tiempo</span><strong>${limit ? fmtTime(limit) : 'Sin límite'}</strong></li>` : ''}
-    <li><span>Preguntas</span><strong>${actualCount}</strong></li>
-  `;
+  const row = (label, value) => h('li', {}, h('span', {}, label), h('strong', {}, value));
+  render('cfgSummaryList',
+    row('Unidades', [...state.cfg.units].map(shortUnit).join(', ')),
+    row('Modo', modeText),
+    state.cfg.mode !== 'sim' && row('Selección', filterText),
+    state.cfg.mode !== 'study' && row('Penalización', penText),
+    state.cfg.mode !== 'study' && row('Tiempo', limit ? fmtTime(limit) : 'Sin límite'),
+    row('Preguntas', actualCount)
+  );
 }

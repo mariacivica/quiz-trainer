@@ -13,7 +13,7 @@
 
 
 <header class="topbar">
-  <div class="brand" onclick="goHome()">
+  <div class="brand" data-action="go-home">
     <div class="brand-logo">R</div>
     <div>
       <h1>Repasa</h1>
@@ -21,15 +21,15 @@
     </div>
   </div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary btn-sm" id="btnHomeNav" onclick="goHome()" style="display:none;">Inicio</button>
-    <button class="btn btn-secondary btn-sm" onclick="exportProgressBackup()" title="Guardar tu progreso en un archivo JSON">Guardar progreso</button>
-    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importProgressFile').click()" title="Restaurar progreso desde un archivo JSON">Cargar progreso</button>
-    <input type="file" id="importProgressFile" accept=".json" style="display:none;" onchange="importProgressBackup(event)">
-    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importBankFile').click()" title="Cargar tu propio banco de preguntas (.json)">Importar banco</button>
-    <input type="file" id="importBankFile" accept=".json,application/json" hidden onchange="importBankFile(event)">
-    <button class="btn btn-secondary btn-sm" id="btnDemoBank" onclick="resetToDemoBank()" hidden>Banco de ejemplo</button>
-    <button class="btn btn-secondary btn-sm" onclick="toggleTheme()" id="themeBtn">Modo oscuro</button>
-    <button class="btn btn-danger-ghost btn-sm" onclick="confirmResetAll()" title="Reiniciar todo el progreso guardado">Reiniciar progreso</button>
+    <button class="btn btn-secondary btn-sm" id="btnHomeNav" data-action="go-home" style="display:none;">Inicio</button>
+    <button class="btn btn-secondary btn-sm" data-action="export-progress" title="Guardar tu progreso en un archivo JSON">Guardar progreso</button>
+    <button class="btn btn-secondary btn-sm" data-action="pick-progress-file" title="Restaurar progreso desde un archivo JSON">Cargar progreso</button>
+    <input type="file" id="importProgressFile" accept=".json" style="display:none;">
+    <button class="btn btn-secondary btn-sm" data-action="pick-bank-file" title="Cargar tu propio banco de preguntas (.json)">Importar banco</button>
+    <input type="file" id="importBankFile" accept=".json,application/json" hidden>
+    <button class="btn btn-secondary btn-sm" id="btnDemoBank" data-action="reset-demo-bank" hidden>Banco de ejemplo</button>
+    <button class="btn btn-secondary btn-sm" data-action="toggle-theme" id="themeBtn">Modo oscuro</button>
+    <button class="btn btn-danger-ghost btn-sm" data-action="reset-progress" title="Reiniciar todo el progreso guardado">Reiniciar progreso</button>
   </div>
 </header>
 
@@ -50,7 +50,7 @@
   <!-- VIEW 2: CONFIGURATOR -->
   <section id="view-config" class="view">
     <div class="breadcrumb">
-      <button class="btn btn-secondary btn-sm" onclick="goHome()">← Volver a asignaturas</button>
+      <button class="btn btn-secondary btn-sm" data-action="go-home">← Volver a asignaturas</button>
       <span id="configSubjTitle" style="font-weight:700; font-size:1.05rem;"></span>
     </div>
 
@@ -69,12 +69,12 @@
         <div class="form-group">
           <label class="form-label">3. Selección del banco</label>
           <div class="chip-group" id="cfgFilter">
-            <div class="chip selected" data-val="all" onclick="setCfgFilter('all')">Todas las preguntas</div>
-            <div class="chip" data-val="smart" onclick="setCfgFilter('smart')">Repaso inteligente</div>
-            <div class="chip" data-val="unseen" onclick="setCfgFilter('unseen')">Solo nuevas / Sin ver</div>
-            <div class="chip" data-val="unmastered" onclick="setCfgFilter('unmastered')">Pendientes / No dominadas</div>
-            <div class="chip" data-val="failed" onclick="setCfgFilter('failed')">Solo falladas</div>
-            <div class="chip" data-val="flagged" onclick="setCfgFilter('flagged')">Marcadas ★</div>
+            <div class="chip selected" data-val="all" data-action="set-filter">Todas las preguntas</div>
+            <div class="chip" data-val="smart" data-action="set-filter">Repaso inteligente</div>
+            <div class="chip" data-val="unseen" data-action="set-filter">Solo nuevas / Sin ver</div>
+            <div class="chip" data-val="unmastered" data-action="set-filter">Pendientes / No dominadas</div>
+            <div class="chip" data-val="failed" data-action="set-filter">Solo falladas</div>
+            <div class="chip" data-val="flagged" data-action="set-filter">Marcadas ★</div>
           </div>
           <div class="hint-box" id="smartHint">
             Ordena las preguntas por prioridad: primero las que fallaste, después las que toca repasar según el tiempo que hace que las viste (1, 3, 7 y 14 días tras acertarlas seguidas) y por último las nuevas.
@@ -84,15 +84,15 @@
         <div class="form-group">
           <label class="form-label">4. Modo de práctica</label>
           <div class="mode-cards three">
-            <div class="mode-card selected" id="modeStudy" onclick="setCfgMode('study')">
+            <div class="mode-card selected" id="modeStudy" data-action="set-mode" data-val="study">
               <h4>Estudio</h4>
               <p>Corrección al momento tras cada respuesta, con la explicación.</p>
             </div>
-            <div class="mode-card" id="modeExam" onclick="setCfgMode('exam')">
+            <div class="mode-card" id="modeExam" data-action="set-mode" data-val="exam">
               <h4>Examen</h4>
               <p>Sin pistas hasta entregar. Saltar entre preguntas, marcar dudas y nota sobre 10.</p>
             </div>
-            <div class="mode-card" id="modeSim" onclick="setCfgMode('sim')">
+            <div class="mode-card" id="modeSim" data-action="set-mode" data-val="sim">
               <h4>Simulacro oficial</h4>
               <p>40 preguntas de las unidades elegidas, mezcladas, con 90 minutos y sin penalización.</p>
               <span class="mode-tag">Si se acaba el tiempo, se entrega solo</span>
@@ -103,26 +103,26 @@
         <div class="form-group" id="examOptionsBox" style="display:none;">
           <label class="form-label">Penalización por fallo</label>
           <div class="chip-group" id="cfgPenalty">
-            <div class="chip selected" data-val="0" onclick="setCfgPenalty(0)">Sin penalización (como el examen real)</div>
-            <div class="chip" data-val="0.25" onclick="setCfgPenalty(0.25)">Resta -0,25</div>
-            <div class="chip" data-val="0.3333" onclick="setCfgPenalty(0.3333)">Resta -0,33</div>
+            <div class="chip selected" data-val="0" data-action="set-penalty">Sin penalización (como el examen real)</div>
+            <div class="chip" data-val="0.25" data-action="set-penalty">Resta -0,25</div>
+            <div class="chip" data-val="0.3333" data-action="set-penalty">Resta -0,33</div>
           </div>
           <label class="form-label" style="margin-top:16px;">Tiempo límite</label>
           <div class="chip-group" id="cfgTime">
-            <div class="chip selected" data-val="0" onclick="setCfgTime(0)">Sin límite</div>
-            <div class="chip" data-val="real" onclick="setCfgTime('real')">Ritmo real (2 min 15 s por pregunta)</div>
+            <div class="chip selected" data-val="0" data-action="set-time">Sin límite</div>
+            <div class="chip" data-val="real" data-action="set-time">Ritmo real (2 min 15 s por pregunta)</div>
           </div>
         </div>
 
         <div class="form-group" id="cfgCountGroup">
           <label class="form-label">5. Número de preguntas</label>
           <div class="chip-group" id="cfgCount">
-            <div class="chip" data-val="10" onclick="setCfgCount(10)">10</div>
-            <div class="chip selected" data-val="20" onclick="setCfgCount(20)">20</div>
-            <div class="chip" data-val="30" onclick="setCfgCount(30)">30</div>
-            <div class="chip" data-val="40" onclick="setCfgCount(40)">40</div>
-            <div class="chip" data-val="50" onclick="setCfgCount(50)">50</div>
-            <div class="chip" data-val="9999" onclick="setCfgCount(9999)">Todas</div>
+            <div class="chip" data-val="10" data-action="set-count">10</div>
+            <div class="chip selected" data-val="20" data-action="set-count">20</div>
+            <div class="chip" data-val="30" data-action="set-count">30</div>
+            <div class="chip" data-val="40" data-action="set-count">40</div>
+            <div class="chip" data-val="50" data-action="set-count">50</div>
+            <div class="chip" data-val="9999" data-action="set-count">Todas</div>
           </div>
         </div>
 
@@ -146,10 +146,10 @@
 
         <ul class="summary-list" id="cfgSummaryList"></ul>
 
-        <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem;" id="btnStartQuiz" onclick="startQuiz()">
+        <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem;" id="btnStartQuiz" data-action="start-quiz">
           Comenzar Test
         </button>
-        <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="openBank(state.currentSubjectId)">
+        <button class="btn btn-secondary" style="width:100%; margin-top:10px;" data-action="open-bank">
           Consultar Banco de Preguntas
         </button>
       </div>
@@ -160,7 +160,7 @@
   <section id="view-quiz" class="view">
     <div class="quiz-header-bar">
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-secondary btn-sm" onclick="confirmExitQuiz()">Salir</button>
+        <button class="btn btn-secondary btn-sm" data-action="exit-quiz">Salir</button>
         <strong id="quizSubjLabel" style="font-size:0.95rem;"></strong>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
@@ -181,8 +181,8 @@
             <span class="badge" id="qCatBadge">Autoevaluación</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" id="btnReportQ" onclick="reportCurrent()" title="Avisar de que esta pregunta parece tener un error">Avisar de error</button>
-            <button class="btn btn-secondary btn-sm" id="btnFlagQ" onclick="toggleFlagCurrent()">☆ Marcar duda</button>
+            <button class="btn btn-secondary btn-sm" id="btnReportQ" data-action="report-current" title="Avisar de que esta pregunta parece tener un error">Avisar de error</button>
+            <button class="btn btn-secondary btn-sm" id="btnFlagQ" data-action="toggle-flag">☆ Marcar duda</button>
           </div>
         </div>
 
@@ -196,10 +196,10 @@
         </div>
 
         <div class="q-footer">
-          <button class="btn btn-secondary" id="btnPrevQ" onclick="prevQuestion()">← Anterior</button>
+          <button class="btn btn-secondary" id="btnPrevQ" data-action="prev-question">← Anterior</button>
           <div style="display:flex; gap:10px;">
-            <button class="btn btn-primary" id="btnNextQ" onclick="nextQuestion()">Siguiente →</button>
-            <button class="btn btn-success" id="btnFinishQuiz" onclick="finishQuiz()" style="display:none;">✓ Finalizar y corregir</button>
+            <button class="btn btn-primary" id="btnNextQ" data-action="next-question">Siguiente →</button>
+            <button class="btn btn-success" id="btnFinishQuiz" data-action="finish-quiz" style="display:none;">✓ Finalizar y corregir</button>
           </div>
         </div>
       </div>
@@ -210,7 +210,7 @@
           <span style="font-size:0.78rem; color:var(--text-muted);" id="mapAnsweredInfo">0/0</span>
         </div>
         <div class="q-map-grid" id="qMapGrid"></div>
-        <button class="btn btn-success btn-sm" style="width:100%;" onclick="finishQuiz()">Entregar test</button>
+        <button class="btn btn-success btn-sm" style="width:100%;" data-action="finish-quiz">Entregar test</button>
         <div class="kbd-hint">
           <strong>Atajos:</strong> <kbd>1</kbd>–<kbd>5</kbd> o <kbd>A</kbd>–<kbd>E</kbd> responder · <kbd>Enter</kbd> / <kbd>→</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>F</kbd> marcar.
         </div>
@@ -242,9 +242,9 @@
         <div class="unit-breakdown" id="resUnitBreakdown"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-primary" id="btnRetryWrong" onclick="retryWrongQuestions()" style="display:none;">Repasar solo los fallos</button>
-          <button class="btn btn-secondary" onclick="openConfig(state.currentSubjectId)">Nuevo test</button>
-          <button class="btn btn-secondary" onclick="goHome()">Inicio</button>
+          <button class="btn btn-primary" id="btnRetryWrong" data-action="retry-wrong" style="display:none;">Repasar solo los fallos</button>
+          <button class="btn btn-secondary" data-action="open-config">Nuevo test</button>
+          <button class="btn btn-secondary" data-action="go-home">Inicio</button>
         </div>
       </div>
     </div>
@@ -252,9 +252,9 @@
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
       <h3 style="font-size:1.1rem;">Revisión detallada</h3>
       <div class="chip-group" id="revFilterChips">
-        <div class="chip selected" data-val="all" onclick="renderReview('all')">Todas</div>
-        <div class="chip" data-val="wrong" onclick="renderReview('wrong')">Solo fallos y sin contestar</div>
-        <div class="chip" data-val="correct" onclick="renderReview('correct')">Solo aciertos</div>
+        <div class="chip selected" data-val="all" data-action="review-filter">Todas</div>
+        <div class="chip" data-val="wrong" data-action="review-filter">Solo fallos y sin contestar</div>
+        <div class="chip" data-val="correct" data-action="review-filter">Solo aciertos</div>
       </div>
     </div>
 
@@ -265,19 +265,19 @@
   <section id="view-bank" class="view">
     <div class="breadcrumb" style="justify-content:space-between; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn btn-secondary btn-sm" onclick="goHome()">← Inicio</button>
-        <button class="btn btn-primary btn-sm" onclick="openConfig(state.currentSubjectId)">Hacer test de esta asignatura</button>
+        <button class="btn btn-secondary btn-sm" data-action="go-home">← Inicio</button>
+        <button class="btn btn-primary btn-sm" data-action="open-config">Hacer test de esta asignatura</button>
       </div>
       <strong id="bankSubjTitle"></strong>
     </div>
 
     <div class="search-bar">
-      <input type="text" id="bankSearch" class="search-input" placeholder="Buscar por palabra clave en enunciados, opciones o justificaciones..." oninput="renderBank()">
-      <select id="bankUnitSel" class="select-input" onchange="renderBank()"><option value="all">Todas las unidades</option></select>
-      <select id="bankCatSel" class="select-input" onchange="renderBank()">
+      <input type="text" id="bankSearch" class="search-input" placeholder="Buscar por palabra clave en enunciados, opciones o justificaciones...">
+      <select id="bankUnitSel" class="select-input"><option value="all">Todas las unidades</option></select>
+      <select id="bankCatSel" class="select-input">
         <option value="all">Todos los tipos</option>
       </select>
-      <select id="bankStatusSel" class="select-input" onchange="renderBank()">
+      <select id="bankStatusSel" class="select-input">
         <option value="all">Cualquier estado</option>
         <option value="failed">Falladas</option>
         <option value="mastered">Acertadas (dominadas)</option>
@@ -285,7 +285,7 @@
         <option value="flagged">Marcadas ★</option>
         <option value="reported">Con aviso de error </option>
       </select>
-      <button class="btn btn-secondary btn-sm" id="btnToggleBankAns" onclick="toggleBankAnswers()">Ocultar respuestas</button>
+      <button class="btn btn-secondary btn-sm" id="btnToggleBankAns" data-action="toggle-bank-answers">Ocultar respuestas</button>
     </div>
 
     <div style="margin-bottom:12px; font-size:0.86rem; color:var(--text-muted); font-weight:600;" id="bankCountLabel"></div>
@@ -296,8 +296,8 @@
   <section id="view-stats" class="view">
     <div class="breadcrumb" style="justify-content:space-between; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn btn-secondary btn-sm" onclick="goHome()">← Inicio</button>
-        <button class="btn btn-primary btn-sm" onclick="startSmartFromStats()">Repasar lo más flojo</button>
+        <button class="btn btn-secondary btn-sm" data-action="go-home">← Inicio</button>
+        <button class="btn btn-primary btn-sm" data-action="smart-review">Repasar lo más flojo</button>
       </div>
       <strong id="statsSubjTitle"></strong>
     </div>

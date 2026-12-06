@@ -3,7 +3,8 @@
 // ==========================================
 import { LETTERS } from '../config.js';
 import { computeScore } from '../core/scoring.js';
-import { escapeHtml, fmtTime } from '../core/utils.js';
+import { fmtTime } from '../core/utils.js';
+import { h, render } from '../dom.js';
 import { recordAnswer } from '../progress-store.js';
 import { state } from '../state.js';
 import { showView } from './nav.js';
@@ -61,16 +62,14 @@ export function finishQuiz(timeUp = false) {
   document.getElementById('resSkipCount').textContent = `${skip} sin contestar`;
 
   // Unit breakdown
-  const ub = document.getElementById('resUnitBreakdown');
-  ub.innerHTML = '';
-  Object.keys(unitStats).sort().forEach(u => {
+  render('resUnitBreakdown', Object.keys(unitStats).sort((a, b) => a.localeCompare(b, 'es', { numeric: true })).map(u => {
     const us = unitStats[u];
     const upct = Math.round((us.ok / us.total) * 100);
-    const box = document.createElement('div');
-    box.className = 'unit-box';
-    box.innerHTML = `<div class="u-title">${u}</div><div class="u-val">${us.ok}/${us.total} <span style="font-size:0.85rem;color:var(--text-muted)">(${upct}%)</span></div>`;
-    ub.appendChild(box);
-  });
+    return h('div', { class: 'unit-box' },
+      h('div', { class: 'u-title' }, u),
+      h('div', { class: 'u-val' }, `${us.ok}/${us.total} `, h('span', { style: 'font-size:0.85rem;color:var(--text-muted)' }, `(${upct}%)`))
+    );
+  }));
 
   document.getElementById('btnRetryWrong').style.display = (err + skip) > 0 ? 'inline-flex' : 'none';
   renderReview('all');
@@ -79,49 +78,36 @@ export function finishQuiz(timeUp = false) {
 
 export function renderReview(filter) {
   document.querySelectorAll('#revFilterChips .chip').forEach(c => c.classList.toggle('selected', c.dataset.val === filter));
-  const wrap = document.getElementById('reviewContainer');
-  wrap.innerHTML = '';
 
-  let shown = 0;
-  state.session.items.forEach((it, idx) => {
-    const isSkip = it.selectedIdx === null;
-    const isOk = !isSkip && it.options[it.selectedIdx].isCorrect;
-    if (filter === 'wrong' && isOk) return;
-    if (filter === 'correct' && !isOk) return;
-    shown++;
+  const items = state.session.items
+    .map((it, idx) => ({ it, idx, isSkip: it.selectedIdx === null }))
+    .map(r => ({ ...r, isOk: !r.isSkip && r.it.options[r.it.selectedIdx].isCorrect }))
+    .filter(r => !(filter === 'wrong' && r.isOk) && !(filter === 'correct' && !r.isOk));
 
-    const corrIdx = it.options.findIndex(o => o.isCorrect);
-    const div = document.createElement('div');
-    div.className = 'review-item ' + (isOk ? 'rev-ok' : (isSkip ? 'rev-skip' : 'rev-err'));
+  render('reviewContainer', items.length
+    ? items.map(reviewItem)
+    : h('div', { class: 'card', style: 'text-align:center; color:var(--text-muted);' }, 'No hay preguntas en este filtro.'));
+}
 
-    let optsHtml = it.options.map((opt, oi) => {
-      let cls = 'bank-opt';
-      let icon = '';
-      if (opt.isCorrect) { cls += ' is-correct'; icon = ' ✓'; }
-      else if (it.selectedIdx === oi) { cls += '" style="background:var(--danger-soft);border:1px solid var(--danger-border);'; icon = ' ✗ (Tu respuesta)'; }
-      return `<div class="${cls}"><strong>${LETTERS[oi]})</strong> ${escapeHtml(opt.text)}${icon}</div>`;
-    }).join('');
-
-    let expHtml = it.q.explanation
-      ? `<div class="feedback-exp" style="margin-top:10px;"><strong>${escapeHtml(it.q.reference || 'Justificación')}:</strong> ${escapeHtml(it.q.explanation)}</div>`
-      : '';
-
-    div.innerHTML = `
-      <div class="pill-row" style="margin-bottom:8px;">
-        <span class="badge badge-accent">${escapeHtml(it.q.unit)}</span>
-        <span class="badge">${escapeHtml(it.q.category)}</span>
-        <span class="badge ${isOk ? 'badge-success' : (isSkip ? 'badge-warning' : 'badge-danger')}">${isOk ? 'Correcta' : (isSkip ? 'Sin contestar' : 'Incorrecta')}</span>
-      </div>
-      <div style="font-weight:600; margin-bottom:10px;">${idx + 1}. ${escapeHtml(it.q.stem)}</div>
-      ${optsHtml}
-      ${expHtml}
-    `;
-    wrap.appendChild(div);
-  });
-
-  if (shown === 0) {
-    wrap.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No hay preguntas en este filtro.</div>`;
-  }
+function reviewItem({ it, idx, isOk, isSkip }) {
+  const [badgeCls, badgeTxt] = isOk ? ['badge-success', 'Correcta'] : isSkip ? ['badge-warning', 'Sin contestar'] : ['badge-danger', 'Incorrecta'];
+  return h('article', { class: 'review-item ' + (isOk ? 'rev-ok' : isSkip ? 'rev-skip' : 'rev-err') },
+    h('div', { class: 'pill-row', style: 'margin-bottom:8px;' },
+      h('span', { class: 'badge badge-accent' }, it.q.unit),
+      h('span', { class: 'badge' }, it.q.category),
+      h('span', { class: `badge ${badgeCls}` }, badgeTxt)
+    ),
+    h('div', { style: 'font-weight:600; margin-bottom:10px;' }, `${idx + 1}. ${it.q.stem}`),
+    it.options.map((opt, oi) => {
+      const chosenWrong = !opt.isCorrect && it.selectedIdx === oi;
+      return h('div', {
+        class: 'bank-opt' + (opt.isCorrect ? ' is-correct' : ''),
+        style: chosenWrong ? 'background:var(--danger-soft);border:1px solid var(--danger-border);' : null
+      }, h('strong', {}, `${LETTERS[oi]})`), ` ${opt.text}${opt.isCorrect ? ' ✓' : chosenWrong ? ' ✗ (Tu respuesta)' : ''}`);
+    }),
+    it.q.explanation && h('div', { class: 'feedback-exp', style: 'margin-top:10px;' },
+      h('strong', {}, `${it.q.reference || 'Justificación'}:`), ` ${it.q.explanation}`)
+  );
 }
 
 export function retryWrongQuestions() {
