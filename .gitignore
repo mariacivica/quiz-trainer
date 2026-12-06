@@ -1,5 +1,9 @@
 # Bancos de preguntas personales y copias de progreso: no se suben
 *.json
 !examples/*.json
+!package.json
+!package-lock.json
 .DS_Store
 Thumbs.db
+node_modules/
+coverage/
