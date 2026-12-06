@@ -36,7 +36,7 @@ Prueba el banco de ejemplo o pulsa **Importar banco** para cargar el tuyo.
 
 ## Tests
 
-La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 47 tests y 100 % de líneas cubiertas. Se ejecutan en cada push con GitHub Actions.
+La lógica sin interfaz (validación de bancos, repaso espaciado, fusión de progreso y corrección) está en `src/core/` y tiene tests unitarios con [Vitest](https://vitest.dev/): 51 tests y 100 % de líneas cubiertas en `src/core/`, más tests del helper de DOM. Se ejecutan en cada push con GitHub Actions.
 
 ```bash
 npm install
