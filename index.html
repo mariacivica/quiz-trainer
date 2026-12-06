@@ -314,6 +314,23 @@
 
 </main>
 
+<!-- Diálogo de la app (sustituye a confirm/prompt) -->
+<dialog id="appDialog" class="app-dialog" aria-labelledby="appDialogTitle">
+  <form method="dialog" class="dialog-form">
+    <h2 id="appDialogTitle" class="dialog-title"></h2>
+    <p id="appDialogMsg" class="dialog-msg"></p>
+    <div id="appDialogBody"></div>
+    <!-- "Aceptar" va primero en el DOM para que Enter lo active; se muestra a la derecha con CSS -->
+    <div class="dialog-actions">
+      <button type="submit" class="btn btn-primary" id="appDialogOk">Aceptar</button>
+      <button type="submit" class="btn btn-secondary" id="appDialogCancel">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Avisos (toasts) -->
+<div id="toasts" class="toasts"></div>
+
 <!-- Anuncios para lectores de pantalla -->
 <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
