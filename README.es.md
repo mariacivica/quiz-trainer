@@ -1,14 +1,14 @@
-# Repasa · simulador de tests con repaso espaciado
+# Iterum · Prepara exámenes y certificaciones
 
 [![CI](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml)
 
 **[Probar la demo →](https://mariacivica.github.io/quiz-trainer/)** · [Read in English](README.md)
 
-Aplicación web para preparar exámenes tipo test. Funciona en el navegador, sin dependencias, sin servidor y sin cuenta.
+Aplicación web para preparar exámenes y certificaciones con tests: asignaturas, oposiciones o certificaciones profesionales (cloud, datos, gestión de proyectos…). Se puede probar sin cuenta; al iniciar sesión con Google usas tus propias preguntas y guardas tu progreso en todos tus dispositivos. Sin servidor propio y sin dependencias en ejecución.
 
-Nació para preparar los exámenes parciales de mi máster: necesitaba algo más útil que un PDF de preguntas, con simulacros cronometrados y un sistema que me devolviera lo que más fallaba. Este repositorio incluye solo un **banco de ejemplo con contenido propio**. Cada persona importa su banco en JSON y este se queda en su navegador.
+Nació para preparar los exámenes parciales de mi máster: necesitaba algo más útil que un PDF de preguntas, con simulacros cronometrados y un sistema que me devolviera lo que más fallaba. Este repositorio incluye solo un **banco de ejemplo con contenido propio**. Cada persona carga su banco en JSON, que se guarda en su propio Google Drive.
 
-![Portada](docs/screenshot-es.png)
+![Portada de Iterum](docs/screenshot-es.png)
 
 ## Funcionalidades
 

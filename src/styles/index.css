@@ -1,4 +1,4 @@
-/* Repasa stylesheet, in layers: from the most general to the most specific. */
+/* Iterum stylesheet, in layers: from the most general to the most specific. */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';

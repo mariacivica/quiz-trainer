@@ -8,11 +8,11 @@ export const es = {
   'account.signedInAs': 'Sesión iniciada como',
 
   'app.description':
-    'Simulador de tests de estudio con repaso espaciado, simulacros cronometrados y bancos de preguntas importables.',
+    'Prepara exámenes y certificaciones con tests por unidades, simulacros cronometrados y repaso espaciado.',
   'app.importedBank': 'Banco importado · {count} asignaturas',
   'app.importedBank_one': 'Banco importado · 1 asignatura',
-  'app.tagline': 'Simulador de tests con repaso espaciado',
-  'app.title': 'Repasa · Simulador de tests',
+  'app.tagline': 'Prepara exámenes y certificaciones',
+  'app.title': 'Iterum · Prepara exámenes y certificaciones',
 
   'bank.allTypes': 'Todos los tipos',
   'bank.allUnits': 'Todas las unidades',
@@ -129,7 +129,7 @@ export const es = {
   'home.statQuestions': 'Preguntas únicas',
   'home.stats': 'Estadísticas',
   'home.subjectMeta': '{questions} preguntas · {units} unidades',
-  'home.title': 'Entrena por asignatura',
+  'home.title': 'Prepara tu próximo examen',
   'home.useMine': 'Usar mis preguntas',
 
   'import.badCorrect':
@@ -181,7 +181,7 @@ export const es = {
   'nav.actions': 'Acciones',
   'nav.backHome': '← Inicio',
   'nav.home': 'Inicio',
-  'nav.homeLink': 'Repasa: ir al inicio',
+  'nav.homeLink': 'Iterum: ir al inicio',
 
   'penalty.none': 'Sin penalización (como el examen real)',
   'penalty.quarter': 'Resta -0,25',
@@ -291,7 +291,8 @@ export const es = {
   'start.step2.title': 'Inicia sesión con Google',
   'start.step3.how': '¿Cómo preparo el archivo?',
   'start.step3.load': 'Usar mis preguntas',
-  'start.step3.text': 'Carga un archivo .json con tus preguntas, por ejemplo de una asignatura o de unas oposiciones.',
+  'start.step3.text':
+    'Carga un archivo .json con tus preguntas: de una asignatura, unas oposiciones o una certificación.',
   'start.step3.title': 'Usa tus propias preguntas',
   'start.title': '¿Cómo empiezo?',
 

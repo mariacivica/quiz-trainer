@@ -7,11 +7,11 @@ export const en = {
   'account.signOut': 'Sign out',
   'account.signedInAs': 'Signed in as',
 
-  'app.description': 'Study quiz app with spaced repetition, timed mock exams and importable question banks.',
+  'app.description': 'Prepare exams and certifications with tests by unit, timed mock exams and spaced repetition.',
   'app.importedBank': 'Imported bank · {count} subjects',
   'app.importedBank_one': 'Imported bank · 1 subject',
-  'app.tagline': 'Quiz trainer with spaced repetition',
-  'app.title': 'Repasa · Quiz trainer',
+  'app.tagline': 'Exam & Certification Prep',
+  'app.title': 'Iterum · Exam & Certification Prep',
 
   'bank.allTypes': 'All types',
   'bank.allUnits': 'All units',
@@ -128,7 +128,7 @@ export const en = {
   'home.statQuestions': 'Unique questions',
   'home.stats': 'Statistics',
   'home.subjectMeta': '{questions} questions · {units} units',
-  'home.title': 'Train by subject',
+  'home.title': 'Get ready for your next exam',
   'home.useMine': 'Use my questions',
 
   'import.badCorrect':
@@ -180,7 +180,7 @@ export const en = {
   'nav.actions': 'Actions',
   'nav.backHome': '← Home',
   'nav.home': 'Home',
-  'nav.homeLink': 'Repasa: go to home',
+  'nav.homeLink': 'Iterum: go to home',
 
   'penalty.none': 'No penalty (like the real exam)',
   'penalty.quarter': 'Minus 0.25',
@@ -289,7 +289,7 @@ export const en = {
   'start.step2.title': 'Sign in with Google',
   'start.step3.how': 'How do I prepare the file?',
   'start.step3.load': 'Use my questions',
-  'start.step3.text': 'Load a .json file with your questions, for example for a course or an exam.',
+  'start.step3.text': 'Load a .json file with your questions: for a course, a public exam or a certification.',
   'start.step3.title': 'Use your own questions',
   'start.title': 'How do I start?',
 

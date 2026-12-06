@@ -1,4 +1,4 @@
-# DESIGN.md — Repasa
+# DESIGN.md — Iterum
 
 Direction: **colourful and friendly**, like a learning app but with its own identity: warm cream background, teal as the action colour, yellow for highlights and "pressable" buttons with a solid bottom edge.
 

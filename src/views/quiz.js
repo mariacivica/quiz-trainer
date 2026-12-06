@@ -74,7 +74,7 @@ export function startTimer() {
       const left = state.session.timeLimit - state.session.elapsedSec;
       pill.textContent = t('quiz.timeLeft', { time: fmtTime(left) });
       pill.className = 'timer-pill countdown' + (left <= 300 ? ' urgent' : '');
-      document.title = `${fmtTime(left)} · Repasa`;
+      document.title = `${fmtTime(left)} · Iterum`;
       if (left <= 0) {
         state.session.elapsedSec = state.session.timeLimit;
         finishQuiz(true);

@@ -1,14 +1,14 @@
-# Repasa · quiz trainer with spaced repetition
+# Iterum · Exam & Certification Prep
 
 [![CI](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/mariacivica/quiz-trainer/actions/workflows/ci.yml)
 
 **[Try the live demo →](https://mariacivica.github.io/quiz-trainer/)** · [Leer en español](README.es.md)
 
-A web app to prepare multiple-choice exams. It runs in the browser with no backend, no account and no runtime dependencies.
+A web app to prepare exams and certifications with multiple-choice tests: university courses, public exams or professional certifications (cloud, data, project management…). Try it without an account; sign in with Google to use your own questions and keep your progress on every device. No backend of its own and no runtime dependencies.
 
-I built it to prepare the mid-term exams of my master's degree: I needed something better than a PDF of questions, with timed mock exams and a system that kept bringing back the questions I got wrong. This repository only ships a **sample bank with original content**; anyone can import their own bank as JSON and it stays in their browser.
+I built it to prepare the mid-term exams of my master's degree: I needed something better than a PDF of questions, with timed mock exams and a system that kept bringing back the questions I got wrong. This repository only ships a **sample bank with original content**; anyone can load their own bank as JSON, saved in their own Google Drive.
 
-![Home screen](docs/screenshot-en.png)
+![Iterum home screen](docs/screenshot-en.png)
 
 ## Features
 
