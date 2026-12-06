@@ -33,6 +33,7 @@ export function importBankFile(event) {
       const bank = validateBank(JSON.parse(text));
       // Escritura directa (sin writeValue) para explicar el motivo concreto en el aviso de importación
       try {
+        // eslint-disable-next-line no-restricted-globals -- necesitamos el error concreto para explicarlo
         localStorage.setItem(BANK_KEY, JSON.stringify(bank));
       } catch (error) {
         throw new Error(

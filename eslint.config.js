@@ -16,10 +16,7 @@ export default [
       'prefer-const': 'error',
       'no-var': 'error',
       'no-alert': 'error', // usamos toasts y <dialog> propios (src/feedback.js)
-      'no-restricted-properties': [
-        'error',
-        { object: 'window', property: 'localStorage', message: 'Usa src/storage.js' }
-      ],
+      'no-restricted-globals': ['error', { name: 'localStorage', message: 'Usa las funciones de src/storage.js' }],
       'no-restricted-syntax': [
         'error',
         {
@@ -33,6 +30,11 @@ export default [
     // El único sitio donde se permite innerHTML: iconos SVG definidos en el propio código
     files: ['src/dom.js'],
     rules: { 'no-restricted-syntax': 'off' }
+  },
+  {
+    // storage.js es la única puerta de acceso a localStorage
+    files: ['src/storage.js'],
+    rules: { 'no-restricted-globals': 'off' }
   },
   {
     files: ['tests/**/*.js', '*.config.{js,mjs}'],
