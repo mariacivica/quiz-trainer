@@ -6,35 +6,8 @@ const BANK_KEY = 'repasa_bank_v1';
 
 // ==========================================
 // BANCO DE PREGUNTAS: ejemplo incluido o importado por el usuario
+// (validateBank, unitsOf y shortUnit están en core.js)
 // ==========================================
-// Formato: [{ id, name, questions: [{ id, unit, category, stem, options[], correct, explanation?, reference? }] }]
-function validateBank(bank) {
-  if (!Array.isArray(bank) || bank.length === 0) throw new Error('El archivo debe contener una lista de asignaturas.');
-  const ids = new Set();
-  bank.forEach((s, si) => {
-    if (!s || typeof s.name !== 'string' || !Array.isArray(s.questions) || s.questions.length === 0)
-      throw new Error(`Asignatura ${si + 1}: necesita "name" y una lista "questions" no vacía.`);
-    s.id = /^[\w.-]+$/.test(String(s.id || '')) ? String(s.id) : 'subj_' + (si + 1);
-    s.questions.forEach((q, qi) => {
-      const where = `${s.name}, pregunta ${qi + 1}`;
-      if (!q || typeof q.stem !== 'string' || !q.stem.trim()) throw new Error(`${where}: falta el enunciado ("stem").`);
-      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > LETTERS.length)
-        throw new Error(`${where}: "options" debe tener entre 2 y ${LETTERS.length} opciones.`);
-      if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length)
-        throw new Error(`${where}: "correct" debe ser la posición (empezando en 0) de la opción correcta.`);
-      q.id = q.id ? String(q.id) : `${s.id}_q${qi + 1}`;
-      if (!/^[\w.-]+$/.test(q.id)) throw new Error(`${where}: el id solo puede tener letras, números, "_", "." o "-".`);
-      if (ids.has(q.id)) throw new Error(`${where}: el id "${q.id}" está repetido.`);
-      ids.add(q.id);
-      q.unit = q.unit ? String(q.unit) : 'General';
-      q.category = q.category ? String(q.category) : 'General';
-      q.explanation = q.explanation || '';
-      q.reference = q.reference || q.unit;
-    });
-  });
-  return bank;
-}
-
 function loadBank() {
   try {
     const saved = localStorage.getItem(BANK_KEY);
@@ -65,16 +38,6 @@ function resetToDemoBank() {
   location.reload();
 }
 
-// Unidades presentes en una asignatura, en orden natural ("Unidad 2" antes que "Unidad 10")
-function unitsOf(subj) {
-  return [...new Set(subj.questions.map(q => q.unit))]
-    .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
-}
-function shortUnit(u) {
-  return u.replace(/^Unidad\s*/i, 'U');
-}
-
-
 const SUBJECT_STYLES = [
   { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>', accent: '#FF6B57', soft: 'rgba(255,107,87,0.16)' },
   { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>', accent: '#2E9CEB', soft: 'rgba(46,156,235,0.16)' },
@@ -86,10 +49,6 @@ const SUBJECT_STYLES = [
 const SIM_QUESTIONS = 40;
 const SIM_SECONDS = 90 * 60;
 const SECONDS_PER_Q = SIM_SECONDS / SIM_QUESTIONS; // 135 s = 2 min 15 s
-// Intervalos de repaso (días) según aciertos seguidos: 0, 1, 3, 7, 14
-const REVIEW_DAYS = [0, 1, 3, 7, 14];
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 // Progress state: { [qId]: { ok, err, last: 'ok'|'err', flagged, streak, ts, reported } }
 let progress = {};
 try {
@@ -100,59 +59,18 @@ function saveProgress() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e) {}
 }
 
-// Fusiona un progreso externo con el actual sin perder nada (máximos y lo más reciente)
-function mergeProgress(incoming) {
-  Object.keys(incoming).forEach(qid => {
-    const inc = incoming[qid];
-    if (!inc || typeof inc !== 'object') return;
-    const cur = progress[qid] || { ok: 0, err: 0, last: null, flagged: false };
-    const newer = (inc.ts || 0) >= (cur.ts || 0) ? inc : cur;
-    const merged = {
-      ok: Math.max(cur.ok || 0, inc.ok || 0),
-      err: Math.max(cur.err || 0, inc.err || 0),
-      last: newer.last || inc.last || cur.last || null,
-      flagged: !!(inc.flagged || cur.flagged)
-    };
-    if (newer.streak !== undefined) merged.streak = newer.streak;
-    if (inc.ts || cur.ts) merged.ts = Math.max(inc.ts || 0, cur.ts || 0);
-    if (inc.reported || cur.reported) merged.reported = inc.reported || cur.reported;
-    progress[qid] = merged;
-  });
-}
-
-
 function getQStat(qid) {
-  const st = progress[qid] || { ok: 0, err: 0, last: null, flagged: false };
-  if (st.streak === undefined) st.streak = st.last === 'ok' ? 1 : 0;
-  if (st.ts === undefined) st.ts = 0;
-  return st;
+  return normalizeStat(progress[qid]);
 }
 
 function recordAnswer(qid, isCorrect) {
-  const st = getQStat(qid);
-  if (isCorrect) { st.ok++; st.last = 'ok'; st.streak = (st.streak || 0) + 1; }
-  else { st.err++; st.last = 'err'; st.streak = 0; }
-  st.ts = Date.now();
-  progress[qid] = st;
+  progress[qid] = applyAnswer(progress[qid], isCorrect, Date.now());
   saveProgress();
 }
 
-// Repetición espaciada: prioridad de repaso (más alto = antes)
-function isDue(st) {
-  if (st.last === null) return false;
-  if (st.last === 'err') return true;
-  const days = REVIEW_DAYS[Math.min(st.streak || 1, REVIEW_DAYS.length - 1)];
-  return !st.ts || (Date.now() - st.ts) >= days * DAY_MS;
-}
-function reviewPriority(q) {
-  const st = getQStat(q.id);
-  if (st.last === 'err') return 3000 + st.err * 10 - st.ok;     // falladas: primero las más falladas
-  if (st.last === null) return 1000;                            // nuevas
-  if (isDue(st)) return 2000 + Math.min(999, (Date.now() - st.ts) / DAY_MS); // toca repasar
-  return 0 - (st.streak || 0);                                   // dominadas y recientes: al final
-}
 function countDue(qs) {
-  return qs.filter(q => { const st = getQStat(q.id); return st.last !== null && isDue(st); }).length;
+  const now = Date.now();
+  return qs.filter(q => isDue(getQStat(q.id), now)).length;
 }
 
 function toggleFlagById(qid) {
@@ -416,12 +334,6 @@ function getQuestionCount() {
   return cfg.mode === 'sim' ? SIM_QUESTIONS : cfg.count;
 }
 
-function fmtTime(sec) {
-  sec = Math.max(0, Math.round(sec));
-  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-  return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0');
-}
-
 function getTimeLimit(n) {
   if (cfg.mode === 'sim') return Math.round(SECONDS_PER_Q * n);
   if (cfg.mode === 'exam' && cfg.time === 'real') return Math.round(SECONDS_PER_Q * n);
@@ -456,15 +368,6 @@ function updateConfigSummary() {
 let session = null;
 let timerInterval = null;
 
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 function startQuiz(customQuestions = null) {
   const subj = getSubject(currentSubjectId);
   const shuffleQ = document.getElementById('chkShuffleQ').checked;
@@ -474,7 +377,9 @@ function startQuiz(customQuestions = null) {
   let pool = customQuestions ? customQuestions.slice() : getFilteredPool();
   if (!customQuestions && cfg.filter === 'smart' && !isSim) {
     // Repaso inteligente: se cogen las de mayor prioridad (desempate aleatorio) y luego se barajan
-    pool = shuffle(pool).sort((a, b) => reviewPriority(b) - reviewPriority(a)).slice(0, cfg.count);
+    const now = Date.now();
+    const prio = q => reviewPriority(getQStat(q.id), now);
+    pool = shuffle(pool).sort((a, b) => prio(b) - prio(a)).slice(0, cfg.count);
     if (shuffleQ) pool = shuffle(pool);
   } else {
     if (shuffleQ || isSim) pool = shuffle(pool);
@@ -744,10 +649,7 @@ function finishQuiz(timeUp = false) {
   });
 
   const total = session.items.length;
-  const rawScore = Math.max(0, ok - err * session.penalty);
-  const grade10 = total ? (rawScore / total) * 10 : 0;
-  const pct = Math.round((grade10 / 10) * 100);
-  const passed = grade10 >= 5;
+  const { grade10, pct, passed } = computeScore({ ok, err, total, penalty: session.penalty });
 
   const ring = document.getElementById('resRing');
   ring.style.setProperty('--pct', pct);
@@ -1035,7 +937,7 @@ function importProgressBackup(event) {
       const incoming = parsed && parsed.progress ? parsed.progress : parsed;
       if (!incoming || typeof incoming !== 'object') throw new Error('Formato inválido');
       // Merge incoming with current progress so nothing is lost
-      mergeProgress(incoming);
+      progress = mergeProgress(progress, incoming);
       saveProgress();
       renderHome();
       alert('✓ Progreso importado y fusionado correctamente.');
@@ -1046,10 +948,6 @@ function importProgressBackup(event) {
     }
   };
   reader.readAsText(file, 'utf-8');
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 // Keyboard shortcuts during quiz
