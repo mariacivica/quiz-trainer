@@ -160,8 +160,6 @@ export const en = {
   'menu.demoBankDesc': 'Replaces your questions with the sample ones.',
   'menu.groupAccount': 'Your account',
   'menu.groupQuestions': 'Questions',
-  'menu.importProgress': 'Import progress from a file',
-  'menu.importProgressDesc': 'For example, from another version of the app. It is added to your current progress.',
   'menu.reset': 'Delete all my progress',
   'menu.resetDesc': 'You start from scratch on all your devices. This cannot be undone.',
   'menu.signInDesc': 'To save your progress and use your own questions on all your devices.',
@@ -187,11 +185,6 @@ export const en = {
   'penalty.none': 'No penalty (like the real exam)',
   'penalty.quarter': 'Minus 0.25',
   'penalty.third': 'Minus 0.33',
-
-  'progressImport.badFormat': 'invalid format',
-  'progressImport.done': 'Progress imported: {count} questions merged with your current progress.',
-  'progressImport.done_one': 'Progress imported: 1 question merged with your current progress.',
-  'progressImport.failed': 'Could not read the progress file: {reason}',
 
   'quiz.announceCorrect': 'Correct answer.',
   'quiz.announceFlagged': 'Question flagged as doubt.',

@@ -42,7 +42,6 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 **Where is my data?** Your bank and your progress stay **in your browser**: nothing is uploaded anywhere.
 
 - Your questions and progress are saved in your Google Drive, so clearing the browser data or changing device loses nothing: sign in again and they come back.
-- Progress from another version of the app can be added with **My data** → **Import progress from a file**; it is merged with what is already there.
 - If you update your bank later, **keep the same `id` for each question** so its progress is kept.
 
 ### Create your bank with an AI assistant
@@ -185,7 +184,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 │   ├── views/               one module per screen (home, setup, quiz, results, bank, stats, nav), the data menu and the help
 │   ├── state.js             shared runtime state
 │   ├── progress-store.js    progress in localStorage
-│   ├── io.js                import/export of banks and progress backups
+│   ├── io.js                bank import, back to the sample bank and progress reset
 │   ├── auth-state.js        session state: signed out, signed in or local only
 │   ├── sync.js              Google Drive sync (button, automatic sync)
 │   ├── drive.js             minimal Drive client for the hidden app folder

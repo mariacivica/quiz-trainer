@@ -161,8 +161,6 @@ export const es = {
   'menu.demoBankDesc': 'Sustituye tus preguntas por las de ejemplo.',
   'menu.groupAccount': 'Tu cuenta',
   'menu.groupQuestions': 'Preguntas',
-  'menu.importProgress': 'Importar progreso desde un archivo',
-  'menu.importProgressDesc': 'Por ejemplo, de otra versión de la app. Se suma a tu progreso actual.',
   'menu.reset': 'Borrar todo mi progreso',
   'menu.resetDesc': 'Empiezas de cero en todos tus dispositivos. No se puede deshacer.',
   'menu.signInDesc': 'Para guardar tu progreso y usar tus propias preguntas en todos tus dispositivos.',
@@ -188,11 +186,6 @@ export const es = {
   'penalty.none': 'Sin penalización (como el examen real)',
   'penalty.quarter': 'Resta -0,25',
   'penalty.third': 'Resta -0,33',
-
-  'progressImport.badFormat': 'formato inválido',
-  'progressImport.done': 'Progreso importado: {count} preguntas fusionadas con el actual.',
-  'progressImport.done_one': 'Progreso importado: 1 pregunta fusionada con el actual.',
-  'progressImport.failed': 'No se pudo leer el archivo de progreso: {reason}',
 
   'quiz.announceCorrect': 'Respuesta correcta.',
   'quiz.announceFlagged': 'Pregunta marcada como duda.',

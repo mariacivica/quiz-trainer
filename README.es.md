@@ -42,7 +42,6 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 **¿Dónde están mis datos?** Tu banco y tu progreso se quedan **en tu navegador**: no se suben a ningún sitio.
 
 - Tus preguntas y tu progreso se guardan en tu Google Drive, así que borrar los datos del navegador o cambiar de dispositivo no hace perder nada: inicias sesión y vuelven.
-- El progreso de otra versión de la app se puede añadir con **Mis datos** → **Importar progreso desde un archivo**; se fusiona con lo que ya había.
 - Si más adelante actualizas tu banco, **mantén el mismo `id` en cada pregunta** para conservar su progreso.
 
 ### Crear el banco con un asistente de IA
@@ -185,7 +184,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 │   ├── views/               una vista por archivo (home, setup, quiz, results, bank, stats, nav), el menú de datos y la ayuda
 │   ├── state.js             estado compartido de la sesión
 │   ├── progress-store.js    progreso en localStorage
-│   ├── io.js                importar/exportar bancos y copias de progreso
+│   ├── io.js                importar bancos, volver al banco de ejemplo y reiniciar el progreso
 │   ├── auth-state.js        estado de la sesión: sin iniciar, iniciada o solo local
 │   ├── sync.js              sincronización con Google Drive (botón, sincronización automática)
 │   ├── drive.js             cliente mínimo de Drive para la carpeta oculta de la app
