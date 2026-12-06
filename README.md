@@ -1,8 +1,8 @@
 # Repasa · simulador de tests con repaso espaciado
 
-![CI](https://github.com/TU-USUARIO/simulador-tests/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mariacivica/simulador-tests/actions/workflows/ci.yml/badge.svg)
 
-**[Probar la demo →](https://TU-USUARIO.github.io/simulador-tests/)**
+**[Probar la demo →](https://mariacivica.github.io/simulador-tests/)**
 
 Aplicación web para preparar exámenes tipo test. Funciona en el navegador, sin dependencias, sin servidor y sin cuenta.
 
