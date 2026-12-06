@@ -14,10 +14,10 @@ document.addEventListener('keydown', e => {
   const item = state.session.items[state.session.idx];
   const maxO = item.options.length;
 
-  if (['1','2','3','4','5'].includes(key)) {
+  if (['1', '2', '3', '4', '5'].includes(key)) {
     const oi = parseInt(key) - 1;
     if (oi < maxO) selectOption(oi);
-  } else if (['a','b','c','d','e'].includes(key)) {
+  } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
     const oi = key.charCodeAt(0) - 97;
     if (oi < maxO) selectOption(oi);
   } else if (key === 'arrowright' || key === 'enter') {

@@ -1,8 +1,21 @@
 /* Reset, tipografía base, foco y animaciones. */
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-@keyframes pulse { 50% { opacity: 0.6; } }
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
 
 * {
   box-sizing: border-box;
@@ -15,8 +28,10 @@ body {
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
-  transition: background 0.25s, color 0.25s;
-  font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, 'Segoe UI', sans-serif;
+  transition:
+    background 0.25s,
+    color 0.25s;
+  font-family: Nunito, ui-rounded, 'SF Pro Rounded', system-ui, 'Segoe UI', sans-serif;
   font-weight: 600;
   font-size: 16px;
 }
@@ -48,7 +63,7 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-[tabindex="-1"]:focus {
+[tabindex='-1']:focus {
   outline: none;
 }
 
@@ -58,11 +73,13 @@ input:focus-visible {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+
   *::before {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+
   *::after {
     animation: none !important;
     transition: none !important;

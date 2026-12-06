@@ -15,7 +15,12 @@ export function h(tag, attrs = {}, ...children) {
     else if (key === 'style') el.style.cssText = value;
     else el.setAttribute(key, value === true ? '' : value);
   }
-  el.append(...children.flat().filter(c => c !== null && c !== undefined && c !== false).map(c => (c instanceof Node ? c : String(c))));
+  el.append(
+    ...children
+      .flat()
+      .filter(c => c !== null && c !== undefined && c !== false)
+      .map(c => (c instanceof Node ? c : String(c)))
+  );
   return el;
 }
 
@@ -47,5 +52,7 @@ export function announce(message) {
   if (!live) return;
   live.textContent = '';
   // Un pequeño retardo garantiza que se anuncie aunque el texto se repita
-  setTimeout(() => { live.textContent = message; }, 50);
+  setTimeout(() => {
+    live.textContent = message;
+  }, 50);
 }

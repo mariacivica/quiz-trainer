@@ -60,5 +60,7 @@ export function removeValue(key) {
 
 /** ¿El error es porque el almacenamiento está lleno? */
 export function isQuotaError(error) {
-  return !!error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22);
+  return (
+    !!error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22)
+  );
 }

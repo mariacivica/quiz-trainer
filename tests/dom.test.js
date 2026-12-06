@@ -10,7 +10,11 @@ describe('h()', () => {
   });
 
   it('aplica clase, dataset, atributos y omite valores vacíos', () => {
-    const el = h('button', { class: 'btn', dataset: { action: 'go-home' }, disabled: true, title: null, 'aria-label': 'Inicio' }, 'Ir');
+    const el = h(
+      'button',
+      { class: 'btn', dataset: { action: 'go-home' }, disabled: true, title: null, 'aria-label': 'Inicio' },
+      'Ir'
+    );
     expect(el.className).toBe('btn');
     expect(el.dataset.action).toBe('go-home');
     expect(el.hasAttribute('disabled')).toBe(true);

@@ -14,8 +14,15 @@ export function normalizeStat(st) {
 /** Devuelve el nuevo estado tras responder una pregunta. */
 export function applyAnswer(st, isCorrect, now) {
   const s = normalizeStat(st);
-  if (isCorrect) { s.ok++; s.last = 'ok'; s.streak++; }
-  else { s.err++; s.last = 'err'; s.streak = 0; }
+  if (isCorrect) {
+    s.ok++;
+    s.last = 'ok';
+    s.streak++;
+  } else {
+    s.err++;
+    s.last = 'err';
+    s.streak = 0;
+  }
   s.ts = now;
   return s;
 }

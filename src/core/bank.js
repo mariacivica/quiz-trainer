@@ -36,8 +36,7 @@ export function validateBank(bank) {
 
 /** Unidades de una asignatura en orden natural ("Unidad 2" antes que "Unidad 10"). */
 export function unitsOf(subj) {
-  return [...new Set(subj.questions.map(q => q.unit))]
-    .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+  return [...new Set(subj.questions.map(q => q.unit))].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
 }
 
 export function shortUnit(u) {

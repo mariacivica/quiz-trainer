@@ -7,8 +7,16 @@ import { goHome, toggleTheme } from './views/nav.js';
 import { openBank, renderBank, toggleBankAnswers } from './views/bank.js';
 import { openConfig, setCfgCount, setCfgFilter, setCfgMode, setCfgPenalty, setCfgTime } from './views/setup.js';
 import {
-  confirmExitQuiz, copyReports, goToQuestion, nextQuestion, prevQuestion,
-  reportCurrent, reportQuestion, selectOption, startQuiz, toggleFlagCurrent
+  confirmExitQuiz,
+  copyReports,
+  goToQuestion,
+  nextQuestion,
+  prevQuestion,
+  reportCurrent,
+  reportQuestion,
+  selectOption,
+  startQuiz,
+  toggleFlagCurrent
 } from './views/quiz.js';
 import { finishQuiz, renderReview, retryWrongQuestions } from './views/results.js';
 import { openStats, startSmartFromStats } from './views/stats.js';
@@ -56,7 +64,9 @@ const clickActions = {
   // Banco de preguntas
   'toggle-bank-answers': () => toggleBankAnswers(),
   'toggle-card-answers': el => el.closest('.bank-card').classList.toggle('hide-answers'),
-  'report-question': async el => { if (await reportQuestion(el.dataset.qid)) renderBank(); },
+  'report-question': async el => {
+    if (await reportQuestion(el.dataset.qid)) renderBank();
+  },
   'copy-reports': () => copyReports()
 };
 

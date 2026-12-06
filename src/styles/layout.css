@@ -116,21 +116,24 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 680px) {
+@media (width <= 680px) {
   .topbar {
     flex-wrap: wrap;
     position: static;
     padding: 12px 14px;
   }
+
   .topbar-actions {
     width: 100%;
     gap: 6px;
   }
+
   .topbar-actions .btn {
     flex: 1 1 auto;
     font-size: 0.76rem;
     padding: 6px 8px;
   }
+
   .container {
     padding: 18px 12px 48px;
   }

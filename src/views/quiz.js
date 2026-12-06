@@ -23,7 +23,9 @@ export function startQuiz(customQuestions = null) {
     // Repaso inteligente: se cogen las de mayor prioridad (desempate aleatorio) y luego se barajan
     const now = Date.now();
     const prio = q => reviewPriority(getQStat(q.id), now);
-    pool = shuffle(pool).sort((a, b) => prio(b) - prio(a)).slice(0, state.cfg.count);
+    pool = shuffle(pool)
+      .sort((a, b) => prio(b) - prio(a))
+      .slice(0, state.cfg.count);
     if (shuffleQ) pool = shuffle(pool);
   } else {
     if (shuffleQ || isSim) pool = shuffle(pool);
@@ -87,7 +89,10 @@ export function startTimer() {
   state.timerInterval = setInterval(update, 1000);
 }
 export function stopTimer() {
-  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
 }
 
 /** Pinta la pregunta actual. focus: 'stem' (al cambiar de pregunta), 'option' (tras responder) o 'none'. */
@@ -116,19 +121,27 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
   btnRep.classList.toggle('btn-attention', !!qst.reported);
 
   const locked = state.session.mode === 'study' && item.locked;
-  render('qOptions', item.options.map((opt, oIdx) => {
-    let cls = 'option-btn';
-    if (locked) cls += opt.isCorrect ? ' correct' : item.selectedIdx === oIdx ? ' wrong' : '';
-    else if (item.selectedIdx === oIdx) cls += ' selected';
-    return h('button', { type: 'button', class: cls, disabled: locked, dataset: { action: 'select-option', index: oIdx } },
-      h('span', { class: 'opt-letter', 'aria-hidden': 'true' }, LETTERS[oIdx]),
-      h('span', { class: 'sr-only' }, `Opción ${LETTERS[oIdx]}: `),
-      h('span', {}, opt.text),
-      locked && opt.isCorrect && h('span', { class: 'sr-only' }, ' (respuesta correcta)'),
-      locked && !opt.isCorrect && item.selectedIdx === oIdx && h('span', { class: 'sr-only' }, ' (tu respuesta, incorrecta)'),
-      !locked && item.selectedIdx === oIdx && h('span', { class: 'sr-only' }, ' (seleccionada)')
-    );
-  }));
+  render(
+    'qOptions',
+    item.options.map((opt, oIdx) => {
+      let cls = 'option-btn';
+      if (locked) cls += opt.isCorrect ? ' correct' : item.selectedIdx === oIdx ? ' wrong' : '';
+      else if (item.selectedIdx === oIdx) cls += ' selected';
+      return h(
+        'button',
+        { type: 'button', class: cls, disabled: locked, dataset: { action: 'select-option', index: oIdx } },
+        h('span', { class: 'opt-letter', 'aria-hidden': 'true' }, LETTERS[oIdx]),
+        h('span', { class: 'sr-only' }, `Opción ${LETTERS[oIdx]}: `),
+        h('span', {}, opt.text),
+        locked && opt.isCorrect && h('span', { class: 'sr-only' }, ' (respuesta correcta)'),
+        locked &&
+          !opt.isCorrect &&
+          item.selectedIdx === oIdx &&
+          h('span', { class: 'sr-only' }, ' (tu respuesta, incorrecta)'),
+        !locked && item.selectedIdx === oIdx && h('span', { class: 'sr-only' }, ' (seleccionada)')
+      );
+    })
+  );
 
   // Feedback box (Study mode)
   const fb = document.getElementById('qFeedback');
@@ -142,11 +155,18 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
     fb.className = 'feedback-box show ' + (chosen.isCorrect ? 'ok' : 'err');
     fbTitle.textContent = chosen.isCorrect ? '✓ ¡Respuesta correcta!' : '✗ Respuesta incorrecta';
     if (focus === 'option') {
-      announce(chosen.isCorrect ? 'Respuesta correcta.' : `Respuesta incorrecta. La correcta es la ${LETTERS[corrIdx]}: ${item.options[corrIdx].text}`);
+      announce(
+        chosen.isCorrect
+          ? 'Respuesta correcta.'
+          : `Respuesta incorrecta. La correcta es la ${LETTERS[corrIdx]}: ${item.options[corrIdx].text}`
+      );
     }
-    render(fbBody, chosen.isCorrect
-      ? 'Bien hecho, pregunta dominada.'
-      : ['La opción correcta es ', h('strong', {}, `${LETTERS[corrIdx]}) ${item.options[corrIdx].text}`)]);
+    render(
+      fbBody,
+      chosen.isCorrect
+        ? 'Bien hecho, pregunta dominada.'
+        : ['La opción correcta es ', h('strong', {}, `${LETTERS[corrIdx]}) ${item.options[corrIdx].text}`)]
+    );
     if (item.q.explanation) {
       render(fbExp, h('strong', {}, `${item.q.reference || 'Justificación'}:`), ` ${item.q.explanation}`);
       fbExp.hidden = false;
@@ -168,7 +188,9 @@ export function renderQuizQuestion({ focus = 'stem' } = {}) {
   if (focus === 'option' && item.selectedIdx !== null) {
     // En modo estudio las opciones quedan bloqueadas: el foco pasa a "Siguiente" (o "Finalizar")
     const target = locked
-      ? (isLast ? $('btnFinishQuiz') : $('btnNextQ'))
+      ? isLast
+        ? $('btnFinishQuiz')
+        : $('btnNextQ')
       : document.querySelector(`#qOptions [data-index="${item.selectedIdx}"]`);
     target?.focus({ preventScroll: true });
   }
@@ -227,16 +249,37 @@ export async function reportCurrent() {
 }
 export function copyReports() {
   const lines = [];
-  state.subjects.forEach(s => s.questions.forEach(q => {
-    const st = getQStat(q.id);
-    if (st.reported) lines.push(`[${q.id}] ${s.name} · ${q.unit} · ${q.category}\n${q.stem}\nAviso: ${st.reported}`);
-  }));
-  if (!lines.length) { toast('No hay avisos de error guardados.'); return; }
+  state.subjects.forEach(s =>
+    s.questions.forEach(q => {
+      const st = getQStat(q.id);
+      if (st.reported) lines.push(`[${q.id}] ${s.name} · ${q.unit} · ${q.category}\n${q.stem}\nAviso: ${st.reported}`);
+    })
+  );
+  if (!lines.length) {
+    toast('No hay avisos de error guardados.');
+    return;
+  }
   const text = 'Avisos de preguntas del simulador\n\n' + lines.join('\n\n');
-  const manualCopy = () => showTextDialog({ title: 'Copia los avisos', message: 'No se ha podido copiar automáticamente. Selecciona el texto y cópialo.', text });
-  if (!navigator.clipboard?.writeText) { manualCopy(); return; }
-  navigator.clipboard.writeText(text)
-    .then(() => toast(lines.length === 1 ? 'Aviso copiado. Pégalo en un mensaje para enviarlo.' : `${lines.length} avisos copiados. Pégalos en un mensaje para enviarlos.`, { type: 'success' }))
+  const manualCopy = () =>
+    showTextDialog({
+      title: 'Copia los avisos',
+      message: 'No se ha podido copiar automáticamente. Selecciona el texto y cópialo.',
+      text
+    });
+  if (!navigator.clipboard?.writeText) {
+    manualCopy();
+    return;
+  }
+  navigator.clipboard
+    .writeText(text)
+    .then(() =>
+      toast(
+        lines.length === 1
+          ? 'Aviso copiado. Pégalo en un mensaje para enviarlo.'
+          : `${lines.length} avisos copiados. Pégalos en un mensaje para enviarlos.`,
+        { type: 'success' }
+      )
+    )
     .catch(manualCopy);
 }
 
@@ -261,30 +304,47 @@ export function nextQuestion() {
 
 export function renderQuizMap() {
   let answered = 0;
-  render('qMapGrid', state.session.items.map((it, i) => {
-    if (it.selectedIdx !== null) answered++;
-    let cls = 'q-dot';
-    if (i === state.session.idx) cls += ' current';
-    if (getQStat(it.q.id).flagged) cls += ' flagged';
-    if (state.session.mode === 'study' && it.locked) cls += it.options[it.selectedIdx].isCorrect ? ' ok' : ' err';
-    else if (it.selectedIdx !== null) cls += ' answered';
-    const status = state.session.mode === 'study' && it.locked
-      ? (it.options[it.selectedIdx].isCorrect ? 'acertada' : 'fallada')
-      : (it.selectedIdx !== null ? 'respondida' : 'sin responder');
-    const flaggedTxt = getQStat(it.q.id).flagged ? ', marcada como duda' : '';
-    return h('button', {
-      type: 'button', class: cls, dataset: { action: 'go-to-question', index: i },
-      'aria-label': `Pregunta ${i + 1}: ${status}${flaggedTxt}`,
-      'aria-current': i === state.session.idx ? 'step' : null
-    }, i + 1);
-  }));
+  render(
+    'qMapGrid',
+    state.session.items.map((it, i) => {
+      if (it.selectedIdx !== null) answered++;
+      let cls = 'q-dot';
+      if (i === state.session.idx) cls += ' current';
+      if (getQStat(it.q.id).flagged) cls += ' flagged';
+      if (state.session.mode === 'study' && it.locked) cls += it.options[it.selectedIdx].isCorrect ? ' ok' : ' err';
+      else if (it.selectedIdx !== null) cls += ' answered';
+      const status =
+        state.session.mode === 'study' && it.locked
+          ? it.options[it.selectedIdx].isCorrect
+            ? 'acertada'
+            : 'fallada'
+          : it.selectedIdx !== null
+            ? 'respondida'
+            : 'sin responder';
+      const flaggedTxt = getQStat(it.q.id).flagged ? ', marcada como duda' : '';
+      return h(
+        'button',
+        {
+          type: 'button',
+          class: cls,
+          dataset: { action: 'go-to-question', index: i },
+          'aria-label': `Pregunta ${i + 1}: ${status}${flaggedTxt}`,
+          'aria-current': i === state.session.idx ? 'step' : null
+        },
+        i + 1
+      );
+    })
+  );
   document.getElementById('mapAnsweredInfo').textContent = `${answered}/${state.session.items.length}`;
 }
 
 export async function confirmExitQuiz() {
   const ok = await confirmDialog({
     title: '¿Salir del test?',
-    message: state.session?.mode === 'study' ? 'Las respuestas que ya has dado se han guardado.' : 'Se perderán las respuestas de este test: solo se guardan al entregarlo.',
+    message:
+      state.session?.mode === 'study'
+        ? 'Las respuestas que ya has dado se han guardado.'
+        : 'Se perderán las respuestas de este test: solo se guardan al entregarlo.',
     okText: 'Salir',
     cancelText: 'Seguir con el test'
   });

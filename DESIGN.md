@@ -4,21 +4,21 @@ Dirección: **colorido y cercano**, como una app de aprendizaje, pero con identi
 
 ## Color
 
-| Token | Claro | Oscuro | Rol |
-|---|---|---|---|
-| `--bg` | `#FFF8EE` | `#17141F` | Fondo de página (crema cálido) |
-| `--surface` | `#FFFFFF` | `#221E2C` | Tarjetas, preguntas |
-| `--surface-2` | `#FFF2E0` | `#2B2638` | Opciones, chips, campos |
-| `--border` | `#EEDFC9` | `#3A3449` | Bordes de 2px |
-| `--text` | `#2B2733` | `#F5F1EA` | Texto principal |
-| `--text-muted` | `#6F6878` | `#B3ABBE` | Texto secundario |
-| `--primary` | `#077468` | `#2CC9B2` | Botones principales, enlaces, selección |
-| `--primary-deep` | `#054E45` | `#1A9A87` | "Suelo" del botón (relieve) |
-| `--on-accent` | `#FFFFFF` | `#0F2A26` | Texto sobre colores de acción (botones, letra marcada) |
-| `--accent` (sol) | `#FFC23D` | `#FFC23D` | Racha, dudas marcadas, destacados |
-| `--success` | `#1F7A1D` | `#58D455` | Acierto |
-| `--danger` | `#BE2F38` | `#FF6B72` | Fallo |
-| `--warning` | `#8A5200` | `#FFB648` | Avisos, pendientes de repaso |
+| Token            | Claro     | Oscuro    | Rol                                                    |
+| ---------------- | --------- | --------- | ------------------------------------------------------ |
+| `--bg`           | `#FFF8EE` | `#17141F` | Fondo de página (crema cálido)                         |
+| `--surface`      | `#FFFFFF` | `#221E2C` | Tarjetas, preguntas                                    |
+| `--surface-2`    | `#FFF2E0` | `#2B2638` | Opciones, chips, campos                                |
+| `--border`       | `#EEDFC9` | `#3A3449` | Bordes de 2px                                          |
+| `--text`         | `#2B2733` | `#F5F1EA` | Texto principal                                        |
+| `--text-muted`   | `#6F6878` | `#B3ABBE` | Texto secundario                                       |
+| `--primary`      | `#077468` | `#2CC9B2` | Botones principales, enlaces, selección                |
+| `--primary-deep` | `#054E45` | `#1A9A87` | "Suelo" del botón (relieve)                            |
+| `--on-accent`    | `#FFFFFF` | `#0F2A26` | Texto sobre colores de acción (botones, letra marcada) |
+| `--accent` (sol) | `#FFC23D` | `#FFC23D` | Racha, dudas marcadas, destacados                      |
+| `--success`      | `#1F7A1D` | `#58D455` | Acierto                                                |
+| `--danger`       | `#BE2F38` | `#FF6B72` | Fallo                                                  |
+| `--warning`      | `#8A5200` | `#FFB648` | Avisos, pendientes de repaso                           |
 
 Asignaturas (se asignan en orden y se repiten): coral `#FF6B57`, cielo `#2E9CEB`, sol `#F0A21A`, frambuesa `#E2457A`.
 Contraste: todo el texto cumple WCAG AA (≥ 4,5:1) en claro y oscuro, comprobado con axe-core. En oscuro, el texto sobre colores de acción es oscuro (`--on-accent`), porque el blanco no llega al mínimo.

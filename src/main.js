@@ -16,10 +16,12 @@ let storageWarned = false;
 setStorageErrorHandler(error => {
   if (storageWarned) return;
   storageWarned = true;
-  toast(isQuotaError(error)
-    ? 'El almacenamiento del navegador está lleno: tu progreso no se está guardando. Descarga una copia con "Guardar progreso".'
-    : 'Este navegador no permite guardar datos (¿navegación privada?): tu progreso se perderá al cerrar. Descarga una copia con "Guardar progreso".',
-  { type: 'error', duration: 0 });
+  toast(
+    isQuotaError(error)
+      ? 'El almacenamiento del navegador está lleno: tu progreso no se está guardando. Descarga una copia con "Guardar progreso".'
+      : 'Este navegador no permite guardar datos (¿navegación privada?): tu progreso se perderá al cerrar. Descarga una copia con "Guardar progreso".',
+    { type: 'error', duration: 0 }
+  );
 });
 
 // Estado inicial
@@ -30,7 +32,10 @@ state.progress = loadProgress();
 
 bindEvents();
 if (!isStorageAvailable()) {
-  toast('Este navegador no permite guardar datos: el progreso solo durará mientras tengas la página abierta.', { type: 'error', duration: 0 });
+  toast('Este navegador no permite guardar datos: el progreso solo durará mientras tengas la página abierta.', {
+    type: 'error',
+    duration: 0
+  });
   storageWarned = true;
 }
 applyTheme(readString(THEME_KEY, 'light'));

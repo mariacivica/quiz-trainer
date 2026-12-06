@@ -11,7 +11,7 @@ export function isDue(st, now) {
   if (s.last === null) return false;
   if (s.last === 'err') return true;
   const days = REVIEW_DAYS[Math.min(s.streak || 1, REVIEW_DAYS.length - 1)];
-  return !s.ts || (now - s.ts) >= days * DAY_MS;
+  return !s.ts || now - s.ts >= days * DAY_MS;
 }
 
 /** Prioridad de repaso (más alto = antes): falladas > pendientes de repaso > nuevas > dominadas. */

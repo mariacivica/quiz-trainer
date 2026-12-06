@@ -32,7 +32,9 @@ describe('writeValue', () => {
   it('si el almacenamiento está lleno no lanza: devuelve false y avisa al manejador', () => {
     const handler = vi.fn();
     setStorageErrorHandler(handler);
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw quotaError(); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw quotaError();
+    });
     expect(writeValue('k', { a: 1 })).toBe(false);
     expect(handler).toHaveBeenCalledOnce();
     expect(isQuotaError(handler.mock.calls[0][0])).toBe(true);
@@ -42,7 +44,9 @@ describe('writeValue', () => {
 describe('isStorageAvailable', () => {
   it('detecta un almacenamiento bloqueado', () => {
     expect(isStorageAvailable()).toBe(true);
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('SecurityError'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
     expect(isStorageAvailable()).toBe(false);
   });
 });

@@ -33,7 +33,9 @@ describe('validateBank', () => {
 
 describe('unitsOf', () => {
   it('devuelve las unidades sin repetir y en orden natural', () => {
-    const subj = { questions: [{ unit: 'Unidad 10' }, { unit: 'Unidad 2' }, { unit: 'Unidad 2' }, { unit: 'Unidad 1' }] };
+    const subj = {
+      questions: [{ unit: 'Unidad 10' }, { unit: 'Unidad 2' }, { unit: 'Unidad 2' }, { unit: 'Unidad 1' }]
+    };
     expect(unitsOf(subj)).toEqual(['Unidad 1', 'Unidad 2', 'Unidad 10']);
   });
 

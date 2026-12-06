@@ -21,13 +21,19 @@ export function openConfig(subjId) {
 
   // Chips de unidades y tipos: al menos uno debe quedar seleccionado
   const countBy = (key, value) => subj.questions.filter(q => q[key] === value).length;
-  render('cfgUnits', unitsOf(subj).map(u => toggleChip(`${u} (${countBy('unit', u)})`, state.cfg.units, u)));
+  render(
+    'cfgUnits',
+    unitsOf(subj).map(u => toggleChip(`${u} (${countBy('unit', u)})`, state.cfg.units, u))
+  );
 
   // Si la asignatura solo tiene un tipo de pregunta, el filtro de tipos no aporta nada
   $('cfgCatGroup').dataset.single = allCats.length > 1 ? 'false' : 'true';
-  render('cfgCategories', allCats.length > 1
-    ? allCats.map(cat => toggleChip(`${cat} (${countBy('category', cat)})`, state.cfg.categories, cat))
-    : []);
+  render(
+    'cfgCategories',
+    allCats.length > 1
+      ? allCats.map(cat => toggleChip(`${cat} (${countBy('category', cat)})`, state.cfg.categories, cat))
+      : []
+  );
 
   setCfgFilter('all');
   setCfgMode(state.cfg.mode);
@@ -36,7 +42,15 @@ export function openConfig(subjId) {
 }
 
 function toggleChip(label, selectedSet, value) {
-  const chip = h('button', { type: 'button', class: 'chip' + (selectedSet.has(value) ? ' selected' : ''), 'aria-pressed': String(selectedSet.has(value)) }, label);
+  const chip = h(
+    'button',
+    {
+      type: 'button',
+      class: 'chip' + (selectedSet.has(value) ? ' selected' : ''),
+      'aria-pressed': String(selectedSet.has(value))
+    },
+    label
+  );
   chip.addEventListener('click', () => {
     if (selectedSet.has(value)) {
       if (selectedSet.size > 1) selectedSet.delete(value);
@@ -119,9 +133,17 @@ export function updateConfigSummary() {
   const penText = pen === 0 ? 'Sin penalización' : `-${pen.toFixed(2)} por fallo`;
   const modeText = { study: 'Estudio', exam: 'Examen', sim: 'Simulacro oficial' }[state.cfg.mode];
   const limit = getTimeLimit(actualCount);
-  const filterText = { all: 'Todas', smart: 'Repaso inteligente', unseen: 'Sin ver', unmastered: 'No dominadas', failed: 'Falladas', flagged: 'Marcadas' }[state.cfg.filter];
+  const filterText = {
+    all: 'Todas',
+    smart: 'Repaso inteligente',
+    unseen: 'Sin ver',
+    unmastered: 'No dominadas',
+    failed: 'Falladas',
+    flagged: 'Marcadas'
+  }[state.cfg.filter];
   const row = (label, value) => h('li', {}, h('span', {}, label), h('strong', {}, value));
-  render('cfgSummaryList',
+  render(
+    'cfgSummaryList',
     row('Unidades', [...state.cfg.units].map(shortUnit).join(', ')),
     row('Modo', modeText),
     state.cfg.mode !== 'sim' && row('Selección', filterText),

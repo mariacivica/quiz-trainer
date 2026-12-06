@@ -13,7 +13,11 @@
   text-decoration: none;
   border-radius: var(--radius-sm);
   font-weight: 800;
-  transition: transform .08s, box-shadow .08s, background .15s, border-color .15s;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .btn:disabled {
@@ -76,7 +80,10 @@
 .card {
   background: var(--surface);
   padding: 22px;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
   border: 2px solid var(--border);
   box-shadow: var(--shadow);
   border-radius: var(--radius);
@@ -217,7 +224,7 @@
   border-radius: 12px;
 }
 
-.toggle-row input[type="checkbox"] {
+.toggle-row input[type='checkbox'] {
   width: 18px;
   height: 18px;
   accent-color: var(--primary);
@@ -244,14 +251,19 @@
   font-weight: 600;
 }
 
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-btn:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
 .option-btn:hover:not(:disabled) {
   border-color: var(--primary);
   background: var(--primary-soft);
   transform: translateY(-1px);
-}
-
-.option-btn:disabled {
-  cursor: default;
 }
 
 .opt-letter {
@@ -398,6 +410,7 @@
   padding: 9px 0;
   border-bottom: 1px dashed var(--border);
   font-size: 0.86rem;
+
   --level-color: var(--border);
 }
 
@@ -446,11 +459,6 @@
   outline-offset: 2px;
 }
 
-.option-btn:focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 2px;
-}
-
 .chip:focus-visible {
   outline: 3px solid var(--sun);
   outline-offset: 2px;
@@ -479,7 +487,7 @@
   top: 3px;
   height: 3px;
   border-radius: 99px;
-  background: rgba(255,255,255,0.4);
+  background: rgb(255 255 255 / 40%);
 }
 
 .option-btn:active:not(:disabled) {
@@ -568,7 +576,7 @@ button.chip {
 }
 
 .app-dialog::backdrop {
-  background: rgba(23, 20, 31, 0.55);
+  background: rgb(23 20 31 / 55%);
 }
 
 .dialog-form {
@@ -632,14 +640,14 @@ button.chip {
   border: 1px solid var(--danger-border);
 }
 
-.stat-row[data-level="good"] {
+.stat-row[data-level='good'] {
   --level-color: var(--success);
 }
 
-.stat-row[data-level="mid"] {
+.stat-row[data-level='mid'] {
   --level-color: var(--warning);
 }
 
-.stat-row[data-level="low"] {
+.stat-row[data-level='low'] {
   --level-color: var(--danger);
 }

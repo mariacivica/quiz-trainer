@@ -12,7 +12,10 @@ function showModal(dialog) {
 }
 function hideModal(dialog) {
   if (typeof dialog.close === 'function') dialog.close();
-  else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
+  else {
+    dialog.removeAttribute('open');
+    dialog.dispatchEvent(new Event('close'));
+  }
 }
 
 /**
@@ -23,8 +26,12 @@ function hideModal(dialog) {
 export function toast(message, { type = 'info', duration = TOAST_MS[type] } = {}) {
   const container = $('toasts');
   const close = h('button', { type: 'button', class: 'toast-close', 'aria-label': 'Cerrar aviso' }, '×');
-  const el = h('div', { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' },
-    h('span', { class: 'toast-msg' }, message), close);
+  const el = h(
+    'div',
+    { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' },
+    h('span', { class: 'toast-msg' }, message),
+    close
+  );
   const remove = () => el.remove();
   close.addEventListener('click', remove);
   container.append(el);
@@ -36,7 +43,15 @@ export function toast(message, { type = 'info', duration = TOAST_MS[type] } = {}
  * Abre el diálogo de la app y resuelve con el botón pulsado (true = aceptar) y el valor del campo, si lo hay.
  * Usa <dialog> nativo: atrapa el foco, se cierra con Esc y devuelve el foco al elemento anterior.
  */
-function openDialog({ title, message = '', body = null, okText = 'Aceptar', cancelText = 'Cancelar', danger = false, focus = 'ok' }) {
+function openDialog({
+  title,
+  message = '',
+  body = null,
+  okText = 'Aceptar',
+  cancelText = 'Cancelar',
+  danger = false,
+  focus = 'ok'
+}) {
   const dialog = $('appDialog');
   const okBtn = $('appDialogOk');
   const cancelBtn = $('appDialogCancel');
@@ -68,7 +83,10 @@ function openDialog({ title, message = '', body = null, okText = 'Aceptar', canc
       event.preventDefault();
       finish(event.submitter !== cancelBtn);
     };
-    const onCancel = event => { event.preventDefault(); finish(false); };
+    const onCancel = event => {
+      event.preventDefault();
+      finish(false);
+    };
     // Si se cierra desde fuera (p. ej. se acaba el tiempo del examen), cuenta como cancelar
     const onClose = () => finish(false);
     form.addEventListener('submit', onSubmit);
@@ -76,7 +94,7 @@ function openDialog({ title, message = '', body = null, okText = 'Aceptar', canc
     dialog.addEventListener('close', onClose);
 
     showModal(dialog);
-    const target = focus === 'cancel' ? cancelBtn : (body?.querySelector('input, textarea') || okBtn);
+    const target = focus === 'cancel' ? cancelBtn : body?.querySelector('input, textarea') || okBtn;
     target.focus();
     if (target.select) target.select();
   });
@@ -98,7 +116,13 @@ export async function promptDialog({ title, message, label, placeholder = '', in
 
 /** Muestra un texto seleccionado para copiarlo a mano (cuando el portapapeles no está disponible). */
 export function showTextDialog({ title, message, text }) {
-  const field = h('textarea', { id: 'appDialogField', class: 'search-input dialog-field', rows: 8, readonly: true, 'aria-label': title });
+  const field = h('textarea', {
+    id: 'appDialogField',
+    class: 'search-input dialog-field',
+    rows: 8,
+    readonly: true,
+    'aria-label': title
+  });
   field.value = text;
   return openDialog({ title, message, body: field, okText: 'Cerrar', cancelText: null });
 }

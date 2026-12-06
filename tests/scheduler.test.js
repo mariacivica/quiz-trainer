@@ -39,10 +39,14 @@ describe('isDue', () => {
   });
 
   it.each([
-    [1, 0.5, false], [1, 1, true],
-    [2, 2, false], [2, 3, true],
-    [3, 6, false], [3, 7, true],
-    [4, 13, false], [4, 14, true],
+    [1, 0.5, false],
+    [1, 1, true],
+    [2, 2, false],
+    [2, 3, true],
+    [3, 6, false],
+    [3, 7, true],
+    [4, 13, false],
+    [4, 14, true],
     [9, 14, true]
   ])('racha %i, respondida hace %f días -> %s', (streak, days, expected) => {
     expect(isDue({ last: 'ok', streak, ts: daysAgo(days) }, NOW)).toBe(expected);
