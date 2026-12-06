@@ -12,15 +12,16 @@ Dirección: **colorido y cercano**, como una app de aprendizaje, pero con identi
 | `--border` | `#EEDFC9` | `#3A3449` | Bordes de 2px |
 | `--text` | `#2B2733` | `#F5F1EA` | Texto principal |
 | `--text-muted` | `#6F6878` | `#B3ABBE` | Texto secundario |
-| `--primary` | `#0B8676` | `#2CC9B2` | Botones principales, enlaces, selección |
-| `--primary-deep` | `#066557` | `#1A9A87` | "Suelo" del botón (relieve) |
+| `--primary` | `#077468` | `#2CC9B2` | Botones principales, enlaces, selección |
+| `--primary-deep` | `#054E45` | `#1A9A87` | "Suelo" del botón (relieve) |
+| `--on-accent` | `#FFFFFF` | `#0F2A26` | Texto sobre colores de acción (botones, letra marcada) |
 | `--accent` (sol) | `#FFC23D` | `#FFC23D` | Racha, dudas marcadas, destacados |
-| `--success` | `#2E9E2B` | `#58D455` | Acierto |
-| `--danger` | `#D63B43` | `#FF6B72` | Fallo |
-| `--warning` | `#B86E00` | `#FFB648` | Avisos, pendientes de repaso |
+| `--success` | `#1F7A1D` | `#58D455` | Acierto |
+| `--danger` | `#BE2F38` | `#FF6B72` | Fallo |
+| `--warning` | `#8A5200` | `#FFB648` | Avisos, pendientes de repaso |
 
 Asignaturas (se asignan en orden y se repiten): coral `#FF6B57`, cielo `#2E9CEB`, sol `#F0A21A`, frambuesa `#E2457A`.
-Contraste: texto sobre fondo ≥ 4,5:1; texto blanco sobre `--primary` ≈ 4,7:1.
+Contraste: todo el texto cumple WCAG AA (≥ 4,5:1) en claro y oscuro, comprobado con axe-core. En oscuro, el texto sobre colores de acción es oscuro (`--on-accent`), porque el blanco no llega al mínimo.
 
 ## Tipografía
 
@@ -45,3 +46,11 @@ Contraste: texto sobre fondo ≥ 4,5:1; texto blanco sobre `--primary` ≈ 4,7:1
 ## Iconos
 
 Un único set de iconos de línea en SVG (trazo 2px, estilo Lucide) para las asignaturas. Sin emojis en la interfaz.
+
+## Accesibilidad
+
+- Controles reales: chips y tarjetas de modo son `<button>` con `aria-pressed`; los grupos tienen `role="group"` y etiqueta.
+- Foco visible amarillo (`--sun`) en todos los elementos interactivos y enlace "Saltar al contenido".
+- Al cambiar de vista o de pregunta el foco se mueve a la vista o al enunciado; tras responder en modo estudio pasa a "Siguiente".
+- Región `aria-live` para anunciar la corrección, la nota y las dudas marcadas.
+- `prefers-reduced-motion`: sin animaciones ni transiciones.
