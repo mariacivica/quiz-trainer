@@ -83,7 +83,8 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 - **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
 - **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`).
 - **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
-- **Seguridad básica**: los textos de bancos importados se escapan antes de insertarse en el HTML y los ids se validan.
+- **Seguridad**: el contenido de los bancos importados nunca se inserta como HTML. Las vistas construyen el DOM con un pequeño helper (`h()` en `src/dom.js`) que añade el texto como nodos de texto, y los ids se validan al importar.
+- **Eventos por delegación**: sin `onclick` en el HTML. Cada elemento declara su acción con `data-action` y un único listener la resuelve (`src/actions.js`).
 
 ```
 ├── index.html               estructura y vistas
@@ -99,6 +100,8 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 │   ├── state.js             estado compartido de la sesión
 │   ├── progress-store.js    progreso en localStorage
 │   ├── io.js                importar/exportar bancos y copias de progreso
+│   ├── actions.js           delegación de eventos (data-action)
+│   ├── dom.js               helper h() para crear DOM de forma segura
 │   ├── keyboard.js          atajos de teclado
 │   ├── config.js            constantes
 │   ├── data/demo-bank.js    banco de ejemplo
@@ -112,7 +115,7 @@ Hay una plantilla en [`examples/banco-plantilla.json`](examples/banco-plantilla.
 
 - [x] Tests unitarios de la lógica y CI (integración continua) con GitHub Actions.
 - [x] Separar la aplicación en módulos ES y compilar con Vite.
-- [ ] Sustituir los `onclick` en línea por `addEventListener` y plantillas seguras.
+- [x] Sustituir los `onclick` en línea por delegación de eventos y el `innerHTML` por nodos del DOM.
 - [ ] Convertirla en PWA (aplicación web progresiva) instalable que funcione sin conexión.
 - [ ] Sincronización opcional entre dispositivos con un backend ligero.
 
