@@ -1,7 +1,7 @@
 {
-  "name": "repasa",
+  "name": "quiz-trainer",
   "version": "1.0.0",
-  "description": "Simulador de tests de estudio con repaso espaciado",
+  "description": "Study quiz app with spaced repetition, timed mock exams and importable question banks",
   "private": true,
   "type": "module",
   "scripts": {
@@ -46,5 +46,10 @@
       "prettier --write"
     ],
     "*.{html,md,json,yml}": "prettier --write"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariacivica/quiz-trainer.git"
+  },
+  "homepage": "https://mariacivica.github.io/quiz-trainer/"
 }
