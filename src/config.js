@@ -5,7 +5,7 @@ export const THEME_KEY = 'repasa_theme_v1';
 export const LANG_KEY = 'repasa_lang_v1';
 export const BANK_KEY = 'repasa_bank_v1';
 export const META_KEY = 'repasa_meta_v1'; // { resetAt, bankUpdatedAt }: needed to merge devices
-export const SYNC_KEY = 'repasa_sync_v1'; // { connected, lastSyncAt }
+export const SYNC_KEY = 'repasa_sync_v1'; // { connected, email, lastSyncAt }: the Google session
 export const START_KEY = 'repasa_start_v1'; // 'dismissed' once the getting started guide is hidden
 
 // Where the step-by-step guide to create a question bank lives (README in each language)
@@ -17,7 +17,9 @@ export const GUIDE_URLS = {
 // Google Drive sync. The client ID is public by design (it identifies the app, it is not a secret).
 // Leave it empty to hide the feature, e.g. in a fork without its own Google Cloud project.
 export const GOOGLE_CLIENT_ID = '108251634172-dks60qhdjmkvptl4ma53bkpt12e8cs3e.apps.googleusercontent.com';
-export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+// Only the app's hidden Drive folder and the e-mail address (to show who is signed in): both non-sensitive
+export const GOOGLE_SCOPES =
+  'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
 export const DRIVE_FILE_NAME = 'quiz-trainer-sync.json';
 
 export const SUBJECT_STYLES = [

@@ -3,7 +3,8 @@
 import { $ } from './dom.js';
 import { setLanguage } from './i18n/index.js';
 import { state } from './state.js';
-import { confirmResetAll, exportProgressBackup, importBankFile, importProgressBackup, resetToDemoBank } from './io.js';
+import { canSave } from './auth-state.js';
+import { confirmResetAll, importBankFile, importProgressBackup, resetToDemoBank } from './io.js';
 import { connectOrSync, disconnectSync } from './sync.js';
 import { goHome, toggleTheme } from './views/nav.js';
 import { bindDataMenu, closeDataMenu, toggleDataMenu } from './views/menu.js';
@@ -32,11 +33,11 @@ const clickActions = {
   'go-home': () => goHome(),
   'toggle-theme': () => toggleTheme(),
   'set-language': el => setLanguage(el.dataset.val),
-  'export-progress': () => exportProgressBackup(),
-  'pick-progress-file': () => $('importProgressFile').click(),
-  'pick-bank-file': () => $('importBankFile').click(),
+  // Own questions and progress need a signed-in account: otherwise these open Google sign-in
+  'pick-progress-file': () => (canSave() ? $('importProgressFile').click() : connectOrSync()),
+  'pick-bank-file': () => (canSave() ? $('importBankFile').click() : connectOrSync()),
   'reset-demo-bank': () => resetToDemoBank(),
-  'reset-progress': () => confirmResetAll(),
+  'reset-progress': () => canSave() && confirmResetAll(),
   'sync-drive': () => connectOrSync(),
   'disconnect-drive': () => disconnectSync(),
   'toggle-data-menu': () => toggleDataMenu(),

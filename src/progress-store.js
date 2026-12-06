@@ -7,6 +7,12 @@ import { state } from './state.js';
 import { readJSON, writeValue } from './storage.js';
 
 const changeListeners = new Set();
+let persist = true;
+
+/** Without signing in, answers count only for the current visit: nothing is written to the browser. */
+export function setPersistence(enabled) {
+  persist = enabled;
+}
 
 /** Registers a callback for local changes to the data (used by the Drive sync). */
 export function onLocalChange(fn) {
@@ -14,7 +20,8 @@ export function onLocalChange(fn) {
   return () => changeListeners.delete(fn);
 }
 
-function notifyLocalChange() {
+/** Tells the sync that local data changed (progress, question bank or a reset). */
+export function notifyLocalChange() {
   changeListeners.forEach(fn => fn());
 }
 
@@ -28,6 +35,7 @@ export function loadProgress() {
  * `silent` is for data that comes from the sync itself, so it does not trigger another sync.
  */
 export function saveProgress({ silent = false } = {}) {
+  if (!persist) return true;
   const ok = writeValue(STORAGE_KEY, state.progress);
   if (!silent) notifyLocalChange();
   return ok;

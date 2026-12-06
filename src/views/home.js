@@ -6,15 +6,21 @@ import { t } from '../i18n/index.js';
 import { countDue, getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { renderGettingStarted } from './help.js';
+import { getAuthMode } from '../auth-state.js';
 
 /** Title above the subjects: makes it obvious when they are only sample questions. */
 function renderSubjectsHead() {
   const sample = !state.isCustomBank;
+  const signedOut = getAuthMode() === 'out';
   $('subjectsTitle').textContent = sample ? t('home.sampleTitle') : t('home.mineTitle');
-  $('subjectsHint').textContent = t('home.sampleHint');
+  $('subjectsHint').textContent = signedOut ? t('home.sampleHintSignedOut') : t('home.sampleHint');
   $('subjectsHint').hidden = !sample;
-  $('subjectsLoadBtn').textContent = t('home.useMine');
-  $('subjectsLoadBtn').hidden = !sample;
+  const btn = $('subjectsLoadBtn');
+  btn.textContent = signedOut ? t('account.signIn') : t('home.useMine');
+  btn.dataset.action = signedOut ? 'sync-drive' : 'pick-bank-file';
+  btn.classList.toggle('btn-primary', signedOut);
+  btn.classList.toggle('btn-secondary', !signedOut);
+  btn.hidden = !sample;
 }
 
 export function renderHome() {

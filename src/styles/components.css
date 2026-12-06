@@ -812,3 +812,35 @@ button.chip {
   font-weight: 700;
   align-self: center;
 }
+
+.data-menu-account {
+  margin: 2px 10px 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.data-menu-account strong {
+  display: block;
+  color: var(--text);
+}
+
+/* Mobile: the "My data" menu opens below the whole header, full width.
+   Kept here, after the base menu rules, so it wins in the cascade. */
+@media (width <= 680px) {
+  .data-menu-wrap {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .data-menu-wrap > .btn {
+    width: 100%;
+  }
+
+  .data-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+}

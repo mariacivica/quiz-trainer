@@ -22,8 +22,8 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 - **Browsable bank**: search, hideable answers and error reports on questions that can be copied and shared.
 - **Importable banks**: the format is validated and errors are explained clearly.
 - **Spanish and English**: Spanish by default, with an ES / EN switch in the header. The choice is remembered, and the sample bank is available in both languages with shared progress.
-- **Saved progress** in `localStorage`, with JSON export and import. Imported progress is merged without losing data. If the browser cannot save (full storage or private browsing), the app says so instead of silently losing progress.
-- **Sync across devices with Google Drive** (optional): sign in with Google and your progress and imported bank are kept in step between your computer and your phone. See [Sync with Google Drive](#sync-with-google-drive).
+- **Try it without an account, save with Google**: anyone can practise with the sample questions straight away. Signing in with Google saves your progress and your own questions in your Google Drive and keeps them in step between your computer and your phone. See [Accounts and sync](#accounts-and-sync-with-google-drive).
+- **Visible storage errors**: if the browser cannot save (full storage or private browsing), the app says so instead of silently losing progress.
 - **Made for non-technical people**: a getting started guide on the home screen, a **Help** dialog with frequent questions, and a **My data** menu where every option explains what it does.
 - **No `alert`/`confirm`/`prompt`**: custom toasts and native `<dialog>` modals, accessible and styled like the app.
 - **Accessible**: fully usable with keyboard and screen reader (`aria-pressed` toggles, `aria-live` announcements, focus management, skip link), WCAG AA (Web Content Accessibility Guidelines) contrast in light and dark themes, and `prefers-reduced-motion` support. Audited with axe-core: 0 issues on every view.
@@ -31,7 +31,7 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 
 ## Use your own questions (no coding needed)
 
-1. **Open the app**: [live demo](https://mariacivica.github.io/quiz-trainer/). Nothing to install.
+1. **Open the app**: [live demo](https://mariacivica.github.io/quiz-trainer/). Nothing to install. Press **Sign in with Google**: your own questions need an account so they are saved in your Drive.
 2. **Download the template**: in the app, open **My data** → **Download the question template** (or open [`examples/bank-template.json`](examples/bank-template.json) here and click **Download raw file**).
 3. **Fill it in** with your subjects and questions, in one of two ways:
    - Edit the file with any text editor (Notepad, VS Code…) following the [format below](#question-bank-format).
@@ -41,8 +41,8 @@ I built it to prepare the mid-term exams of my master's degree: I needed somethi
 
 **Where is my data?** Your bank and your progress stay **in your browser**: nothing is uploaded anywhere.
 
-- Progress is saved per browser and device. To move it to another computer or browser, connect Google Drive (see below) or use **My data** → **Download a backup** and **Restore a backup** on the other one. Loading merges it with what is already there, so nothing is lost.
-- Clearing the browser data deletes the bank and the progress, so keep a backup with **My data** → **Download a backup** or connect Google Drive.
+- Your questions and progress are saved in your Google Drive, so clearing the browser data or changing device loses nothing: sign in again and they come back.
+- Progress from another version of the app can be added with **My data** → **Import progress from a file**; it is merged with what is already there.
 - If you update your bank later, **keep the same `id` for each question** so its progress is kept.
 
 ### Create your bank with an AI assistant
@@ -78,18 +78,18 @@ QUESTIONS:
 
 Always review the result before studying with it: an AI can make mistakes, especially with the correct answers.
 
-## Sync with Google Drive
+## Accounts and sync with Google Drive
 
-Open **My data** → **Sync with Google Drive** (or the button in the getting started guide) and sign in with Google. From then on:
-
-- Your progress and your imported bank are saved in a **hidden app folder in your own Google Drive** (`appDataFolder`). Only this app can see it; it does not appear among your files, and nothing goes to any other server.
-- On another device, open the demo, open **My data** → **Sync with Google Drive** and everything appears, including your own question bank.
-- Each answer syncs a few seconds later. Without a connection the app keeps working and syncs on the next click.
+- **Without an account** you can practise with the sample questions; answers are not saved.
+- **Sign in with Google** to use your own questions and keep your progress. Everything is saved in a **hidden app folder in your own Google Drive** (`appDataFolder`): only this app can see it, it does not appear among your files, and there is no other server. The account e-mail is shown in **My data** so you know who is signed in.
+- **On another device**, sign in with the same account and your questions and progress appear.
+- Each answer syncs a few seconds later. Without a connection the app keeps working and syncs on the next click. The Google session lasts about an hour; after that, one click on the sync button continues.
 - Merging is done per question: the highest correct/wrong counts and the most recent result win. A progress reset or a newly imported bank on one device reaches the others too.
+- **Sign out** removes the data from that device; it stays in your Drive. See the [privacy policy](https://mariacivica.github.io/quiz-trainer/privacy.html).
 
-Limits: Google sign-in needs a real web address, so sync is not available when you open the HTML file with a double click. The Google session lasts about an hour; after that, one click on the button signs you in again.
+Google sign-in needs a real web address, so when the built HTML file is opened with a double click the app falls back to saving only in that browser.
 
-**In a fork**, the feature stays hidden until you set your own `GOOGLE_CLIENT_ID` in `src/config.js`: create a project in Google Cloud, enable the Google Drive API, configure the OAuth consent screen and create an OAuth client of type _Web application_ with your site as an authorised JavaScript origin. The app only asks for the `drive.appdata` scope, which Google classifies as non-sensitive, so no app review is needed.
+**In a fork**, set your own `GOOGLE_CLIENT_ID` in `src/config.js` (without it, the app saves only in the browser): create a project in Google Cloud, enable the Google Drive API, configure the OAuth consent screen and create an OAuth client of type _Web application_ with your site as an authorised JavaScript origin. The app only asks for `drive.appdata` and `userinfo.email`, which Google classifies as non-sensitive, so it can be published without an app review.
 
 ## Development
 
@@ -163,7 +163,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 
 - **HTML, CSS and JavaScript without frameworks**, organised in ES modules and bundled with **Vite** into a single HTML file that works offline.
 - **State in `localStorage`** with versioned keys (`repasa_progress_v1`, `repasa_bank_v1`, `repasa_lang_v1`).
-- **Local-first sync**: Google Drive is an optional copy, never the source of truth. The merge is pure, tested logic (`src/core/sync.js`); the Drive client uses plain `fetch` (`src/drive.js`) and the access token lives only in memory.
+- **Local-first sync**: the app always works from `localStorage` and Google Drive is the copy that travels between devices. The merge is pure, tested logic (`src/core/sync.js`); the Drive client uses plain `fetch` (`src/drive.js`) and the access token lives only in memory.
 - **Small i18n layer** (`src/i18n/`): static markup uses `data-i18n` attributes and dynamic views call `t()`. Switching language re-renders the current view in place, even in the middle of a test.
 - **Documented design system** in [`DESIGN.md`](DESIGN.md): colour tokens with their roles, typography, spacing and components for light and dark themes.
 - **Layered CSS** (`src/styles/`): each selector is defined once and there are no inline styles except data-driven widths (progress bars). Visibility is handled with the `hidden` attribute.
@@ -186,6 +186,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 │   ├── state.js             shared runtime state
 │   ├── progress-store.js    progress in localStorage
 │   ├── io.js                import/export of banks and progress backups
+│   ├── auth-state.js        session state: signed out, signed in or local only
 │   ├── sync.js              Google Drive sync (button, automatic sync)
 │   ├── drive.js             minimal Drive client for the hidden app folder
 │   ├── google-auth.js       Google sign-in (Google Identity Services)
@@ -199,6 +200,7 @@ There is a template in [`examples/bank-template.json`](examples/bank-template.js
 │   └── styles/              layered CSS: tokens, base, layout, components, views, utilities
 ├── tests/                   unit tests (Vitest)
 ├── examples/                bank template
+├── public/privacy.html      privacy policy linked from the Google consent screen
 └── DESIGN.md                design system
 ```
 

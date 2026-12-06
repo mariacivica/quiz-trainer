@@ -34,6 +34,16 @@
         <button class="btn btn-secondary btn-sm" id="btnHomeNav" data-action="go-home" hidden data-i18n="nav.home">
           Inicio
         </button>
+        <button
+          class="btn btn-primary btn-sm"
+          id="btnSignIn"
+          data-action="sync-drive"
+          data-show="out"
+          hidden
+          data-i18n="account.signIn"
+        >
+          Iniciar sesión con Google
+        </button>
         <button class="btn btn-secondary btn-sm btn-sync" id="btnSync" data-action="sync-drive" hidden>
           Sincronizar Drive
         </button>
@@ -49,21 +59,25 @@
             <span data-i18n="menu.button">Mis datos</span> <span aria-hidden="true">▾</span>
           </button>
           <div class="data-menu" id="dataMenu" hidden>
-            <p class="data-menu-group" id="menuSyncGroup" data-i18n="menu.groupSync">En todos tus dispositivos</p>
-            <button type="button" class="data-menu-item" id="menuSyncConnect" data-action="sync-drive">
-              <span class="data-menu-title" data-i18n="menu.syncConnect">Sincronizar con Google Drive</span>
-              <span class="data-menu-desc" data-i18n="menu.syncConnectDesc"
-                >Tu progreso y tus preguntas, también en el móvil.</span
+            <p class="data-menu-group" data-show="in out" data-i18n="menu.groupAccount">Tu cuenta</p>
+            <button type="button" class="data-menu-item" data-show="out" data-action="sync-drive">
+              <span class="data-menu-title" data-i18n="account.signIn">Iniciar sesión con Google</span>
+              <span class="data-menu-desc" data-i18n="menu.signInDesc"
+                >Para guardar tu progreso y usar tus propias preguntas en todos tus dispositivos.</span
               >
             </button>
-            <button type="button" class="data-menu-item" id="menuSyncDisconnect" hidden data-action="disconnect-drive">
-              <span class="data-menu-title" data-i18n="menu.syncDisconnect">Desconectar Google Drive</span>
-              <span class="data-menu-desc" data-i18n="menu.syncDisconnectDesc"
-                >Este dispositivo deja de sincronizar. No se borra nada.</span
+            <p class="data-menu-account" data-show="in">
+              <span data-i18n="account.signedInAs">Sesión iniciada como</span>
+              <strong data-account-email></strong>
+            </p>
+            <button type="button" class="data-menu-item" data-show="in" data-action="disconnect-drive">
+              <span class="data-menu-title" data-i18n="account.signOut">Cerrar sesión</span>
+              <span class="data-menu-desc" data-i18n="menu.signOutDesc"
+                >Tus datos siguen en tu Google Drive y se quitan de este dispositivo.</span
               >
             </button>
             <p class="data-menu-group" data-i18n="menu.groupQuestions">Preguntas</p>
-            <button type="button" class="data-menu-item" data-action="pick-bank-file">
+            <button type="button" class="data-menu-item" data-show="in local" data-action="pick-bank-file">
               <span class="data-menu-title" data-i18n="menu.useMyQuestions">Usar mis propias preguntas</span>
               <span class="data-menu-desc" data-i18n="menu.useMyQuestionsDesc"
                 >Carga un archivo .json con tus preguntas.</span
@@ -81,21 +95,18 @@
                 >Un archivo de ejemplo para escribir las tuyas.</span
               >
             </button>
-            <p class="data-menu-group" data-i18n="menu.groupBackup">Copia de seguridad en un archivo</p>
-            <button type="button" class="data-menu-item" data-action="export-progress">
-              <span class="data-menu-title" data-i18n="menu.backup">Descargar copia de seguridad</span>
-              <span class="data-menu-desc" data-i18n="menu.backupDesc">Guarda tu progreso en un archivo.</span>
-            </button>
-            <button type="button" class="data-menu-item" data-action="pick-progress-file">
-              <span class="data-menu-title" data-i18n="menu.restore">Restaurar una copia</span>
-              <span class="data-menu-desc" data-i18n="menu.restoreDesc"
-                >Recupera tu progreso desde un archivo y lo suma al actual.</span
+            <button type="button" class="data-menu-item" data-show="in local" data-action="pick-progress-file">
+              <span class="data-menu-title" data-i18n="menu.importProgress">Importar progreso desde un archivo</span>
+              <span class="data-menu-desc" data-i18n="menu.importProgressDesc"
+                >Por ejemplo, de otra versión de la app. Se suma a tu progreso actual.</span
               >
             </button>
-            <div class="data-menu-sep" role="separator"></div>
-            <button type="button" class="data-menu-item is-danger" data-action="reset-progress">
+            <div class="data-menu-sep" role="separator" data-show="in local"></div>
+            <button type="button" class="data-menu-item is-danger" data-show="in local" data-action="reset-progress">
               <span class="data-menu-title" data-i18n="menu.reset">Borrar todo mi progreso</span>
-              <span class="data-menu-desc" data-i18n="menu.resetDesc">Empiezas de cero. No se puede deshacer.</span>
+              <span class="data-menu-desc" data-i18n="menu.resetDesc"
+                >Empiezas de cero en todos tus dispositivos. No se puede deshacer.</span
+              >
             </button>
           </div>
           <input type="file" id="importProgressFile" accept=".json,application/json" hidden />
@@ -143,7 +154,8 @@
             <h2 data-i18n="home.title">Entrena por asignatura</h2>
             <p data-i18n="home.intro">
               Practica con tests por unidades, haz simulacros cronometrados y deja que el repaso espaciado te traiga de
-              vuelta lo que más fallas. Importa tu propio banco de preguntas en JSON: se queda en tu navegador.
+              vuelta lo que más fallas. Inicia sesión con Google para usar tus propias preguntas y tenerlas en todos tus
+              dispositivos.
             </p>
           </div>
           <div class="hero-stats" id="globalStats"></div>
@@ -164,16 +176,47 @@
             <li class="start-step">
               <span class="start-num" aria-hidden="true">1</span>
               <div>
-                <h3 data-i18n="start.step1.title">Elige tus preguntas</h3>
+                <h3 data-i18n="start.step1.title">Pruébala sin cuenta</h3>
                 <p data-i18n="start.step1.text">
-                  Prueba con las preguntas de ejemplo de abajo o carga las tuyas desde un archivo .json.
+                  Practica con las asignaturas de ejemplo de abajo. Sin iniciar sesión, tu progreso no se guarda.
+                </p>
+              </div>
+            </li>
+            <li class="start-step" data-show="in out">
+              <span class="start-num" aria-hidden="true">2</span>
+              <div>
+                <h3 data-i18n="start.step2.title">Inicia sesión con Google</h3>
+                <p data-i18n="start.step2.text">
+                  Tu progreso se guarda en tu propio Google Drive y lo tienes en todos tus dispositivos.
+                </p>
+                <div class="start-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-action="sync-drive"
+                    data-show="out"
+                    data-i18n="account.signIn"
+                  >
+                    Iniciar sesión con Google
+                  </button>
+                  <p class="start-done" data-show="in" data-i18n="start.step2.done">Sesión iniciada ✓</p>
+                </div>
+              </div>
+            </li>
+            <li class="start-step">
+              <span class="start-num" aria-hidden="true">3</span>
+              <div>
+                <h3 data-i18n="start.step3.title">Usa tus propias preguntas</h3>
+                <p data-i18n="start.step3.text">
+                  Carga un archivo .json con tus preguntas, por ejemplo de una asignatura o de unas oposiciones.
                 </p>
                 <div class="start-actions">
                   <button
                     type="button"
                     class="btn btn-primary btn-sm"
                     data-action="pick-bank-file"
-                    data-i18n="start.step1.load"
+                    data-show="in local"
+                    data-i18n="start.step3.load"
                   >
                     Usar mis preguntas
                   </button>
@@ -182,43 +225,9 @@
                     class="btn btn-secondary btn-sm"
                     data-action="open-help"
                     data-val="questions"
-                    data-i18n="start.step1.how"
+                    data-i18n="start.step3.how"
                   >
                     ¿Cómo preparo el archivo?
-                  </button>
-                </div>
-              </div>
-            </li>
-            <li class="start-step">
-              <span class="start-num" aria-hidden="true">2</span>
-              <div>
-                <h3 data-i18n="start.step2.title">Practica</h3>
-                <p data-i18n="start.step2.text">
-                  Pulsa «Practicar» en una asignatura y elige unidades y modo. La app recuerda lo que fallas y te lo
-                  vuelve a preguntar en los días siguientes.
-                </p>
-              </div>
-            </li>
-            <li class="start-step">
-              <span class="start-num" aria-hidden="true">3</span>
-              <div>
-                <h3 data-i18n="start.step3.title">Llévalo a todos tus dispositivos</h3>
-                <p id="startSyncText" data-i18n="start.step3.text">
-                  Conecta Google Drive y tu progreso y tus preguntas estarán también en el móvil.
-                </p>
-                <p id="startBackupText" data-i18n="start.step3.backup" hidden>
-                  Tu progreso se guarda en este navegador. Para pasarlo a otro, usa «Mis datos» → «Descargar copia de
-                  seguridad».
-                </p>
-                <div class="start-actions">
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-sm"
-                    id="startSyncBtn"
-                    data-action="sync-drive"
-                    data-i18n="start.step3.connect"
-                  >
-                    Conectar Google Drive
                   </button>
                 </div>
               </div>

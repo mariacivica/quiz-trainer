@@ -1,11 +1,11 @@
 // Import/export: question banks and progress backups
 import { DEMO_BANKS } from './data/demo-bank.js';
-import { BANK_KEY, STORAGE_KEY } from './config.js';
+import { BANK_KEY } from './config.js';
 import { BankValidationError, validateBank } from './core/bank.js';
 import { mergeProgress } from './core/progress.js';
-import { saveProgress, writeMeta } from './progress-store.js';
+import { notifyLocalChange, saveProgress, writeMeta } from './progress-store.js';
 import { state } from './state.js';
-import { t } from './i18n/index.js';
+import { getLanguage, t } from './i18n/index.js';
 import { confirmDialog, toast } from './feedback.js';
 import { isQuotaError, readJSON, removeValue } from './storage.js';
 import { renderHome } from './views/home.js';
@@ -34,6 +34,18 @@ export function describeImportError(err) {
   return err.message;
 }
 
+/**
+ * Switches the active bank without reloading the page, so the Google session is kept
+ * and the change is uploaded to Drive right away.
+ */
+function useBank(subjects, custom) {
+  state.subjects = subjects;
+  state.isCustomBank = custom;
+  document.dispatchEvent(new CustomEvent('bankchange'));
+  goHome();
+  notifyLocalChange();
+}
+
 export function importBankFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -49,7 +61,8 @@ export function importBankFile(event) {
         throw new Error(t(isQuotaError(error) ? 'import.tooLarge' : 'import.storageBlocked'), { cause: error });
       }
       writeMeta({ bankUpdatedAt: Date.now() }); // the newest bank wins when syncing devices
-      location.reload();
+      useBank(bank, true);
+      toast(t('import.done', { count: bank.length }), { type: 'success' });
     })
     .catch(err => {
       toast(t('import.failed', { reason: describeImportError(err) }), { type: 'error' });
@@ -68,7 +81,7 @@ export async function resetToDemoBank() {
   if (!ok) return;
   removeValue(BANK_KEY);
   writeMeta({ bankUpdatedAt: Date.now() });
-  location.reload();
+  useBank(loadDemoBank(getLanguage()), false);
 }
 
 export async function confirmResetAll() {
@@ -84,25 +97,6 @@ export async function confirmResetAll() {
   saveProgress();
   goHome();
   toast(t('resetAll.done'), { type: 'success' });
-}
-
-export function exportProgressBackup() {
-  const payload = {
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    storageKey: STORAGE_KEY,
-    progress: state.progress
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const d = new Date().toISOString().slice(0, 10);
-  a.href = url;
-  a.download = `repasa-progress-${d}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 export function importProgressBackup(event) {

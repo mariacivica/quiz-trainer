@@ -71,9 +71,14 @@ function helpBody() {
     faq('help-devices', t('help.devices.q'), t('help.devices.a1'), t('help.devices.a2')),
     faq('help-review', t('help.review.q'), t('help.review.a1'), t('help.review.a2')),
     h(
-      'button',
-      { type: 'button', class: 'btn btn-secondary btn-sm', dataset: { action: 'show-start' } },
-      t('help.showStart')
+      'div',
+      { class: 'start-actions' },
+      h(
+        'button',
+        { type: 'button', class: 'btn btn-secondary btn-sm', dataset: { action: 'show-start' } },
+        t('help.showStart')
+      ),
+      h('a', { href: './privacy.html', target: '_blank', rel: 'noopener' }, t('help.privacy'))
     )
   );
 }

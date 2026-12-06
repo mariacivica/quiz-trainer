@@ -2,6 +2,11 @@
 export const es = {
   'a11y.skip': 'Saltar al contenido',
 
+  'account.google': 'tu cuenta de Google',
+  'account.signIn': 'Iniciar sesión con Google',
+  'account.signOut': 'Cerrar sesión',
+  'account.signedInAs': 'Sesión iniciada como',
+
   'app.description':
     'Simulador de tests de estudio con repaso espaciado, simulacros cronometrados y bancos de preguntas importables.',
   'app.importedBank': 'Banco importado · {count} asignaturas',
@@ -79,12 +84,13 @@ export const es = {
 
   'help.button': 'Ayuda',
   'help.devices.a1':
-    'Con Google Drive: en «Mis datos» pulsa «Sincronizar con Google Drive» en los dos dispositivos con la misma cuenta. Tus preguntas y tu progreso aparecen solos.',
+    'Inicia sesión con la misma cuenta de Google en el otro dispositivo: tus preguntas y tu progreso aparecen solos.',
   'help.devices.a2':
-    'Sin Drive: en «Mis datos» pulsa «Descargar copia de seguridad», pasa el archivo al otro dispositivo y allí pulsa «Restaurar una copia».',
+    'Al cerrar sesión, tus datos se quitan de ese dispositivo pero siguen en tu Drive. La sesión de Google dura alrededor de una hora; después, un clic en el botón de sincronizar basta para seguir.',
   'help.devices.q': '¿Cómo sigo en el móvil o en otro ordenador?',
+  'help.privacy': 'Política de privacidad',
   'help.questions.a1':
-    'Necesitas un archivo .json con tus preguntas. Descarga la plantilla, sustituye los ejemplos por las tuyas y cárgalo en «Mis datos» → «Usar mis propias preguntas».',
+    'Necesitas un archivo .json con tus preguntas. Descarga la plantilla, sustituye los ejemplos por las tuyas y, con la sesión iniciada, cárgalo en «Mis datos» → «Usar mis propias preguntas».',
   'help.questions.a2':
     'Si tienes tus apuntes o un PDF (documento) de preguntas, puedes pedirle a una IA que te prepare el archivo con el prompt de la guía.',
   'help.questions.guide': 'Ver la guía paso a paso (con el prompt para la IA)',
@@ -94,9 +100,9 @@ export const es = {
     'El repaso espaciado te vuelve a preguntar cada pregunta al cabo de 1, 3, 7 o 14 días según cuántas veces seguidas la aciertes; las falladas vuelven el mismo día.',
   'help.review.q': '¿Qué significan «dominada» y «para repasar hoy»?',
   'help.saved.a1':
-    'En este navegador, automáticamente, cada vez que respondes. No hace falta pulsar nada para guardar.',
+    'Al iniciar sesión con Google, cada respuesta se guarda en este dispositivo y, unos segundos después, en una carpeta privada de tu Google Drive que solo ve esta app. No hay ningún otro servidor.',
   'help.saved.a2':
-    'Si conectas Google Drive (en «Mis datos»), también se guarda en una carpeta privada de tu Drive que solo ve esta app, y así puedes seguir en otro dispositivo.',
+    'Sin iniciar sesión puedes probar las asignaturas de ejemplo, pero tus respuestas se pierden al recargar o cerrar la página.',
   'help.saved.q': '¿Dónde se guarda mi progreso?',
   'help.showStart': 'Ver otra vez la guía de inicio',
   'help.title': 'Ayuda',
@@ -107,13 +113,15 @@ export const es = {
   'home.failed': '{count} falladas',
   'home.failed_one': '{count} fallada',
   'home.intro':
-    'Practica con tests por unidades, haz simulacros cronometrados y deja que el repaso espaciado te traiga de vuelta lo que más fallas. Importa tu propio banco de preguntas en JSON: se queda en tu navegador.',
+    'Practica con tests por unidades, haz simulacros cronometrados y deja que el repaso espaciado te traiga de vuelta lo que más fallas. Inicia sesión con Google para usar tus propias preguntas y tenerlas en todos tus dispositivos.',
   'home.mastery': 'Dominio: {done} / {total}',
   'home.masteryOf': 'Dominio de {name}',
   'home.mineTitle': 'Tus asignaturas',
   'home.practice': 'Practicar',
   'home.sampleBadge': 'Ejemplo',
   'home.sampleHint': 'Son para probar la app. Cuando cargues las tuyas, sustituirán a estas.',
+  'home.sampleHintSignedOut':
+    'Son para probar la app. Sin iniciar sesión tu progreso no se guarda; inicia sesión para usar tus propias preguntas.',
   'home.sampleTitle': 'Preguntas de ejemplo',
   'home.statAccuracy': 'Precisión global',
   'home.statDue': 'Para repasar hoy',
@@ -130,6 +138,8 @@ export const es = {
   'import.badOptions': '{subject}, pregunta {question}: "options" debe tener entre 2 y {max} opciones.',
   'import.badSubject': 'asignatura {subject}: necesita "name" y una lista "questions" no vacía.',
   'import.duplicateId': '{subject}, pregunta {question}: el id "{id}" está repetido.',
+  'import.done': 'Preguntas cargadas: {count} asignaturas.',
+  'import.done_one': 'Preguntas cargadas: 1 asignatura.',
   'import.failed': 'No se pudo importar el banco: {reason}',
   'import.invalidJson': 'el archivo no es un JSON válido.',
   'import.missingStem': '{subject}, pregunta {question}: falta el enunciado ("stem").',
@@ -146,22 +156,17 @@ export const es = {
   'map.unanswered': 'sin responder',
   'map.wrong': 'fallada',
 
-  'menu.backup': 'Descargar copia de seguridad',
-  'menu.backupDesc': 'Guarda tu progreso en un archivo.',
   'menu.button': 'Mis datos',
   'menu.demoBank': 'Volver a las preguntas de ejemplo',
   'menu.demoBankDesc': 'Sustituye tus preguntas por las de ejemplo.',
-  'menu.groupBackup': 'Copia de seguridad en un archivo',
+  'menu.groupAccount': 'Tu cuenta',
   'menu.groupQuestions': 'Preguntas',
-  'menu.groupSync': 'En todos tus dispositivos',
+  'menu.importProgress': 'Importar progreso desde un archivo',
+  'menu.importProgressDesc': 'Por ejemplo, de otra versión de la app. Se suma a tu progreso actual.',
   'menu.reset': 'Borrar todo mi progreso',
-  'menu.resetDesc': 'Empiezas de cero. No se puede deshacer.',
-  'menu.restore': 'Restaurar una copia',
-  'menu.restoreDesc': 'Recupera tu progreso desde un archivo y lo suma al actual.',
-  'menu.syncConnect': 'Sincronizar con Google Drive',
-  'menu.syncConnectDesc': 'Tu progreso y tus preguntas, también en el móvil.',
-  'menu.syncDisconnect': 'Desconectar Google Drive',
-  'menu.syncDisconnectDesc': 'Este dispositivo deja de sincronizar. No se borra nada.',
+  'menu.resetDesc': 'Empiezas de cero en todos tus dispositivos. No se puede deshacer.',
+  'menu.signInDesc': 'Para guardar tu progreso y usar tus propias preguntas en todos tus dispositivos.',
+  'menu.signOutDesc': 'Tus datos siguen en tu Google Drive y se quitan de este dispositivo.',
   'menu.template': 'Descargar plantilla de preguntas',
   'menu.templateDesc': 'Un archivo de ejemplo para escribir las tuyas.',
   'menu.useMyQuestions': 'Usar mis propias preguntas',
@@ -279,21 +284,22 @@ export const es = {
   'review.wrong': 'Solo fallos y sin contestar',
   'review.yourAnswer': 'Tu respuesta',
 
+  'signOut.message':
+    'Tus preguntas y tu progreso siguen guardados en tu Google Drive. En este dispositivo se borran y vuelven las preguntas de ejemplo; al iniciar sesión de nuevo, todo vuelve a aparecer.',
+  'signOut.ok': 'Cerrar sesión',
+  'signOut.title': '¿Cerrar sesión?',
+
   'start.dismiss': 'Entendido, ocultar',
   'start.note': 'Puedes volver a ver esta guía desde «Ayuda».',
-  'start.step1.how': '¿Cómo preparo el archivo?',
-  'start.step1.load': 'Usar mis preguntas',
-  'start.step1.text':
-    'Puedes probar con las asignaturas de ejemplo que verás abajo, o cargar las tuyas desde un archivo .json.',
-  'start.step1.title': 'Elige tus preguntas',
-  'start.step2.text':
-    'Pulsa «Practicar» en una asignatura y elige unidades y modo. La app recuerda lo que fallas y te lo vuelve a preguntar en los días siguientes.',
-  'start.step2.title': 'Practica',
-  'start.step3.backup':
-    'Tu progreso se guarda en este navegador. Para pasarlo a otro, usa «Mis datos» → «Descargar copia de seguridad».',
-  'start.step3.connect': 'Conectar Google Drive',
-  'start.step3.text': 'Conecta Google Drive y tu progreso y tus preguntas estarán también en el móvil.',
-  'start.step3.title': 'Llévalo a todos tus dispositivos',
+  'start.step1.text': 'Practica con las asignaturas de ejemplo de abajo. Sin iniciar sesión, tu progreso no se guarda.',
+  'start.step1.title': 'Pruébala sin cuenta',
+  'start.step2.done': 'Sesión iniciada ✓',
+  'start.step2.text': 'Tu progreso se guarda en tu propio Google Drive y lo tienes en todos tus dispositivos.',
+  'start.step2.title': 'Inicia sesión con Google',
+  'start.step3.how': '¿Cómo preparo el archivo?',
+  'start.step3.load': 'Usar mis preguntas',
+  'start.step3.text': 'Carga un archivo .json con tus preguntas, por ejemplo de una asignatura o de unas oposiciones.',
+  'start.step3.title': 'Usa tus propias preguntas',
   'start.title': '¿Cómo empiezo?',
 
   'stats.accuracy': '{pct}% de acierto',
@@ -336,10 +342,8 @@ export const es = {
 
   'sync.bankUpdated': 'Banco de preguntas actualizado desde Google Drive.',
   'sync.cancelled': 'Has cerrado la ventana de Google sin conectar.',
-  'sync.connected': 'Conectado a Google Drive. A partir de ahora tu progreso se sincroniza solo.',
+  'sync.connected': 'Sesión iniciada. Tu progreso se guarda en tu Google Drive y se sincroniza solo.',
   'sync.denied': 'Google no ha dado permiso para usar Drive. Inténtalo de nuevo.',
-  'sync.disconnect': 'Desconectar Google Drive',
-  'sync.disconnected': 'Google Drive desconectado. Tus datos siguen en este navegador y en tu Drive.',
   'sync.done': 'Drive ✓ {time}',
   'sync.expired': 'La sesión de Google ha caducado. Pulsa «Sincronizar» para continuar.',
   'sync.failed': 'No se pudo sincronizar con Google Drive.',

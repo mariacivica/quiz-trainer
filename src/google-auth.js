@@ -59,6 +59,16 @@ export async function requestToken({ clientId, scope }) {
   });
 }
 
+/** E-mail address of the signed-in account (only to show who is signed in). */
+export async function fetchEmail(accessToken) {
+  const response = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  if (!response.ok) return '';
+  const { email } = await response.json();
+  return typeof email === 'string' ? email : '';
+}
+
 /** Revokes the current token at Google (best effort) and forgets it. */
 export function revokeToken() {
   const value = token?.value;

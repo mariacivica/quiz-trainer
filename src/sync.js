@@ -1,22 +1,25 @@
-// Google Drive sync: keeps progress and the imported bank in step across the user's devices.
-// Local-first: the app always works with localStorage; Drive is an optional copy that is merged in.
+// Google account and Drive sync: signing in keeps progress and the imported bank in step across devices.
+// Without signing in, only the sample questions can be tried and nothing is saved (see auth-state.js).
 // Flow of a sync: read the file from Drive → merge with local data (core/sync.js) → save both sides.
-import { BANK_KEY, DRIVE_FILE_NAME, DRIVE_SCOPE, GOOGLE_CLIENT_ID, SYNC_KEY } from './config.js';
+import { BANK_KEY, DRIVE_FILE_NAME, GOOGLE_CLIENT_ID, GOOGLE_SCOPES, META_KEY, STORAGE_KEY } from './config.js';
+import { applyAuthVisibility, getAuthMode, isSignInAvailable, readSession, saveSession } from './auth-state.js';
 import { validateBank } from './core/bank.js';
+import { mergeProgress } from './core/progress.js';
 import { SNAPSHOT_VERSION, mergeSnapshots } from './core/sync.js';
 import { $ } from './dom.js';
 import { DriveError, createJsonFile, findFile, readJsonFile, updateJsonFile } from './drive.js';
-import { toast } from './feedback.js';
-import { forgetToken, getToken, requestToken, revokeToken } from './google-auth.js';
+import { confirmDialog, toast } from './feedback.js';
+import { fetchEmail, forgetToken, getToken, requestToken, revokeToken } from './google-auth.js';
 import { getLanguage, t } from './i18n/index.js';
 import { loadDemoBank } from './io.js';
-import { onLocalChange, readMeta, saveProgress, writeMeta } from './progress-store.js';
+import { loadProgress, onLocalChange, readMeta, saveProgress, setPersistence, writeMeta } from './progress-store.js';
 import { state } from './state.js';
 import { readJSON, removeValue, writeValue } from './storage.js';
 
 const PUSH_DELAY_MS = 3000;
 
-// status: 'off' (not connected) | 'idle' (connected, needs a click to sign in) | 'syncing' | 'ok' | 'pending' | 'error'
+// status: 'off' (signed out) | 'idle' (signed in, needs a click to refresh the Google session)
+//         | 'syncing' | 'ok' | 'pending' | 'error'
 let status = 'off';
 let lastSyncAt = 0;
 let pushTimer = null;
@@ -24,45 +27,27 @@ let running = null; // promise of the sync in progress
 let rerun = false; // a change happened during a sync: sync again when it ends
 let onDataChanged = () => {};
 
-/** Sign-in only works on a real web address (http/https), never on a file opened with a double click. */
-export function isSyncSupported() {
-  return !!GOOGLE_CLIENT_ID && /^https?:$/.test(location.protocol);
-}
-
-function readSyncSettings() {
-  const saved = readJSON(SYNC_KEY, {});
-  return { connected: !!saved?.connected, lastSyncAt: Number(saved?.lastSyncAt) || 0 };
-}
-
-function saveSyncSettings(changes) {
-  writeValue(SYNC_KEY, { ...readSyncSettings(), ...changes });
-}
+/** Kept for the tests and callers that only need to know if Google sign-in can be used here. */
+export const isSyncSupported = isSignInAvailable;
 
 function setStatus(next) {
   status = next;
   renderSyncButton();
 }
 
-/** Updates every place that depends on the sync state: header button, data menu and getting started guide. */
+/** Updates everything that depends on the session: header buttons, account e-mail, menu and guide. */
 export function renderSyncButton() {
-  const supported = isSyncSupported();
-  const connected = supported && status !== 'off';
-  const show = (id, visible) => {
-    const el = $(id);
-    if (el) el.hidden = !visible;
-  };
-  show('menuSyncGroup', supported);
-  show('menuSyncConnect', supported && !connected);
-  show('menuSyncDisconnect', connected);
-  show('startSyncText', supported);
-  show('startBackupText', !supported);
-  show('startSyncBtn', supported && !connected);
+  applyAuthVisibility();
+  document.querySelectorAll('[data-account-email]').forEach(el => {
+    el.textContent = readSession().email || t('account.google');
+  });
   const btn = $('btnSync');
   if (!btn) return;
-  btn.hidden = !connected;
-  if (!connected) return;
+  btn.hidden = getAuthMode() !== 'in';
+  if (btn.hidden) return;
   const time = lastSyncAt ? new Date(lastSyncAt).toLocaleTimeString(getLanguage(), { timeStyle: 'short' }) : '';
   const labels = {
+    off: t('sync.resume'),
     idle: t('sync.resume'),
     syncing: t('sync.syncing'),
     ok: t('sync.done', { time }),
@@ -159,7 +144,7 @@ export function syncNow() {
   running = syncWithDrive(token)
     .then(bankChanged => {
       lastSyncAt = Date.now();
-      saveSyncSettings({ lastSyncAt });
+      saveSession({ lastSyncAt });
       setStatus('ok');
       onDataChanged({ bankChanged });
       if (bankChanged) toast(t('sync.bankUpdated'), { type: 'success' });
@@ -191,38 +176,70 @@ function schedulePush() {
   pushTimer = setTimeout(syncNow, PUSH_DELAY_MS);
 }
 
-/** Click on the sync button: signs in if needed (Google popup) and syncs. */
+/** First sign-in on this device: keeps what was stored here and what was answered while trying the samples. */
+function startSession(email) {
+  saveSession({ connected: true, email });
+  setPersistence(true);
+  state.progress = mergeProgress(loadProgress(), state.progress);
+  saveProgress({ silent: true });
+  const stored = readJSON(BANK_KEY, null);
+  if (stored) {
+    try {
+      state.subjects = validateBank(structuredClone(stored));
+      state.isCustomBank = true;
+    } catch (error) {
+      console.warn('Saved bank is not valid, keeping the sample bank:', error);
+    }
+  }
+}
+
+/** Click on "Sign in with Google" or on the sync button: opens Google's popup if needed and syncs. */
 export async function connectOrSync() {
   if (!getToken()) {
+    let token;
     try {
-      await requestToken({ clientId: GOOGLE_CLIENT_ID, scope: DRIVE_SCOPE });
+      token = await requestToken({ clientId: GOOGLE_CLIENT_ID, scope: GOOGLE_SCOPES });
     } catch (error) {
       const key = { 'popup-closed': 'sync.cancelled', 'gis-load': 'sync.gisFailed' }[error.message] || 'sync.denied';
       toast(t(key), { type: key === 'sync.cancelled' ? 'info' : 'error' });
       return;
     }
+    const email = await fetchEmail(token).catch(() => '');
     if (status === 'off') {
-      saveSyncSettings({ connected: true });
+      startSession(email);
+      status = 'idle';
       toast(t('sync.connected'), { type: 'success' });
-    }
+    } else if (email) saveSession({ email });
   }
   await syncNow();
 }
 
-export function disconnectSync() {
+/**
+ * Signs out: the data stays in the user's Drive, but is removed from this device,
+ * so nobody else using this browser can see it.
+ */
+export async function disconnectSync() {
+  const ok = await confirmDialog({
+    title: t('signOut.title'),
+    message: t('signOut.message'),
+    okText: t('signOut.ok')
+  });
+  if (!ok) return;
   clearTimeout(pushTimer);
   revokeToken();
-  saveSyncSettings({ connected: false });
-  setStatus('off');
-  toast(t('sync.disconnected'));
+  [BANK_KEY, STORAGE_KEY, META_KEY].forEach(removeValue);
+  saveSession({ connected: false, email: '', lastSyncAt: 0 });
+  location.reload();
 }
 
-/** Sets up the button and the automatic sync. `dataChanged` re-renders the app after receiving data. */
+/** Sets up the session state and the automatic sync. `dataChanged` re-renders the app after receiving data. */
 export function initSync({ dataChanged } = {}) {
   if (dataChanged) onDataChanged = dataChanged;
-  const settings = readSyncSettings();
-  lastSyncAt = settings.lastSyncAt;
-  status = isSyncSupported() && settings.connected ? 'idle' : 'off';
+  const session = readSession();
+  lastSyncAt = session.lastSyncAt;
+  const mode = getAuthMode();
+  status = mode === 'in' ? 'idle' : 'off';
+  setPersistence(mode !== 'out');
   renderSyncButton();
   onLocalChange(schedulePush);
   // Coming back to the tab: fetch what other devices may have saved meanwhile

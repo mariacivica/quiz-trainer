@@ -833,3 +833,8 @@ button.mode-card {
   color: var(--warning);
   border-color: transparent;
 }
+
+.start-done {
+  font-weight: 700;
+  color: var(--success);
+}

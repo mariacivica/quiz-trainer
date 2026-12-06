@@ -22,8 +22,8 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 - **Banco consultable**: buscador, respuestas ocultables y avisos de errores en preguntas, que se pueden copiar para compartirlos.
 - **Bancos importables**: se valida el formato y se muestran mensajes de error claros.
 - **Español e inglés**: español por defecto, con un selector ES / EN en la cabecera. La elección se recuerda y el banco de ejemplo existe en los dos idiomas, con el progreso compartido.
-- **Progreso guardado** en `localStorage` (el almacenamiento local del navegador), con exportación e importación en JSON. Al importar, el progreso se fusiona sin perder datos. Si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
-- **Sincronización entre dispositivos con Google Drive** (opcional): inicias sesión con Google y tu progreso y tu banco importado se mantienen iguales en el ordenador y en el móvil. Ver [Sincronizar con Google Drive](#sincronizar-con-google-drive).
+- **Pruébala sin cuenta, guarda con Google**: cualquiera puede practicar con las preguntas de ejemplo al momento. Al iniciar sesión con Google, tu progreso y tus propias preguntas se guardan en tu Google Drive y se mantienen iguales en el ordenador y en el móvil. Ver [Cuentas y sincronización](#cuentas-y-sincronización-con-google-drive).
+- **Errores de guardado visibles**: si el navegador no deja guardar (almacenamiento lleno o navegación privada), la app lo avisa en lugar de perder el progreso en silencio.
 - **Pensada para gente sin conocimientos técnicos**: una guía de inicio en la pantalla principal, una ventana de **Ayuda** con las dudas frecuentes y un menú **Mis datos** donde cada opción explica para qué sirve.
 - **Sin `alert`/`confirm`/`prompt`**: avisos propios (toasts) y diálogos con `<dialog>` nativo, accesibles y con el estilo de la app.
 - **Accesible**: se puede usar entero con teclado y lector de pantalla (botones con `aria-pressed`, anuncios con `aria-live`, gestión del foco, enlace para saltar al contenido), contraste WCAG AA (Web Content Accessibility Guidelines) en claro y oscuro y respeto a `prefers-reduced-motion`. Auditado con axe-core: 0 problemas en todas las vistas.
@@ -31,7 +31,7 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 
 ## Usar tus propias preguntas (sin programar)
 
-1. **Abre la app**: [demo en vivo](https://mariacivica.github.io/quiz-trainer/). No hay que instalar nada.
+1. **Abre la app**: [demo en vivo](https://mariacivica.github.io/quiz-trainer/). No hay que instalar nada. Pulsa **Iniciar sesión con Google**: tus propias preguntas necesitan una cuenta para guardarse en tu Drive.
 2. **Descarga la plantilla**: en la app, abre **Mis datos** → **Descargar plantilla de preguntas** (o abre aquí [`examples/bank-template.json`](examples/bank-template.json) y pulsa **Download raw file**).
 3. **Rellénala** con tus asignaturas y preguntas, de una de estas dos formas:
    - Edita el archivo con cualquier editor de texto (Bloc de notas, VS Code…) siguiendo el [formato de más abajo](#formato-del-banco-de-preguntas).
@@ -41,8 +41,8 @@ Nació para preparar los exámenes parciales de mi máster: necesitaba algo más
 
 **¿Dónde están mis datos?** Tu banco y tu progreso se quedan **en tu navegador**: no se suben a ningún sitio.
 
-- El progreso se guarda por navegador y dispositivo. Para pasarlo a otro ordenador o navegador, conecta Google Drive (ver más abajo) o usa **Mis datos** → **Descargar copia de seguridad** y **Restaurar una copia** en el otro. Al cargarlo se fusiona con lo que ya había, así que no se pierde nada.
-- Si borras los datos del navegador, se borran el banco y el progreso: guarda una copia con **Mis datos** → **Descargar copia de seguridad** o conecta Google Drive.
+- Tus preguntas y tu progreso se guardan en tu Google Drive, así que borrar los datos del navegador o cambiar de dispositivo no hace perder nada: inicias sesión y vuelven.
+- El progreso de otra versión de la app se puede añadir con **Mis datos** → **Importar progreso desde un archivo**; se fusiona con lo que ya había.
 - Si más adelante actualizas tu banco, **mantén el mismo `id` en cada pregunta** para conservar su progreso.
 
 ### Crear el banco con un asistente de IA
@@ -78,18 +78,18 @@ PREGUNTAS:
 
 Revisa siempre el resultado antes de estudiar con él: una IA puede equivocarse, sobre todo con las respuestas correctas.
 
-## Sincronizar con Google Drive
+## Cuentas y sincronización con Google Drive
 
-Abre **Mis datos** → **Sincronizar con Google Drive** (o el botón de la guía de inicio) e inicia sesión con Google. A partir de ahí:
-
-- Tu progreso y tu banco importado se guardan en una **carpeta oculta de la app dentro de tu propio Google Drive** (`appDataFolder`). Solo esta app puede verla: no aparece entre tus archivos y nada se envía a ningún otro servidor.
-- En otro dispositivo, abre la demo, abre **Mis datos** → **Sincronizar con Google Drive** y aparece todo, incluido tu banco de preguntas.
-- Cada respuesta se sincroniza a los pocos segundos. Sin conexión la app sigue funcionando y sincroniza en el siguiente clic.
+- **Sin cuenta** puedes practicar con las preguntas de ejemplo; las respuestas no se guardan.
+- **Inicia sesión con Google** para usar tus propias preguntas y guardar tu progreso. Todo se guarda en una **carpeta oculta de la app dentro de tu propio Google Drive** (`appDataFolder`): solo esta app puede verla, no aparece entre tus archivos y no hay ningún otro servidor. En **Mis datos** se muestra el correo de la cuenta, para que sepas con quién has entrado.
+- **En otro dispositivo**, inicia sesión con la misma cuenta y aparecen tus preguntas y tu progreso.
+- Cada respuesta se sincroniza a los pocos segundos. Sin conexión la app sigue funcionando y sincroniza en el siguiente clic. La sesión de Google dura alrededor de una hora; después, un clic en el botón de sincronizar basta para seguir.
 - La fusión se hace pregunta a pregunta: ganan los contadores más altos de aciertos y fallos y el resultado más reciente. Reiniciar el progreso o importar un banco nuevo en un dispositivo también llega a los demás.
+- **Cerrar sesión** quita los datos de ese dispositivo; siguen en tu Drive. Ver la [política de privacidad](https://mariacivica.github.io/quiz-trainer/privacy.html).
 
-Límites: el inicio de sesión de Google necesita una dirección web real, así que la sincronización no está disponible al abrir el archivo HTML con doble clic. La sesión de Google dura alrededor de una hora; después, un clic en el botón vuelve a iniciarla.
+El inicio de sesión de Google necesita una dirección web real, así que si abres el HTML compilado con doble clic la app guarda solo en ese navegador.
 
-**En un fork**, la función queda oculta hasta que pongas tu propio `GOOGLE_CLIENT_ID` en `src/config.js`: crea un proyecto en Google Cloud, activa la API de Google Drive, configura la pantalla de consentimiento de OAuth y crea un cliente OAuth de tipo _Aplicación web_ con tu sitio como origen de JavaScript autorizado. La app solo pide el permiso `drive.appdata`, que Google clasifica como no sensible, así que no hace falta revisión de la app.
+**En un fork**, pon tu propio `GOOGLE_CLIENT_ID` en `src/config.js` (sin él, la app guarda solo en el navegador): crea un proyecto en Google Cloud, activa la API de Google Drive, configura la pantalla de consentimiento de OAuth y crea un cliente OAuth de tipo _Aplicación web_ con tu sitio como origen de JavaScript autorizado. La app solo pide `drive.appdata` y `userinfo.email`, que Google clasifica como no sensibles, así que se puede publicar sin revisión de la app.
 
 ## Desarrollo
 
@@ -163,7 +163,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 
 - **HTML, CSS y JavaScript sin frameworks**, organizado en módulos ES y compilado con **Vite**. El resultado es un único HTML que funciona sin conexión.
 - **Estado en `localStorage`**, con claves versionadas (`repasa_progress_v1`, `repasa_bank_v1`, `repasa_lang_v1`).
-- **Sincronización _local-first_**: Google Drive es una copia opcional, nunca la fuente de verdad. La fusión es lógica pura y testeada (`src/core/sync.js`); el cliente de Drive usa `fetch` sin SDK (`src/drive.js`) y el token de acceso solo vive en memoria.
+- **Sincronización _local-first_**: la app siempre trabaja sobre `localStorage` y Google Drive es la copia que viaja entre dispositivos. La fusión es lógica pura y testeada (`src/core/sync.js`); el cliente de Drive usa `fetch` sin SDK (`src/drive.js`) y el token de acceso solo vive en memoria.
 - **Capa de traducción propia** (`src/i18n/`): el HTML estático usa atributos `data-i18n` y las vistas llaman a `t()`. Al cambiar de idioma se vuelve a pintar la vista actual sin perder el sitio, incluso a mitad de un test.
 - **Diseño documentado** en [`DESIGN.md`](DESIGN.md): tokens de color con su función, tipografía, espaciado y componentes, en tema claro y oscuro.
 - **CSS por capas** (`src/styles/`): cada selector se define una sola vez, sin estilos en línea salvo los anchos que dependen de los datos (barras de progreso). La visibilidad se controla con el atributo `hidden`.
@@ -186,6 +186,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 │   ├── state.js             estado compartido de la sesión
 │   ├── progress-store.js    progreso en localStorage
 │   ├── io.js                importar/exportar bancos y copias de progreso
+│   ├── auth-state.js        estado de la sesión: sin iniciar, iniciada o solo local
 │   ├── sync.js              sincronización con Google Drive (botón, sincronización automática)
 │   ├── drive.js             cliente mínimo de Drive para la carpeta oculta de la app
 │   ├── google-auth.js       inicio de sesión con Google (Google Identity Services)
@@ -199,6 +200,7 @@ Hay una plantilla en [`examples/bank-template.json`](examples/bank-template.json
 │   └── styles/              CSS por capas: tokens, base, layout, components, views, utilities
 ├── tests/                   tests unitarios (Vitest)
 ├── examples/                plantilla de banco
+├── public/privacy.html      política de privacidad enlazada desde la pantalla de permisos de Google
 └── DESIGN.md                sistema de diseño
 ```
 

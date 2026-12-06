@@ -10,6 +10,7 @@ import { DEFAULT_LANGUAGE, getLanguage, onLanguageChange, setLanguage, t } from 
 import { isQuotaError, isStorageAvailable, readString, setStorageErrorHandler, writeValue } from './storage.js';
 import { loadBank, loadDemoBank } from './io.js';
 import { initSync, renderSyncButton } from './sync.js';
+import { canSave } from './auth-state.js';
 import { applyTheme, goHome } from './views/nav.js';
 import { renderHome } from './views/home.js';
 import { openConfig, updateConfigSummary } from './views/setup.js';
@@ -57,6 +58,9 @@ function rerenderCurrentView({ bankSwapped }) {
   if (active === 'view-stats') renderStats();
 }
 
+// Another bank was imported or the sample bank restored (io.js)
+document.addEventListener('bankchange', renderBankLabel);
+
 onLanguageChange(lang => {
   writeValue(LANG_KEY, lang);
   syncLanguageSwitch(lang);
@@ -74,10 +78,17 @@ onLanguageChange(lang => {
 
 // Initial state
 const lang = readString(LANG_KEY, DEFAULT_LANGUAGE);
-const { bank, custom } = loadBank(lang);
-state.subjects = bank;
-state.isCustomBank = custom;
-state.progress = loadProgress();
+if (canSave()) {
+  const { bank, custom } = loadBank(lang);
+  state.subjects = bank;
+  state.isCustomBank = custom;
+  state.progress = loadProgress();
+} else {
+  // Not signed in: only the sample questions, and answers are not kept after leaving
+  state.subjects = loadDemoBank(lang);
+  state.isCustomBank = false;
+  state.progress = {};
+}
 
 bindEvents();
 setLanguage(lang === 'en' ? 'en' : 'es');
