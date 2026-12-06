@@ -108,7 +108,11 @@ export const en = {
     'Practise with tests by unit, take timed mock exams and let spaced repetition bring back what you miss most. Import your own question bank as JSON: it stays in your browser.',
   'home.mastery': 'Mastered: {done} / {total}',
   'home.masteryOf': 'Mastery of {name}',
+  'home.mineTitle': 'Your subjects',
   'home.practice': 'Practise',
+  'home.sampleBadge': 'Sample',
+  'home.sampleHint': 'They are here to try the app. When you load your own, they will replace these.',
+  'home.sampleTitle': 'Sample questions',
   'home.statAccuracy': 'Overall accuracy',
   'home.statDue': 'Due today',
   'home.statMastered': 'Mastered',
@@ -116,6 +120,7 @@ export const en = {
   'home.stats': 'Statistics',
   'home.subjectMeta': '{questions} questions · {units} units',
   'home.title': 'Train by subject',
+  'home.useMine': 'Use my questions',
 
   'import.badCorrect':
     '{subject}, question {question}: "correct" must be the position (starting at 0) of the correct answer.',
@@ -275,7 +280,7 @@ export const en = {
   'start.note': 'You can see this guide again from “Help”.',
   'start.step1.how': 'How do I prepare the file?',
   'start.step1.load': 'Use my questions',
-  'start.step1.text': 'Try the sample questions below or load your own from a .json file.',
+  'start.step1.text': 'You can try the sample subjects you will see below, or load your own from a .json file.',
   'start.step1.title': 'Choose your questions',
   'start.step2.text':
     'Press “Practise” on a subject and choose units and mode. The app remembers what you get wrong and asks it again over the next days.',

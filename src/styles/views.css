@@ -804,3 +804,32 @@ button.mode-card {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+/* Home: title above the subjects (says when they are only samples) */
+.subjects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.subjects-head h2 {
+  font-size: 1.3rem;
+}
+
+.subjects-head p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.badge-sample {
+  margin-left: 8px;
+  vertical-align: middle;
+  font-size: 0.7rem;
+  background: var(--sun-soft);
+  color: var(--warning);
+  border-color: transparent;
+}

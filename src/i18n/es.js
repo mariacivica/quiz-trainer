@@ -110,7 +110,11 @@ export const es = {
     'Practica con tests por unidades, haz simulacros cronometrados y deja que el repaso espaciado te traiga de vuelta lo que más fallas. Importa tu propio banco de preguntas en JSON: se queda en tu navegador.',
   'home.mastery': 'Dominio: {done} / {total}',
   'home.masteryOf': 'Dominio de {name}',
+  'home.mineTitle': 'Tus asignaturas',
   'home.practice': 'Practicar',
+  'home.sampleBadge': 'Ejemplo',
+  'home.sampleHint': 'Son para probar la app. Cuando cargues las tuyas, sustituirán a estas.',
+  'home.sampleTitle': 'Preguntas de ejemplo',
   'home.statAccuracy': 'Precisión global',
   'home.statDue': 'Para repasar hoy',
   'home.statMastered': 'Dominadas',
@@ -118,6 +122,7 @@ export const es = {
   'home.stats': 'Estadísticas',
   'home.subjectMeta': '{questions} preguntas · {units} unidades',
   'home.title': 'Entrena por asignatura',
+  'home.useMine': 'Usar mis preguntas',
 
   'import.badCorrect':
     '{subject}, pregunta {question}: "correct" debe ser la posición (empezando en 0) de la opción correcta.',
@@ -278,7 +283,8 @@ export const es = {
   'start.note': 'Puedes volver a ver esta guía desde «Ayuda».',
   'start.step1.how': '¿Cómo preparo el archivo?',
   'start.step1.load': 'Usar mis preguntas',
-  'start.step1.text': 'Prueba con las preguntas de ejemplo de abajo o carga las tuyas desde un archivo .json.',
+  'start.step1.text':
+    'Puedes probar con las asignaturas de ejemplo que verás abajo, o cargar las tuyas desde un archivo .json.',
   'start.step1.title': 'Elige tus preguntas',
   'start.step2.text':
     'Pulsa «Practicar» en una asignatura y elige unidades y modo. La app recuerda lo que fallas y te lo vuelve a preguntar en los días siguientes.',

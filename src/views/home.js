@@ -7,8 +7,19 @@ import { countDue, getQStat } from '../progress-store.js';
 import { state } from '../state.js';
 import { renderGettingStarted } from './help.js';
 
+/** Title above the subjects: makes it obvious when they are only sample questions. */
+function renderSubjectsHead() {
+  const sample = !state.isCustomBank;
+  $('subjectsTitle').textContent = sample ? t('home.sampleTitle') : t('home.mineTitle');
+  $('subjectsHint').textContent = t('home.sampleHint');
+  $('subjectsHint').hidden = !sample;
+  $('subjectsLoadBtn').textContent = t('home.useMine');
+  $('subjectsLoadBtn').hidden = !sample;
+}
+
 export function renderHome() {
   renderGettingStarted();
+  renderSubjectsHead();
   let totalQ = 0,
     masteredQ = 0,
     totalHits = 0,
@@ -62,7 +73,12 @@ export function renderHome() {
           h(
             'div',
             {},
-            h('h3', { class: 'subj-title' }, subj.name),
+            h(
+              'h3',
+              { class: 'subj-title' },
+              subj.name,
+              !state.isCustomBank && h('span', { class: 'badge badge-sample' }, t('home.sampleBadge'))
+            ),
             h(
               'div',
               { class: 'subj-meta' },
